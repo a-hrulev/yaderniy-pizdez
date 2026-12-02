@@ -1,0 +1,388 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Yaderniy Pizdez — mod list (THE single source of truth)
+#
+#  Edit this file (even in GitHub's web editor), commit, and the "Modpack"
+#  GitHub Action rebuilds pack/ automatically. Players get the change on their
+#  next launch. Local alternative:  python tools/pack.py sync | update | check
+#
+#  One [[mod]] block per mod. Exactly ONE source key:
+#     github     = "Owner/Repo"        (GitHub Releases)
+#     curseforge = "project-slug"      (slug from the CurseForge URL)
+#     modrinth   = "project-slug"
+#  Optional keys:
+#     side    = "both" | "client" | "server"      (default "both")
+#     version = exact GitHub tag / CurseForge file-id / Modrinth version-id  -> pins the mod
+#     channel = "gtnh-stable" | "latest"          (GitHub only, overrides [settings])
+#     asset   = regex for the release file        (GitHub only, when a release has several jars)
+#     tag     = regex the release tag must match  (GitHub only)
+#     id      = metafile name (default: derived from the name)
+#     note    = free text, ignored by the tool
+# ─────────────────────────────────────────────────────────────────────────────
+
+[settings]
+# How mods from the GTNewHorizons / GTNH-Museum GitHub orgs pick a version:
+#   "gtnh-stable" -> exact version shipped in the newest *stable* GT:NH release
+#                    (all GTNH mods tested together; recommended)
+#   "latest"      -> newest GitHub release (bleeding edge, may need newer GTNHLib etc.)
+# Everything else always uses "latest" (highest version number, never pre-releases).
+gtnh_channel = "gtnh-stable"
+
+# ── Core / libraries ────────────────────────────────────────────────────────
+[[mod]]
+name = "UniMixins"
+github = "LegacyModdingMC/UniMixins"
+asset = '^\+unimixins-all-1\.7\.10-[0-9.]+\.jar$'
+
+[[mod]]
+name = "GTNHLib"
+github = "GTNewHorizons/GTNHLib"
+
+[[mod]]
+name = "FalsePatternLib"
+github = "FalsePattern/FalsePatternLib"
+asset = '^falsepatternlib-mc1\.7\.10-[0-9.]+\.jar$'
+
+[[mod]]
+name = "ChunkAPI"
+curseforge = "chunkapi"
+note = "ADDED: hard dependency of Lumi 1.2.x (required-after:chunkapi@[0.8.2,))"
+
+[[mod]]
+name = "CodeChickenCore"
+github = "GTNewHorizons/CodeChickenCore"
+
+[[mod]]
+name = "Carbon Config"
+curseforge = "carbon-config"
+note = "required by Chunk Pregenerator"
+
+[[mod]]
+name = "CoroUtil"
+curseforge = "coroutil"
+note = "required by Zombie Awareness"
+
+[[mod]]
+name = "CreativeCore"
+github = "GTNH-Museum/CreativeCore"
+note = "archived; only needed by LittleTiles/RandomAdditions-type mods - likely removable"
+
+[[mod]]
+name = "bdlib"
+github = "GTNewHorizons/bdlib"
+note = "CHANGED from CurseForge original -> GTNH fork (required by the GTNH AE2Stuff fork)"
+
+[[mod]]
+name = "AppleCore"
+github = "GTNewHorizons/AppleCore"
+
+# lwjgl3ify is PINNED: the Prism instance (mmc-pack.json/patches) and the server
+# launcher must be the same version. To update: change BOTH versions below, let
+# CI run, then re-import the instance zip from the newest GitHub Release.
+[[mod]]
+name = "lwjgl3ify"
+github = "GTNewHorizons/lwjgl3ify"
+version = "3.1.0"
+asset = '^lwjgl3ify-[0-9.]+\.jar$'
+
+[[mod]]
+name = "lwjgl3ify forgePatches (server launcher)"
+id = "lwjgl3ify-forgepatches"
+github = "GTNewHorizons/lwjgl3ify"
+version = "3.1.0"
+asset = '-forgePatches\.jar$'
+folder = ""
+filename = "lwjgl3ify-forgePatches.jar"
+side = "server"
+
+# ── Performance / fixes ─────────────────────────────────────────────────────
+[[mod]]
+name = "Hodgepodge"
+github = "GTNewHorizons/Hodgepodge"
+
+[[mod]]
+name = "ArchaicFix"
+github = "embeddedt/ArchaicFix"
+
+[[mod]]
+name = "CoreTweaks"
+github = "GTNewHorizons/CoreTweaks"
+
+[[mod]]
+name = "BugTorch"
+github = "jss2a98aj/BugTorch"
+note = "CHANGED: GTNH fork is frozen since 2024 ('[UPSTREAM ACTIVE]'); GT:NH 2.9.x ships this upstream build"
+
+[[mod]]
+name = "Lumi"
+curseforge = "lumi"
+
+[[mod]]
+name = "FoamFix"
+curseforge = "foamfix-optimization-mod"
+note = "1.7.10 build abandoned (2023); low value next to ArchaicFix/Hodgepodge"
+
+[[mod]]
+name = "Beddium"
+github = "vfx-dev/Beddium"
+side = "client"
+tag = '-j8$'
+note = "j8 build runs on any Java; switch tag to '-j25$' only if every client uses Java 25"
+
+[[mod]]
+name = "FalseTweaks"
+github = "FalsePattern/FalseTweaks"
+side = "client"
+asset = '^falsetweaks-mc1\.7\.10-[0-9.]+\.jar$'
+
+[[mod]]
+name = "EntityCulling"
+curseforge = "entityculling"
+side = "client"
+
+# ── To switch to Angelica: delete Beddium, FalseTweaks, SmoothFont (and
+#    EntityCulling) above/below, then uncomment this block. ──
+# [[mod]]
+# name = "Angelica"
+# github = "GTNewHorizons/Angelica"
+# side = "client"
+
+[[mod]]
+name = "spark"
+curseforge = "spark"
+
+[[mod]]
+name = "LagGoggles Legacy"
+curseforge = "lglegacy"
+
+[[mod]]
+name = "Chunk Pregenerator"
+curseforge = "chunkpregenerator"
+
+# ── Content ─────────────────────────────────────────────────────────────────
+[[mod]]
+name = "Hbm's Nuclear Tech Mod"
+id = "hbm-ntm"
+github = "HbmMods/Hbm-s-Nuclear-Tech-GIT"
+tag = '^[0-9.]+_X[0-9]+$'
+note = "tag filter skips HBM's April-Fools releases (1.0.27Xfuckoff, 1.0.27X9999, MEMEPACK...)"
+
+[[mod]]
+name = "Applied Energistics 2 Unofficial"
+id = "ae2"
+github = "GTNewHorizons/Applied-Energistics-2-Unofficial"
+
+[[mod]]
+name = "AE2Stuff"
+github = "GTNH-Museum/ae2stuff"
+note = "CHANGED from CurseForge original (built for official AE2) -> GTNH fork built against GTNH AE2"
+
+[[mod]]
+name = "ExtraCells 2"
+id = "extracells2"
+github = "GTNH-Museum/ExtraCells2"
+note = "archived Aug 2024 (GTNH replaced it with AE2FluidCraft-Rework) - watch for crashes with new AE2"
+
+[[mod]]
+name = "Wireless Crafting Terminal"
+id = "wirelesscraftingterminal"
+github = "GTNewHorizons/WirelessCraftingTerminal"
+
+[[mod]]
+name = "NotEnoughEnergistics"
+github = "GTNewHorizons/NotEnoughEnergistics"
+
+[[mod]]
+name = "OpenComputers"
+github = "GTNewHorizons/OpenComputers"
+
+[[mod]]
+name = "Railcraft"
+github = "GTNewHorizons/Railcraft"
+
+[[mod]]
+name = "Et Futurum Requiem"
+id = "etfuturum"
+github = "GTNewHorizons/Et-Futurum-Requiem"
+
+[[mod]]
+name = "Realistic Terrain Generation"
+id = "rtg"
+github = "GTNewHorizons/Realistic-Terrain-Generation"
+
+[[mod]]
+name = "Pam's HarvestCraft"
+curseforge = "pams-harvestcraft"
+
+[[mod]]
+name = "Pam's Harvest the Nether"
+curseforge = "pams-harvest-the-nether"
+
+[[mod]]
+name = "Pam's Simple Recipes"
+curseforge = "pams-simple-recipes"
+
+[[mod]]
+name = "Pam's Temperate Plants"
+curseforge = "pams-temperate-plants"
+
+[[mod]]
+name = "Pam's WeeeFlowers"
+curseforge = "pams-weee-flowers"
+
+[[mod]]
+name = "HungerOverhaul"
+github = "GTNH-Museum/HungerOverhaul"
+
+[[mod]]
+name = "The Spice of Life - Carrot Edition"
+id = "spiceoflife"
+github = "GTNewHorizons/SpiceOfLife"
+
+[[mod]]
+name = "Darkerer"
+github = "GTNewHorizons/Darkerer"
+
+[[mod]]
+name = "Zombie Awareness"
+curseforge = "zombie-awareness"
+
+[[mod]]
+name = "Epic Siege Mod"
+curseforge = "epic-siege-mod"
+
+[[mod]]
+name = "SpecialAI"
+github = "GTNewHorizons/SpecialAI"
+
+[[mod]]
+name = "GraveStone Mod"
+curseforge = "gravestone-mod"
+
+[[mod]]
+name = "BetterQuesting"
+github = "GTNewHorizons/BetterQuesting"
+
+[[mod]]
+name = "CraftTweaker"
+github = "GTNewHorizons/CraftTweaker"
+
+[[mod]]
+name = "ServerUtilities"
+github = "GTNewHorizons/ServerUtilities"
+
+[[mod]]
+name = "Login Shield"
+curseforge = "login-shield"
+
+[[mod]]
+name = "NetherPortalFix"
+github = "GTNewHorizons/NetherPortalFix"
+
+[[mod]]
+name = "NaturesCompass"
+github = "GTNewHorizons/NaturesCompass"
+
+[[mod]]
+name = "Antique Atlas"
+id = "antiqueatlas"
+github = "GTNewHorizons/AntiqueAtlas"
+
+[[mod]]
+name = "Antique Atlas Overlay"
+id = "antiqueatlasoverlay"
+github = "Kenkron/AntiqueAtlasOverlay"
+tag = '^1\.7\.10-'
+side = "client"
+
+# ── UI / QoL ────────────────────────────────────────────────────────────────
+[[mod]]
+name = "NotEnoughItems"
+github = "GTNewHorizons/NotEnoughItems"
+
+[[mod]]
+name = "NotEnoughResources"
+curseforge = "notenoughresources"
+
+[[mod]]
+name = "WAILA"
+github = "GTNewHorizons/waila"
+
+[[mod]]
+name = "WAILA Harvestability"
+id = "wailaharvestability"
+github = "GTNewHorizons/WailaHarvestability"
+
+[[mod]]
+name = "WAWLA"
+github = "GTNewHorizons/WAWLA"
+
+[[mod]]
+name = "Inventory Tweaks"
+id = "inventorytweaks"
+github = "GTNH-Museum/inventory-tweaks"
+note = "archived Feb 2025; GT:NH replaced it with InventoryBogoSorter (GTNewHorizons/InventoryBogoSorter)"
+
+[[mod]]
+name = "MouseTweaks"
+github = "GTNewHorizons/MouseTweaks"
+side = "client"
+
+[[mod]]
+name = "Controlling"
+github = "GTNewHorizons/Controlling"
+side = "client"
+
+[[mod]]
+name = "Catalogue Vintage"
+curseforge = "catalogue-vintage"
+side = "client"
+
+[[mod]]
+name = "Default Options"
+curseforge = "default-options"
+side = "client"
+
+[[mod]]
+name = "TabFaces"
+curseforge = "tabfaces"
+
+[[mod]]
+name = "Better Ping Display"
+curseforge = "better-ping-display"
+side = "client"
+
+[[mod]]
+name = "CleanView"
+curseforge = "cleanview"
+side = "client"
+
+[[mod]]
+name = "SmoothFont"
+curseforge = "smooth-font"
+side = "client"
+note = "incompatible with Angelica (it has its own font renderer)"
+
+[[mod]]
+name = "Lumy Skin Patch"
+curseforge = "lumy-skin-patch"
+side = "client"
+
+[[mod]]
+name = "Armored Arms"
+curseforge = "armored-arms"
+side = "client"
+
+# ── Ambience / visuals ──────────────────────────────────────────────────────
+[[mod]]
+name = "Dynamic Surroundings"
+curseforge = "dynamic-surroundings"
+
+[[mod]]
+name = "SoundFilters"
+curseforge = "sound-filters"
+side = "client"
+
+[[mod]]
+name = "Fancy Block Particles"
+curseforge = "fancy-block-particles"
+side = "client"

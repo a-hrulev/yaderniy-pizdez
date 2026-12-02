@@ -1,0 +1,154 @@
+name: Modpack
+
+# Push a change to mods.toml (or pack/config etc.)  -> "sync"   (add/remove mods, no version bumps)
+# Actions tab -> Modpack -> Run workflow -> update   -> bump everything, test it, commit it
+# Actions tab -> Modpack -> Run workflow -> check    -> only list available updates
+#
+# Nothing is committed unless every file downloads with a valid hash AND a real
+# Forge server boots with the new mod set. Players only ever see a tested pack.
+
+on:
+  push:
+    paths:
+      - "mods.toml"
+      - "pack/**"
+      - "tools/**"
+      - "server/**"
+      - ".github/workflows/modpack.yml"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "update = bump mods, sync = only apply mods.toml, check = dry run"
+        type: choice
+        options: [update, sync, check]
+        default: update
+      mods:
+        description: "(optional) only update these ids, space separated"
+        required: false
+        default: ""
+      boot_test:
+        description: "Boot a real server with the pack before committing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: modpack-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ACTION: ${{ inputs.action || 'sync' }}
+  PACKWIZ_COMMIT: 170b22d785959dda5876b54b7f16e1b807a57fb6 # packwiz main, 2026-10-14
+  FORGE: 1.7.10-10.13.4.1614-1.7.10
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Run tool (${{ env.ACTION }})
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          case "$ACTION" in
+            update) python tools/pack.py update ${{ inputs.mods }} | tee tool.log ;;
+            check)  python tools/pack.py check | tee tool.log ;;
+            *)      python tools/pack.py sync | tee tool.log ;;
+          esac
+          { echo '### `'"$ACTION"'`'; echo '```'; cat tool.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ACTION" != check ]; then
+            echo '### Pending changes' >> "$GITHUB_STEP_SUMMARY"
+            git status --short >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-java@v4
+        if: env.ACTION != 'check'
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            21
+
+      - name: Verify every file downloads (client + server)
+        if: env.ACTION != 'check'
+        run: |
+          ( cd pack && python -m http.server 8000 >/dev/null 2>&1 & )
+          sleep 2
+          curl -fsSL -o /tmp/bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
+          mkdir -p /tmp/verify && cd /tmp/verify && cp /tmp/bootstrap.jar .
+          "$JAVA_HOME_21_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack.toml 2>&1 | tee install.log
+          if grep -qiE "failed to|exception|manual" install.log; then
+            echo "::error::Some files could not be installed - see log above"; exit 1
+          fi
+          echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
+          ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Boot test (Forge server + lwjgl3ify, Java 21)
+        if: env.ACTION != 'check' && (github.event_name == 'push' || inputs.boot_test)
+        run: |
+          set -e
+          mkdir -p /tmp/srv && cd /tmp/srv
+          bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
+          cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
+          "$JAVA_HOME_21_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack.toml
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
+          mkfifo console; sleep infinity > console &
+          "$JAVA_HOME_21_X64/bin/java" -Xms3G -Xmx5G @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui < console > server.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 180); do
+            if grep -q 'Done (' server.log; then echo "Server started"; break; fi
+            if ! kill -0 $PID 2>/dev/null; then break; fi
+            sleep 5
+          done
+          if grep -q 'Done (' server.log; then
+            echo stop > console; sleep 20; kill $PID 2>/dev/null || true
+            grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
+          else
+            kill $PID 2>/dev/null || true
+            echo "::error::Server did not start"
+            tail -n 200 server.log
+            ls crash-reports 2>/dev/null && cat crash-reports/* | head -n 200
+            exit 1
+          fi
+
+      - name: Upload logs
+        if: always() && env.ACTION != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            /tmp/verify/install.log
+            /tmp/srv/server.log
+            /tmp/srv/logs/fml-server-latest.log
+            /tmp/srv/crash-reports/
+          if-no-files-found: ignore
+
+      - name: Commit
+        if: env.ACTION != 'check'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pack CHANGELOG.md
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "pack: ${ACTION}" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
