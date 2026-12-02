@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02 — Java 25 for clients
+
+- Beddium: `beddium-mc1.7.10-1.2.5-j8.jar` → `beddium-mc1.7.10-1.2.5-j25.jar`
+
 ## 2026-12-02 — sync
 
 - **added** UniMixins → `+unimixins-all-1.7.10-0.3.2.jar`

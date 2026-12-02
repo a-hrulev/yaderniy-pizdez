@@ -29,6 +29,7 @@ import sys
 import time
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -344,10 +345,24 @@ def resolve_github(e: Entry, settings: dict, resolved_tags: dict[str, str]) -> R
     return Resolved(chosen["tag_name"], a["name"], a["browser_download_url"], digest, why)
 
 
+def still_matches(e: Entry, old: dict) -> bool:
+    """Does the current file still satisfy repo / tag / asset rules from mods.toml?"""
+    m = re.match(r"https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/]+)$",
+                 old.get("download", {}).get("url", ""))
+    if not m or m.group(1).lower() != e.ref.lower():
+        return False
+    tag, asset = urllib.parse.unquote(m.group(2)), urllib.parse.unquote(m.group(3))
+    if e.tag and not re.search(e.tag, tag):
+        return False
+    if e.asset and not re.search(e.asset, asset):
+        return False
+    return not e.filename or old.get("filename") == e.filename
+
+
 def apply_github(e: Entry, settings: dict, bump: bool, dry: bool, changes: list) -> None:
     path = e.meta_path
     old = read_meta(path)
-    if old and not bump and not e.version:
+    if old and not bump and not e.version and still_matches(e, old):
         # keep whatever is there, just keep name/side in sync
         if old.get("side") != e.side or old.get("name") != e.name:
             if not dry:

@@ -1,8 +1,8 @@
 name = "Beddium"
-filename = "beddium-mc1.7.10-1.2.5-j8.jar"
+filename = "beddium-mc1.7.10-1.2.5-j25.jar"
 side = "client"
 
 [download]
-url = "https://github.com/vfx-dev/Beddium/releases/download/1.2.5-j8/beddium-mc1.7.10-1.2.5-j8.jar"
+url = "https://github.com/vfx-dev/Beddium/releases/download/1.2.5-j25/beddium-mc1.7.10-1.2.5-j25.jar"
 hash-format = "sha256"
-hash = "fc6fc7ec9a526197ba694545083ef09deedf70fbcd659317d2e3caacae2e10e2"
+hash = "40fed02ff78afd7d199c5b907e98143e715a38396de6664912153398a42b46ce"

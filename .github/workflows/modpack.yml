@@ -87,7 +87,7 @@ jobs:
           distribution: temurin
           java-version: |
             8
-            21
+            25
 
       - name: Verify every file downloads (client + server)
         if: (env.ACTION == 'sync' || env.ACTION == 'update')
@@ -96,14 +96,14 @@ jobs:
           sleep 2
           curl -fsSL -o /tmp/bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
           mkdir -p /tmp/verify && cd /tmp/verify && cp /tmp/bootstrap.jar .
-          "$JAVA_HOME_21_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack.toml 2>&1 | tee install.log
+          "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack.toml 2>&1 | tee install.log
           if grep -qiE "failed to|exception|manual" install.log; then
             echo "::error::Some files could not be installed - see log above"; exit 1
           fi
           echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
           ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Boot test (Forge server + lwjgl3ify, Java 21)
+      - name: Boot test (Forge server + lwjgl3ify, Java 25)
         if: (env.ACTION == 'sync' || env.ACTION == 'update') && (github.event_name == 'push' || inputs.boot_test)
         run: |
           set -e
@@ -111,11 +111,11 @@ jobs:
           exec > >(tee -a /tmp/srv/boot.log) 2>&1
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
           cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
-          "$JAVA_HOME_21_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack.toml
+          "$JAVA_HOME_25_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack.toml
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
           mkfifo console; sleep infinity > console &
-          "$JAVA_HOME_21_X64/bin/java" -Xms3G -Xmx5G @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui < console > server.log 2>&1 &
+          "$JAVA_HOME_25_X64/bin/java" -Xms3G -Xmx5G @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui < console > server.log 2>&1 &
           PID=$!
           for i in $(seq 1 180); do
             if grep -q 'Done (' server.log; then echo "Server started"; break; fi

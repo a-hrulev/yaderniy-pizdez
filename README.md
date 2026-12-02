@@ -1,7 +1,7 @@
 # Yaderniy Pizdez
 
 Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…), on the
-modern 1.7.10 stack: **Java 21 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks,
+modern 1.7.10 stack: **Java 25 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks,
 **Beddium + FalseTweaks** (renderer), **Lumi** (lighting).
 
 Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server start pulls exactly what is in
@@ -10,12 +10,13 @@ Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server 
 ## Play (Prism Launcher) — once
 1. Download **`YaderniyPizdez-Prism.zip`** from [Releases → latest](../../releases/tag/latest).
 2. Prism → *Add Instance* → *Import* → pick the zip.
-3. Java: Prism picks/downloads **Java 21** automatically (or *Edit → Settings → Java* → any Java 21).
+3. Java **25** is required (Beddium only ships Java 8 and Java 25 builds, and the Java 8 one refuses to run with lwjgl3ify):
+   *Edit → Settings → Java → Java installation → Download Java* → Java 25 (Adoptium/Temurin), select it.
 4. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
 
 ## Server — once
 ```bash
-# needs Java 21, ~6 GB RAM.  Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
+# needs Java 25 (21 also works server-side), ~6 GB RAM.  Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
 unzip YaderniyPizdez-Server.zip && cd server
 echo eula=true > eula.txt
 ./start.sh                  # Windows: start.bat     options: JAVA=/path/java MEM=8G ./start.sh
@@ -35,7 +36,7 @@ Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its to
 | ship a config | put the file in `pack/config/` |
 
 On each change the **Modpack** workflow: resolves versions → verifies every file downloads →
-**boots a real Forge + lwjgl3ify server with the whole pack** → only then commits `pack/` + [`CHANGELOG.md`](CHANGELOG.md).
+**boots a real Forge + lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/` + [`CHANGELOG.md`](CHANGELOG.md).
 If it fails, nothing reaches players; the error shows as an annotation on the run. (Client-only mods can't be boot-tested in CI.)
 
 Version rules: GTNH-org mods follow the newest **stable GT:NH release** (tested together; set
