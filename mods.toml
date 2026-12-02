@@ -134,10 +134,12 @@ github = "FalsePattern/FalseTweaks"
 side = "client"
 asset = '^falsetweaks-mc1\.7\.10-[0-9.]+\.jar$'
 
-[[mod]]
-name = "EntityCulling"
-curseforge = "entityculling"
-side = "client"
+# REMOVED: Beddium already does entity culling; a second culler is redundant at best.
+#   Re-add only if you switch to Angelica:
+# [[mod]]
+# name = "EntityCulling"
+# curseforge = "entityculling-unofficial"   # tclproject backport, 1.0.1 (2023, unmaintained)
+# side = "client"
 
 # ── To switch to Angelica: delete Beddium, FalseTweaks, SmoothFont (and
 #    EntityCulling) above/below, then uncomment this block. ──
