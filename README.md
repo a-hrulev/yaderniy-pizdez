@@ -31,6 +31,14 @@ Two packs come from the same `mods.toml`. The **server is the same for both**, s
 `/pack/pack.toml` to `/pack-angelica/pack.toml` (or back again). Then launch. The updater removes the other renderer's jars by itself.
 Worlds and settings stay. Or import the other zip as a second instance.
 
+The Angelica pack seeds `config/angelica-options.json` with two settings. The file is only written when it doesn't exist yet,
+so your own video settings are kept:
+- **Multi-Draw Mode = Direct.** With lwjgl3ify, Angelica's first launch picks *Indirect*. On Intel's Windows OpenGL driver
+  (Iris Xe etc.) that makes whole chunks flicker in and out ([Angelica#2338](https://github.com/GTNewHorizons/Angelica/issues/2338)).
+- **Particle Batching = off.** With Fancy Block Particles on, it sprays particles across the whole screen ([Angelica#2237](https://github.com/GTNewHorizons/Angelica/issues/2237), still open).
+
+You can change both in-game under *Options → Video Settings → Advanced*.
+
 ## Server — once
 ```bash
 # needs Java 25 (21 also works server-side), ~6 GB RAM.  Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)

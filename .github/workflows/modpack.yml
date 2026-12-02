@@ -104,6 +104,7 @@ jobs:
             echo "::error::Some files could not be installed - see log above"; exit 1
           fi
           ls mods | grep -qi '^angelica' || { echo "::error::Angelica missing after switching"; exit 1; }
+          grep -q '"DIRECT"' config/angelica-options.json || { echo "::error::config/angelica-options.json not seeded"; exit 1; }
           if ls mods | grep -qiE '^(beddium|falsetweaks)'; then echo "::error::Beddium/FalseTweaks left behind after switching to Angelica"; exit 1; fi
           echo "### Installed files (after switching to Angelica)" >> "$GITHUB_STEP_SUMMARY"
           ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"

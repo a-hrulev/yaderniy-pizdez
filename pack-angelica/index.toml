@@ -1,6 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/angelica-options.json"
+hash = "b93dbd60dcd16e9e656684493be5b73976534098912d8c6046ebfc35099384e6"
+preserve = true
+
+[[files]]
 file = "config/archaicfix.cfg"
 hash = "3d4932db3ed0e6f3a034f103ffde4e872385aca5f6bad4dbbc224c84903a0e6a"
 

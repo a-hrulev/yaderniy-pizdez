@@ -45,6 +45,12 @@ PACK = ROOT / "pack"
 DEFAULT_VARIANT = "beddium"
 VARIANTS = ("beddium", "angelica")
 VARIANT_SRC = ROOT / "variants"
+# Files in generated variant packs that only seed a default: installed when missing, never
+# overwritten afterwards (packwiz `preserve = true`), so players keep their own changes.
+# Only honoured for pack-<variant>/ (pack/ is indexed by real packwiz, which drops the flag).
+PRESERVE = {
+    "angelica": {"config/angelica-options.json"},
+}
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 GTNH_ORGS = {"gtnewhorizons", "gtnh-museum"}
@@ -486,7 +492,7 @@ def refresh_index() -> None:
     log("  (index refreshed without packwiz)")
 
 
-def index_dir(pack_dir: Path) -> None:
+def index_dir(pack_dir: Path, preserve: set[str] = frozenset()) -> None:
     """Minimal re-implementation of `packwiz refresh` for the pack in pack_dir."""
     ignore = {"pack.toml", "index.toml", ".packwizignore"}
     pats = []
@@ -507,6 +513,8 @@ def index_dir(pack_dir: Path) -> None:
         lines += ["[[files]]", f"file = {toml_str(rel)}", f"hash = {toml_str(h)}"]
         if meta:
             lines.append("metafile = true")
+        if rel in preserve:
+            lines.append("preserve = true")
         lines.append("")
     (pack_dir / "index.toml").write_text("\n".join(lines), encoding="utf-8")
     ih = hashlib.sha256((pack_dir / "index.toml").read_bytes()).hexdigest()
@@ -536,7 +544,10 @@ def build_variants(entries: list[Entry]) -> None:
         pt = (out / "pack.toml").read_text(encoding="utf-8")
         pt = re.sub(r'(?m)^name\s*=\s*"([^"]*)"', lambda m: f'name = "{m.group(1)} ({v.capitalize()})"', pt, count=1)
         (out / "pack.toml").write_text(pt, encoding="utf-8")
-        index_dir(out)
+        missing = PRESERVE.get(v, set()) - {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
+        if missing:
+            die(f"PRESERVE lists files that are not in {out.name}/: {', '.join(sorted(missing))}")
+        index_dir(out, PRESERVE.get(v, set()))
         n = sum(1 for _ in out.rglob("*.pw.toml"))
         log(f"  built {out.name}/ ({n} metafiles)")
 
