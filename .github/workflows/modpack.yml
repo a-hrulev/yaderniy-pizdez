@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "update = bump mods, sync = only apply mods.toml, check = dry run"
+        description: "update = bump mods, sync = only apply mods.toml, check = dry run, lookup = validate CurseForge slugs"
         type: choice
-        options: [update, sync, check]
+        options: [update, sync, check, lookup]
         default: update
       mods:
         description: "(optional) only update these ids, space separated"
@@ -72,16 +72,17 @@ jobs:
           case "$ACTION" in
             update) python -u tools/pack.py update ${{ inputs.mods }} 2>&1 | tee tool.log ;;
             check)  python -u tools/pack.py check 2>&1 | tee tool.log ;;
+            lookup) python -u tools/pack.py lookup 2>&1 | tee tool.log ;;
             *)      python -u tools/pack.py sync 2>&1 | tee tool.log ;;
           esac
           { echo '### `'"$ACTION"'`'; echo '```'; cat tool.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$ACTION" != check ]; then
+          if [ "$ACTION" = sync ] || [ "$ACTION" = update ]; then
             echo '### Pending changes' >> "$GITHUB_STEP_SUMMARY"
             git status --short >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - uses: actions/setup-java@v4
-        if: env.ACTION != 'check'
+        if: (env.ACTION == 'sync' || env.ACTION == 'update')
         with:
           distribution: temurin
           java-version: |
@@ -89,7 +90,7 @@ jobs:
             21
 
       - name: Verify every file downloads (client + server)
-        if: env.ACTION != 'check'
+        if: (env.ACTION == 'sync' || env.ACTION == 'update')
         run: |
           ( cd pack && python -m http.server 8000 >/dev/null 2>&1 & )
           sleep 2
@@ -103,7 +104,7 @@ jobs:
           ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Boot test (Forge server + lwjgl3ify, Java 21)
-        if: env.ACTION != 'check' && (github.event_name == 'push' || inputs.boot_test)
+        if: (env.ACTION == 'sync' || env.ACTION == 'update') && (github.event_name == 'push' || inputs.boot_test)
         run: |
           set -e
           mkdir -p /tmp/srv && cd /tmp/srv
@@ -141,7 +142,7 @@ jobs:
           done
 
       - name: Upload logs
-        if: always() && env.ACTION != 'check'
+        if: always() && (env.ACTION == 'sync' || env.ACTION == 'update')
         uses: actions/upload-artifact@v4
         with:
           name: logs
@@ -153,7 +154,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit
-        if: env.ACTION != 'check'
+        if: (env.ACTION == 'sync' || env.ACTION == 'update')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

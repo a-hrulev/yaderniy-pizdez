@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 import urllib.error
 import urllib.request
@@ -371,6 +372,30 @@ def apply_github(e: Entry, settings: dict, bump: bool, dry: bool, changes: list)
 
 
 # ───────────────────────────── CurseForge / Modrinth ─────────────────
+def cf_project(slug: str) -> dict:
+    """Look up a CurseForge *mod* by slug via cfwidget (no API key needed)."""
+    url = f"https://api.cfwidget.com/minecraft/mc-mods/{slug}"
+    for attempt in range(6):
+        req = urllib.request.Request(url, headers={"User-Agent": "yaderniy-pizdez-pack"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                if r.status == 202:  # cfwidget is fetching it for the first time
+                    time.sleep(10)
+                    continue
+                return json.load(r)
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                die(f"CurseForge mod '{slug}' not found - copy the slug from the mod's CurseForge URL")
+            if attempt == 5:
+                raise
+            time.sleep(5)
+    die(f"cfwidget kept returning 'queued' for {slug}")
+
+
+def cf_has_1710(p: dict) -> bool:
+    return any("1.7.10" in f.get("versions", []) for f in p.get("files", []))
+
+
 def apply_packwiz_source(e: Entry, dry: bool, changes: list) -> None:
     path = e.meta_path
     old = read_meta(path)
@@ -390,6 +415,13 @@ def apply_packwiz_source(e: Entry, dry: bool, changes: list) -> None:
     if old:
         path.unlink()
     args = [cmd, "add", e.ref]
+    if cmd == "curseforge":
+        # resolve the slug to a project id first: `packwiz curseforge add <slug>` falls back
+        # to a fuzzy search (and an interactive menu) when the slug is not an exact mod slug
+        proj = cf_project(e.ref)
+        if not cf_has_1710(proj):
+            die(f"{e.name}: CurseForge project '{proj.get('title')}' has no 1.7.10 files")
+        args = [cmd, "add", "--addon-id", str(proj["id"])]
     if e.version:
         args += ["--file-id", e.version] if cmd == "curseforge" else ["--version-id", e.version]
     # answer "n" to "add dependencies?" - dependencies must be listed in mods.toml explicitly,
@@ -521,6 +553,28 @@ def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
     return 0
 
 
+def cmd_lookup() -> int:
+    """Validate every CurseForge slug in mods.toml (id, title, newest 1.7.10 file)."""
+    _, entries = load_entries()
+    bad = 0
+    for e in entries:
+        if e.source != "curseforge":
+            continue
+        try:
+            p = cf_project(e.ref)
+        except SystemExit:
+            bad += 1
+            continue
+        files = sorted((f for f in p.get("files", []) if "1.7.10" in f.get("versions", [])),
+                       key=lambda f: f.get("uploaded_at", ""), reverse=True)
+        top = files[0] if files else {}
+        ok = "ok " if files else "NO-1.7.10"
+        bad += 0 if files else 1
+        log(f"{ok:9} {e.ref:28} id={p.get('id'):<8} {p.get('title', '')[:34]:34} "
+            f"{top.get('name', '-')} ({top.get('uploaded_at', '')[:10]}, {top.get('type', '')})")
+    return 1 if bad else 0
+
+
 def cmd_list() -> int:
     _, entries = load_entries()
     for e in entries:
@@ -537,6 +591,7 @@ def main() -> int:
     up.add_argument("mods", nargs="*")
     sub.add_parser("check", help="show available updates without changing anything")
     sub.add_parser("list", help="list mods and their current files")
+    sub.add_parser("lookup", help="validate CurseForge slugs (needs internet access to cfwidget)")
     a = ap.parse_args()
     if sys.version_info < (3, 11):
         die("Python 3.11+ required")
@@ -546,6 +601,8 @@ def main() -> int:
         return cmd_sync(bump=True, only=set(a.mods) or None, dry=False)
     if a.cmd == "check":
         return cmd_sync(bump=True, only=None, dry=True)
+    if a.cmd == "lookup":
+        return cmd_lookup()
     return cmd_list()
 
 
