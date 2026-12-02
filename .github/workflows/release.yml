@@ -59,6 +59,9 @@ jobs:
           rm -f "$D/instance.cfg"
           sed "s#__PACK_URL__#${{ steps.v.outputs.pack_url }}#g" instance/instance.cfg > "$D/instance.cfg"
           cp bootstrap.jar "$D/.minecraft/packwiz-installer-bootstrap.jar"
+          for f in instance.cfg mmc-pack.json patches/org.lwjgl3.json patches/me.eigenraven.lwjgl3ify.forgepatches.json .minecraft/packwiz-installer-bootstrap.jar; do
+            test -f "$D/$f" || { echo "::error::missing $f in instance"; find build; exit 1; }
+          done
           (cd build && zip -qr ../YaderniyPizdez-Prism.zip "Yaderniy Pizdez")
           unzip -l YaderniyPizdez-Prism.zip
 
