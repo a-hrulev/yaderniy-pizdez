@@ -1,0 +1,8 @@
+name = "ArchaicFix"
+filename = "archaicfix-0.8.2.jar"
+side = "both"
+
+[download]
+url = "https://github.com/embeddedt/ArchaicFix/releases/download/0.8.2/archaicfix-0.8.2.jar"
+hash-format = "sha256"
+hash = "cf51b3af5b948ec963c8dbfb26d25340bbb66c71e2c857984183de718e3e2f43"
