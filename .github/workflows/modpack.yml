@@ -108,6 +108,7 @@ jobs:
         run: |
           set -e
           mkdir -p /tmp/srv && cd /tmp/srv
+          exec > >(tee -a /tmp/srv/boot.log) 2>&1
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
           cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
           "$JAVA_HOME_21_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack.toml
@@ -135,7 +136,7 @@ jobs:
       - name: Report as annotation   # readable via API / the run page
         if: failure() || env.ACTION == 'check' || env.ACTION == 'lookup'
         run: |
-          for f in tool.log /tmp/verify/install.log /tmp/srv/server.log; do
+          for f in tool.log /tmp/verify/install.log /tmp/srv/boot.log /tmp/srv/server.log; do
             [ -f "$f" ] || continue
             msg=$(tail -n 60 "$f" | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
             if [ "${{ job.status }}" = success ]; then lvl=notice; else lvl=error; fi
@@ -150,6 +151,7 @@ jobs:
           path: |
             /tmp/verify/install.log
             /tmp/srv/server.log
+            /tmp/srv/boot.log
             /tmp/srv/logs/fml-server-latest.log
             /tmp/srv/crash-reports/
           if-no-files-found: ignore
