@@ -59,6 +59,9 @@ jobs:
           rm -f "$D/instance.cfg"
           sed "s#__PACK_URL__#${{ steps.v.outputs.pack_url }}#g" instance/instance.cfg > "$D/instance.cfg"
           cp bootstrap.jar "$D/.minecraft/packwiz-installer-bootstrap.jar"
+          # Without ConfigVersion, Prism parses instance.cfg with its legacy parser, which strips the
+          # backslashes in \"$INST_JAVA\" -> unquoted "C:\Program Files\..." -> pre-launch fails
+          grep -qx 'ConfigVersion=1.3' "$D/instance.cfg" || { echo "::error::instance.cfg needs ConfigVersion=1.3"; exit 1; }
           for f in instance.cfg mmc-pack.json patches/org.lwjgl3.json patches/me.eigenraven.lwjgl3ify.forgepatches.json .minecraft/packwiz-installer-bootstrap.jar; do
             test -f "$D/$f" || { echo "::error::missing $f in instance"; find build; exit 1; }
           done
