@@ -55,7 +55,7 @@ metafile = true
 
 [[files]]
 file = "mods/beddium.pw.toml"
-hash = "0d30e84c4159cdfff59954c907c623f70fe415ad4eb1b05c0bd9df6e39b0df74"
+hash = "fd3fde3c5c3931da1567c04828b58c8acbfc6119a66c52e55941bfe72b508791"
 metafile = true
 
 [[files]]

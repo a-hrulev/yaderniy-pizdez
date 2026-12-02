@@ -125,8 +125,8 @@ note = "1.7.10 build abandoned (2023); low value next to ArchaicFix/Hodgepodge"
 name = "Beddium"
 github = "vfx-dev/Beddium"
 side = "client"
-tag = '-j8$'
-note = "j8 build runs on any Java; switch tag to '-j25$' only if every client uses Java 25"
+tag = '-j25$'
+note = "Java 25 build. The -j8 build refuses to run with lwjgl3ify, and 1.2.4+ has no -j21 build (last: 1.2.3-j21)"
 
 [[mod]]
 name = "FalseTweaks"
