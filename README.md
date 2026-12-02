@@ -2,7 +2,7 @@
 
 Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…), on the
 modern 1.7.10 stack: **Java 25 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks,
-**Beddium + FalseTweaks** (renderer), **Lumi** (lighting).
+**Beddium + FalseTweaks** (renderer, or **Angelica** as an alternative), **Lumi** (lighting).
 
 Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server start pulls exactly what is in
 [`pack/`](pack) on `main`, verified by sha256.
@@ -14,6 +14,22 @@ Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server 
    *Edit → Settings → Java → Java installation → Download Java* → Java 25 (Adoptium/Temurin), select it.
 4. Memory: *Edit → Settings → Java → Memory* — **4 GB** max is plenty; on an 8 GB PC don't go higher.
 5. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
+
+Changing settings in-game (Numpad 0) and HBM's 528 mode: see **[SETTINGS.md](SETTINGS.md)**.
+
+## Renderer: Beddium or Angelica
+Two packs come from the same `mods.toml`. The **server is the same for both**, so every player can pick their own.
+
+| | Beddium (default) | Angelica |
+|---|---|---|
+| pack URL | `…/main/pack/pack.toml` | `…/main/pack-angelica/pack.toml` |
+| renderer mods | Beddium + FalseTweaks + SmoothFont | Angelica (GT:NH-stable version) |
+| shaders | no | yes (Iris backport) |
+| Prism zip | `YaderniyPizdez-Prism.zip` | `YaderniyPizdez-Angelica-Prism.zip` |
+
+**To switch an existing instance:** *Edit → Settings → Custom commands*. In the pre-launch command, change
+`/pack/pack.toml` to `/pack-angelica/pack.toml` (or back again). Then launch. The updater removes the other renderer's jars by itself.
+Worlds and settings stay. Or import the other zip as a second instance.
 
 ## Server — once
 ```bash
@@ -34,10 +50,11 @@ Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its to
 | update all mods | *Actions → Modpack → Run workflow → `update`* (optional: list ids to update only those) |
 | see what would update | same, `check` |
 | pin a version | `version = "<tag / CF file-id>"` in its block |
-| ship a config | put the file in `pack/config/` |
+| ship a config | put the file in `pack/config/` (Angelica-only override: `variants/angelica/config/`) |
+| renderer-specific mod | add `renderer = "beddium"` or `"angelica"` to its block (client-only mods) |
 
 On each change the **Modpack** workflow: resolves versions → verifies every file downloads →
-**boots a real Forge + lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/` + [`CHANGELOG.md`](CHANGELOG.md).
+**boots a real Forge + lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/`, the generated `pack-angelica/` and [`CHANGELOG.md`](CHANGELOG.md).
 If it fails, nothing reaches players; the error shows as an annotation on the run. (Client-only mods can't be boot-tested in CI.)
 
 Version rules: GTNH-org mods follow the newest **stable GT:NH release** (tested together; set
@@ -51,10 +68,13 @@ library patches): run *Actions → Build instance & server zips*, then re-import
 
 ## Notes
 - `pack/config/lwjgl3ify.cfg` turns off lwjgl3ify's `stbiTextureStitching` — FalseTweaks' `textureOptimizations` does the same job (plus threaded animated textures) and refuses to start next to it.
+- `pack/config/falsetweaks.cfg` turns off FalseTweaks' `threadedChunkUpdates`. Its OpenComputers mixin no longer matches OC 1.12.6+
+  ("Critical injection failure … RenderStateMixin", OpenComputers fails to load). Re-enable it when a FalseTweaks release after 4.4.5 fixes that.
 - `pack/config/archaicfix.cfg` turns off ArchaicFix's Phosphor — Lumi replaces it and both enabled = startup crash (caught by CI).
   Lumi also flips CoreTweaks `fix_heightmap_range` to false on first launch.
-- Do **not** add Angelica, OptiFine, FastCraft, Neodymium or another entity-culling mod next to Beddium.
-  To try Angelica instead: remove Beddium, FalseTweaks, SmoothFont, uncomment Angelica in `mods.toml`.
+- Do **not** add OptiFine, FastCraft, Neodymium or another entity-culling mod. Never put Angelica and Beddium in the same pack.
+- Angelica + Lumi: there is an open Lumi issue ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). Lumi has to stay, because the server runs it.
+  If the Angelica pack shows lighting bugs, report them there or go back to Beddium.
 - HBM: `/ntmclient` for client toggles. Its `1.32_enableImpactWorldProvider` is known to clash with Hardcore Darkness — if Darkerer's darkness misbehaves, set it to false.
   Shaders break HBM guns (fix: *Shader Fixer*) — shaders need Angelica anyway.
 - Fancy Block Particles and Dynamic Surroundings are the heaviest client mods here; drop them first on weak PCs.

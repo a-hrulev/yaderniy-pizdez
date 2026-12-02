@@ -1,0 +1,8 @@
+name = "Antique Atlas Overlay"
+filename = "AntiqueAtlasOverlay-1.7.10-1.2.jar"
+side = "client"
+
+[download]
+url = "https://github.com/Kenkron/AntiqueAtlasOverlay/releases/download/1.7.10-1.2/AntiqueAtlasOverlay-1.7.10-1.2.jar"
+hash-format = "sha256"
+hash = "288cc7e2102d3007c1da557228d54b85d12d83a3a295298be175277c7ff49262"

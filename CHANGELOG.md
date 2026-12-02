@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02 — OpenComputers crash fix, Angelica variant, settings guide
+
+- FalseTweaks `threadedChunkUpdates` off (`pack/config/falsetweaks.cfg`). Its OpenComputers mixin
+  fails on OC 1.12.6+ → "Critical injection failure … RenderStateMixin" → OpenComputers didn't load.
+- New pack `pack-angelica/`: **added** Angelica → `angelica-2.2.46.jar` (GT:NH 2.9.2). It drops Beddium, FalseTweaks and SmoothFont.
+  Release has `YaderniyPizdez-Angelica-Prism.zip`.
+- `SETTINGS.md`: the in-game config GUI (Carbon Config, Numpad 0) and HBM 528 mode.
+
 ## 2026-12-02 — Java 25 for clients
 
 - Beddium: `beddium-mc1.7.10-1.2.5-j8.jar` → `beddium-mc1.7.10-1.2.5-j25.jar`

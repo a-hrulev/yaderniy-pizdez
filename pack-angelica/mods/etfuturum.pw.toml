@@ -1,0 +1,8 @@
+name = "Et Futurum Requiem"
+filename = "etfuturum-2.6.66-GTNH.jar"
+side = "both"
+
+[download]
+url = "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.6.66-GTNH/etfuturum-2.6.66-GTNH.jar"
+hash-format = "sha256"
+hash = "555218dc65b1459f32214d1ba38cd56e65559783ea2ec0c32bcb1e177c07494d"

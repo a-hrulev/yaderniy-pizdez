@@ -1,0 +1,13 @@
+name = "Armored Arms"
+filename = "ArmoredArms-v1.3.9-1.7.10-release.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "244dac06b5d7228f26543dd96f78860b7850a4c9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8840716
+project-id = 1331377

@@ -1,0 +1,8 @@
+name = "WAILA"
+filename = "Waila-1.19.36.jar"
+side = "both"
+
+[download]
+url = "https://github.com/GTNewHorizons/waila/releases/download/1.19.36/Waila-1.19.36.jar"
+hash-format = "sha256"
+hash = "7d927170e646760e1aa1edfb81766aa159bcc7ce7cad2a162e78b5ebe6afffd4"

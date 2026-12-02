@@ -5,6 +5,10 @@ file = "config/archaicfix.cfg"
 hash = "3d4932db3ed0e6f3a034f103ffde4e872385aca5f6bad4dbbc224c84903a0e6a"
 
 [[files]]
+file = "config/falsetweaks.cfg"
+hash = "8925995d436e766fc3556bebf91b2ca8ccea093d90897a49d4c45bf239f66659"
+
+[[files]]
 file = "config/lwjgl3ify.cfg"
 hash = "b42f2a39050c1f8795105834cfce1edf19de0f60ba4f20382d20e99acee7bd28"
 
