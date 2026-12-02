@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 — Angelica rendering fixes
+
+- `pack-angelica/` seeds `config/angelica-options.json` (installed only if missing):
+  `multi_draw_mode = DIRECT` fixes chunks flickering on Intel iGPUs (Angelica#2338), and
+  `enable_deferred_batching = false` fixes Fancy Block Particles filling the screen (Angelica#2237).
+
 ## 2026-12-02 — OpenComputers crash fix, Angelica variant, settings guide
 
 - FalseTweaks `threadedChunkUpdates` off (`pack/config/falsetweaks.cfg`). Its OpenComputers mixin
