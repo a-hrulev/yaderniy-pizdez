@@ -7,6 +7,9 @@ Modpack manager for a packwiz pack driven by mods.toml.
     python tools/pack.py check           show available updates, change nothing
     python tools/pack.py list            show what is in the pack
 
+Mods tagged `renderer = "angelica"` / `renderer = "beddium"` in mods.toml only go into that
+variant. pack/ is the Beddium pack; pack-angelica/ is generated from it on every sync/update.
+
 GitHub mods are handled here (packwiz's own GitHub support picks releases by date,
 which downgrades GTNH mods that publish back-ports, and can pick -dev/-sources jars).
 CurseForge / Modrinth mods are delegated to the `packwiz` CLI.
@@ -37,6 +40,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODS_TOML = ROOT / "mods.toml"
 PACK = ROOT / "pack"
+# Renderer variants. "beddium" is the main pack in pack/. Every other variant gets a generated
+# pack-<name>/ (= pack/ minus mods tagged for another renderer, plus variants/<name>/).
+DEFAULT_VARIANT = "beddium"
+VARIANTS = ("beddium", "angelica")
+VARIANT_SRC = ROOT / "variants"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 GTNH_ORGS = {"gtnewhorizons", "gtnh-museum"}
@@ -197,14 +205,22 @@ class Entry:
     id: str = ""
     folder: str = "mods"
     filename: str | None = None
+    renderer: str | None = None  # None = in every variant
+
+    @property
+    def base(self) -> Path:
+        """Where the metafile lives: pack/ for shared + default-variant mods, else variants/<name>/."""
+        if self.renderer and self.renderer != DEFAULT_VARIANT:
+            return VARIANT_SRC / self.renderer
+        return PACK
 
     @property
     def meta_path(self) -> Path:
-        return (PACK / self.folder / f"{self.id}.pw.toml") if self.folder else (PACK / f"{self.id}.pw.toml")
+        return (self.base / self.folder / f"{self.id}.pw.toml") if self.folder else (self.base / f"{self.id}.pw.toml")
 
     @property
     def rel(self) -> str:
-        return self.meta_path.relative_to(PACK).as_posix()
+        return self.meta_path.relative_to(self.base).as_posix()
 
 
 def load_entries() -> tuple[dict, list[Entry]]:
@@ -235,9 +251,17 @@ def load_entries() -> tuple[dict, list[Entry]]:
             id=m.get("id", default_id),
             folder=m.get("folder", "mods"),
             filename=m.get("filename"),
+            renderer=m.get("renderer"),
         )
         if e.side not in ("both", "client", "server"):
             die(f"{name}: side must be both/client/server")
+        if e.renderer is not None and e.renderer not in VARIANTS:
+            die(f"{name}: renderer must be one of {', '.join(VARIANTS)}")
+        if e.renderer and e.renderer != DEFAULT_VARIANT:
+            if src != "github":
+                die(f"{name}: renderer-only mods outside pack/ must be GitHub mods (packwiz only manages pack/)")
+            if e.side == "both":
+                die(f"{name}: renderer-only mods must be side = \"client\" (the server runs pack/)")
         if e.rel in seen:
             die(f"duplicate metafile {e.rel} - give one of the entries an explicit id")
         if src in ("curseforge", "modrinth") and e.id != ref:
@@ -458,18 +482,23 @@ def refresh_index() -> None:
     if packwiz_bin():
         run_packwiz(["refresh"])
         return
-    # Fallback: minimal re-implementation of `packwiz refresh`.
+    index_dir(PACK)
+    log("  (index refreshed without packwiz)")
+
+
+def index_dir(pack_dir: Path) -> None:
+    """Minimal re-implementation of `packwiz refresh` for the pack in pack_dir."""
     ignore = {"pack.toml", "index.toml", ".packwizignore"}
     pats = []
-    pi = PACK / ".packwizignore"
+    pi = pack_dir / ".packwizignore"
     if pi.exists():
         pats = [l.strip() for l in pi.read_text().splitlines() if l.strip() and not l.startswith("#")]
     import fnmatch
     files = []
-    for p in sorted(PACK.rglob("*")):
+    for p in sorted(pack_dir.rglob("*")):
         if not p.is_file():
             continue
-        rel = p.relative_to(PACK).as_posix()
+        rel = p.relative_to(pack_dir).as_posix()
         if rel in ignore or any(fnmatch.fnmatch(rel, pt.strip("/")) or rel.startswith(pt.strip("/") + "/") for pt in pats):
             continue
         files.append((rel, hashlib.sha256(p.read_bytes()).hexdigest(), rel.endswith(".pw.toml")))
@@ -479,17 +508,43 @@ def refresh_index() -> None:
         if meta:
             lines.append("metafile = true")
         lines.append("")
-    (PACK / "index.toml").write_text("\n".join(lines), encoding="utf-8")
-    ih = hashlib.sha256((PACK / "index.toml").read_bytes()).hexdigest()
-    pt = (PACK / "pack.toml").read_text(encoding="utf-8")
+    (pack_dir / "index.toml").write_text("\n".join(lines), encoding="utf-8")
+    ih = hashlib.sha256((pack_dir / "index.toml").read_bytes()).hexdigest()
+    pt = (pack_dir / "pack.toml").read_text(encoding="utf-8")
     pt = re.sub(r'(?ms)(\[index\].*?^hash\s*=\s*)"[^"]*"', rf'\g<1>"{ih}"', pt, count=1)
-    (PACK / "pack.toml").write_text(pt, encoding="utf-8")
-    log("  (index refreshed without packwiz)")
+    (pack_dir / "pack.toml").write_text(pt, encoding="utf-8")
+
+
+def build_variants(entries: list[Entry]) -> None:
+    """Generate pack-<variant>/ for every non-default renderer from pack/ + variants/<name>/."""
+    for v in VARIANTS:
+        if v == DEFAULT_VARIANT:
+            continue
+        out = ROOT / f"pack-{v}"
+        drop = {e.meta_path.resolve() for e in entries if e.renderer and e.renderer != v and e.base == PACK}
+        if out.exists():
+            shutil.rmtree(out)
+        for src_dir in (PACK, VARIANT_SRC / v):
+            if not src_dir.exists():
+                continue
+            for p in sorted(src_dir.rglob("*")):
+                if not p.is_file() or p.name == "index.toml" or p.resolve() in drop:
+                    continue
+                dst = out / p.relative_to(src_dir)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(p, dst)
+        pt = (out / "pack.toml").read_text(encoding="utf-8")
+        pt = re.sub(r'(?m)^name\s*=\s*"([^"]*)"', lambda m: f'name = "{m.group(1)} ({v.capitalize()})"', pt, count=1)
+        (out / "pack.toml").write_text(pt, encoding="utf-8")
+        index_dir(out)
+        n = sum(1 for _ in out.rglob("*.pw.toml"))
+        log(f"  built {out.name}/ ({n} metafiles)")
 
 
 # ───────────────────────────── commands ─────────────────────────────
 def managed_dirs(entries: list[Entry]) -> set[Path]:
-    return {(PACK / e.folder) if e.folder else PACK for e in entries} | {PACK / "mods"}
+    dirs = {(e.base / e.folder) if e.folder else e.base for e in entries} | {PACK / "mods"}
+    return dirs | {VARIANT_SRC / v / "mods" for v in VARIANTS if v != DEFAULT_VARIANT}
 
 
 def remove_orphans(entries: list[Entry], dry: bool, changes: list) -> None:
@@ -563,6 +618,7 @@ def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
         log(f"\n{len(changes)} change(s) available." if changes else "\nEverything is up to date.")
         return 0
     refresh_index()
+    build_variants(entries)
     write_changelog(changes, "update" if bump else "sync")
     log(f"\nDone: {len(changes)} change(s).")
     return 0
@@ -594,7 +650,8 @@ def cmd_list() -> int:
     _, entries = load_entries()
     for e in entries:
         m = read_meta(e.meta_path)
-        log(f"{e.side:6} {e.source:10} {e.name:40} {m.get('filename', '(not synced)')}")
+        tag = f"[{e.renderer}]" if e.renderer else ""
+        log(f"{e.side:6} {e.source:10} {e.name + ' ' + tag:40} {m.get('filename', '(not synced)')}")
     return 0
 
 

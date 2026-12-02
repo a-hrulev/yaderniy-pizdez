@@ -16,6 +16,7 @@
 #     asset   = regex for the release file        (GitHub only, when a release has several jars)
 #     tag     = regex the release tag must match  (GitHub only)
 #     id      = metafile name (default: derived from the name)
+#     renderer = "beddium" | "angelica"            only in that renderer's pack (pack/ or pack-angelica/)
 #     note    = free text, ignored by the tool
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -125,6 +126,7 @@ note = "1.7.10 build abandoned (2023); low value next to ArchaicFix/Hodgepodge"
 name = "Beddium"
 github = "vfx-dev/Beddium"
 side = "client"
+renderer = "beddium"
 tag = '-j25$'
 note = "Java 25 build. The -j8 build refuses to run with lwjgl3ify, and 1.2.4+ has no -j21 build (last: 1.2.3-j21)"
 
@@ -132,6 +134,8 @@ note = "Java 25 build. The -j8 build refuses to run with lwjgl3ify, and 1.2.4+ h
 name = "FalseTweaks"
 github = "FalsePattern/FalseTweaks"
 side = "client"
+renderer = "beddium"
+note = "Angelica refuses to run with it. threadedChunkUpdates is off (pack/config/falsetweaks.cfg): its OpenComputers mixin no longer matches OC 1.12.6+"
 asset = '^falsetweaks-mc1\.7\.10-[0-9.]+\.jar$'
 
 # REMOVED: Beddium already does entity culling; a second culler is redundant at best.
@@ -141,12 +145,15 @@ asset = '^falsetweaks-mc1\.7\.10-[0-9.]+\.jar$'
 # curseforge = "entityculling-unofficial"   # tclproject backport, 1.0.1 (2023, unmaintained)
 # side = "client"
 
-# ── To switch to Angelica: delete Beddium, FalseTweaks, SmoothFont (and
-#    EntityCulling) above/below, then uncomment this block. ──
-# [[mod]]
-# name = "Angelica"
-# github = "GTNewHorizons/Angelica"
-# side = "client"
+# Renderer variants: mods tagged renderer = "beddium" go only into pack/ (the default),
+# renderer = "angelica" only into the generated pack-angelica/. Untagged mods are in both.
+# The server always runs pack/, so renderer-specific mods must be client-only.
+[[mod]]
+name = "Angelica"
+github = "GTNewHorizons/Angelica"
+side = "client"
+renderer = "angelica"
+note = "Celeritas terrain + Iris shaders. Replaces Beddium, FalseTweaks and SmoothFont in pack-angelica/"
 
 [[mod]]
 name = "spark"
@@ -362,6 +369,7 @@ side = "client"
 name = "SmoothFont"
 curseforge = "smooth-font"
 side = "client"
+renderer = "beddium"
 note = "incompatible with Angelica (it has its own font renderer)"
 
 [[mod]]

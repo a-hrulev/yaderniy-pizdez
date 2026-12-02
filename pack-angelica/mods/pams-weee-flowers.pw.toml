@@ -1,0 +1,13 @@
+name = "Pam's Weee! Flowers"
+filename = "Pam's WeeeFlowers 1.7.2b.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "397173019a93e4471dc379692a16c89f7380c428"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 2206423
+project-id = 221910

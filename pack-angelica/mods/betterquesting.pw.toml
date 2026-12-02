@@ -1,0 +1,8 @@
+name = "BetterQuesting"
+filename = "BetterQuesting-3.8.94-GTNH.jar"
+side = "both"
+
+[download]
+url = "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.8.94-GTNH/BetterQuesting-3.8.94-GTNH.jar"
+hash-format = "sha256"
+hash = "8ed5a1f1ed38692c65d69282ee4b2ef357a261718b4101f8806d589da83659e5"

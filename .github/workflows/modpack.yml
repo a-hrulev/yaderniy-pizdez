@@ -12,6 +12,7 @@ on:
     paths:
       - "mods.toml"
       - "pack/**"
+      - "variants/**"
       - "tools/**"
       - "server/**"
       - ".github/workflows/modpack.yml"
@@ -89,18 +90,22 @@ jobs:
             8
             25
 
-      - name: Verify every file downloads (client + server)
+      - name: Verify every file downloads (client + server, both renderer variants)
         if: (env.ACTION == 'sync' || env.ACTION == 'update')
         run: |
-          ( cd pack && python -m http.server 8000 >/dev/null 2>&1 & )
+          ( python -m http.server 8000 >/dev/null 2>&1 & )
           sleep 2
           curl -fsSL -o /tmp/bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
           mkdir -p /tmp/verify && cd /tmp/verify && cp /tmp/bootstrap.jar .
-          "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack.toml 2>&1 | tee install.log
+          "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack/pack.toml 2>&1 | tee install.log
+          # switch the same folder to the Angelica pack, exactly like a player editing the URL in Prism
+          "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s client http://localhost:8000/pack-angelica/pack.toml 2>&1 | tee -a install.log
           if grep -qiE "failed to|exception|manual" install.log; then
             echo "::error::Some files could not be installed - see log above"; exit 1
           fi
-          echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
+          ls mods | grep -qi '^angelica' || { echo "::error::Angelica missing after switching"; exit 1; }
+          if ls mods | grep -qiE '^(beddium|falsetweaks)'; then echo "::error::Beddium/FalseTweaks left behind after switching to Angelica"; exit 1; fi
+          echo "### Installed files (after switching to Angelica)" >> "$GITHUB_STEP_SUMMARY"
           ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Boot test (Forge server + lwjgl3ify, Java 25)
@@ -111,7 +116,7 @@ jobs:
           exec > >(tee -a /tmp/srv/boot.log) 2>&1
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
           cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
-          "$JAVA_HOME_25_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack.toml
+          "$JAVA_HOME_25_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack/pack.toml
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
           mkfifo console; sleep infinity > console &
@@ -161,7 +166,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A pack CHANGELOG.md
+          git add -A pack pack-angelica variants CHANGELOG.md
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "pack: ${ACTION}" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
           git push origin "HEAD:${GITHUB_REF_NAME}"

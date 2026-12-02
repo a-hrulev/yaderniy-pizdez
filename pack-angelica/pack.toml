@@ -1,0 +1,13 @@
+name = "Yaderniy Pizdez (Angelica)"
+author = "a-hrulev"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "a6aee85781e6db374f63e2af204e0fe7f1de5d979bd31ced4b5bfcc9b844d5fe"
+
+[versions]
+forge = "10.13.4.1614"
+minecraft = "1.7.10"

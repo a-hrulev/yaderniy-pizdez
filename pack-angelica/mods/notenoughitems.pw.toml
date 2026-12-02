@@ -1,0 +1,8 @@
+name = "NotEnoughItems"
+filename = "NotEnoughItems-2.8.176-GTNH.jar"
+side = "both"
+
+[download]
+url = "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.8.176-GTNH/NotEnoughItems-2.8.176-GTNH.jar"
+hash-format = "sha256"
+hash = "7a7e31cfa52cb5f05d100856a58a8cd0354dcf5cbb87de554a17f2f2811e51a7"
