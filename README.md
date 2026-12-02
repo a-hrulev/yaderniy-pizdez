@@ -12,7 +12,8 @@ Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server 
 2. Prism → *Add Instance* → *Import* → pick the zip.
 3. Java **25** is required (Beddium only ships Java 8 and Java 25 builds, and the Java 8 one refuses to run with lwjgl3ify):
    *Edit → Settings → Java → Java installation → Download Java* → Java 25 (Adoptium/Temurin), select it.
-4. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
+4. Memory: *Edit → Settings → Java → Memory* — **4 GB** max is plenty; on an 8 GB PC don't go higher.
+5. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
 
 ## Server — once
 ```bash
@@ -49,6 +50,7 @@ Local use (optional): `python tools/pack.py sync|update|check|list|lookup` (Pyth
 library patches): run *Actions → Build instance & server zips*, then re-import the Prism zip (worlds/settings: copy `saves/`, `options.txt`).
 
 ## Notes
+- `pack/config/lwjgl3ify.cfg` turns off lwjgl3ify's `stbiTextureStitching` — FalseTweaks' `textureOptimizations` does the same job (plus threaded animated textures) and refuses to start next to it.
 - `pack/config/archaicfix.cfg` turns off ArchaicFix's Phosphor — Lumi replaces it and both enabled = startup crash (caught by CI).
   Lumi also flips CoreTweaks `fix_heightmap_range` to false on first launch.
 - Do **not** add Angelica, OptiFine, FastCraft, Neodymium or another entity-culling mod next to Beddium.
