@@ -1,1 +1,57 @@
-# yaderniy-pizdez
+# Yaderniy Pizdez
+
+Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…), on the
+modern 1.7.10 stack: **Java 21 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks,
+**Beddium + FalseTweaks** (renderer), **Lumi** (lighting).
+
+Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server start pulls exactly what is in
+[`pack/`](pack) on `main`, verified by sha256.
+
+## Play (Prism Launcher) — once
+1. Download **`YaderniyPizdez-Prism.zip`** from [Releases → latest](../../releases/tag/latest).
+2. Prism → *Add Instance* → *Import* → pick the zip.
+3. Java: Prism picks/downloads **Java 21** automatically (or *Edit → Settings → Java* → any Java 21).
+4. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
+
+## Server — once
+```bash
+# needs Java 21, ~6 GB RAM.  Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
+unzip YaderniyPizdez-Server.zip && cd server
+echo eula=true > eula.txt
+./start.sh                  # Windows: start.bat     options: JAVA=/path/java MEM=8G ./start.sh
+```
+Each start syncs the server-side mods (client-only mods are skipped) and launches
+`lwjgl3ify-forgePatches.jar` with `@java9args.txt`. If GitHub is unreachable it starts with what it has.
+
+## Maintain
+Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its top). You never touch `pack/mods/` by hand.
+
+| I want to… | Do this |
+|---|---|
+| add / remove a mod | edit `mods.toml` (GitHub web editor is fine) → commit |
+| update all mods | *Actions → Modpack → Run workflow → `update`* (optional: list ids to update only those) |
+| see what would update | same, `check` |
+| pin a version | `version = "<tag / CF file-id>"` in its block |
+| ship a config | put the file in `pack/config/` |
+
+On each change the **Modpack** workflow: resolves versions → verifies every file downloads →
+**boots a real Forge + lwjgl3ify server with the whole pack** → only then commits `pack/` + [`CHANGELOG.md`](CHANGELOG.md).
+If it fails, nothing reaches players; the error shows as an annotation on the run. (Client-only mods can't be boot-tested in CI.)
+
+Version rules: GTNH-org mods follow the newest **stable GT:NH release** (tested together; set
+`gtnh_channel = "latest"` to go bleeding-edge); everything else takes the highest non-prerelease version.
+CurseForge dependencies are **not** auto-added — list them in `mods.toml`.
+
+Local use (optional): `python tools/pack.py sync|update|check|list|lookup` (Python 3.11+, [packwiz](https://github.com/packwiz/packwiz) on PATH for CurseForge mods).
+
+**When lwjgl3ify changes version** (it's pinned in `mods.toml` because the Prism instance carries matching
+library patches): run *Actions → Build instance & server zips*, then re-import the Prism zip (worlds/settings: copy `saves/`, `options.txt`).
+
+## Notes
+- `pack/config/archaicfix.cfg` turns off ArchaicFix's Phosphor — Lumi replaces it and both enabled = startup crash (caught by CI).
+  Lumi also flips CoreTweaks `fix_heightmap_range` to false on first launch.
+- Do **not** add Angelica, OptiFine, FastCraft, Neodymium or another entity-culling mod next to Beddium.
+  To try Angelica instead: remove Beddium, FalseTweaks, SmoothFont, uncomment Angelica in `mods.toml`.
+- HBM: `/ntmclient` for client toggles. Its `1.32_enableImpactWorldProvider` is known to clash with Hardcore Darkness — if Darkerer's darkness misbehaves, set it to false.
+  Shaders break HBM guns (fix: *Shader Fixer*) — shaders need Angelica anyway.
+- Fancy Block Particles and Dynamic Surroundings are the heaviest client mods here; drop them first on weak PCs.

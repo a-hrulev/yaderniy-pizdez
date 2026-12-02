@@ -1,2 +1,77 @@
 # Changelog
 
+## 2026-12-02 — sync
+
+- **added** UniMixins → `+unimixins-all-1.7.10-0.3.2.jar`
+- **added** GTNHLib → `gtnhlib-0.11.58.jar`
+- **added** FalsePatternLib → `falsepatternlib-mc1.7.10-1.12.2.jar`
+- **added** CodeChickenCore → `CodeChickenCore-1.4.24.jar`
+- **added** CreativeCore → `creativecore-1.4.0-GTNH.jar`
+- **added** bdlib → `bdlib-1.11.1-GTNH.jar`
+- **added** AppleCore → `AppleCore-3.3.13.jar`
+- **added** lwjgl3ify → `lwjgl3ify-3.1.0.jar`
+- **added** lwjgl3ify forgePatches (server launcher) → `lwjgl3ify-forgePatches.jar`
+- **added** Hodgepodge → `hodgepodge-2.7.227.jar`
+- **added** ArchaicFix → `archaicfix-0.8.2.jar`
+- **added** CoreTweaks → `coretweaks-0.3.4.8-GTNH.jar`
+- **added** BugTorch → `bugtorch-1.3.1.jar`
+- **added** Beddium → `beddium-mc1.7.10-1.2.5-j8.jar`
+- **added** FalseTweaks → `falsetweaks-mc1.7.10-4.4.5.jar`
+- **added** Hbm's Nuclear Tech Mod → `HBM-NTM-.1.0.27_X5896.jar`
+- **added** Applied Energistics 2 Unofficial → `appliedenergistics2-rv3-beta-1104-GTNH.jar`
+- **added** AE2Stuff → `ae2stuff-0.10.20-GTNH.jar`
+- **added** ExtraCells 2 → `ExtraCells-2.5.35.jar`
+- **added** Wireless Crafting Terminal → `WirelessCraftingTerminal-1.12.17.jar`
+- **added** NotEnoughEnergistics → `NotEnoughEnergistics-1.8.0.jar`
+- **added** OpenComputers → `OpenComputers-1.12.71-GTNH.jar`
+- **added** Railcraft → `Railcraft-9.17.37.jar`
+- **added** Et Futurum Requiem → `etfuturum-2.6.66-GTNH.jar`
+- **added** Realistic Terrain Generation → `RTG-1.2.1-GTNH.jar`
+- **added** HungerOverhaul → `HungerOverhaul-1.1.0-GTNH.jar`
+- **added** The Spice of Life - Carrot Edition → `SpiceOfLife-2.2.13-carrot.jar`
+- **added** Darkerer → `darkerer-1.1.0.jar`
+- **added** SpecialAI → `SpecialAI-1.2.0.jar`
+- **added** BetterQuesting → `BetterQuesting-3.8.94-GTNH.jar`
+- **added** CraftTweaker → `CraftTweaker-3.4.8.jar`
+- **added** ServerUtilities → `ServerUtilities-2.5.4.jar`
+- **added** NetherPortalFix → `netherportalfix-1.4.0.jar`
+- **added** NaturesCompass → `naturescompass-1.5.2-GTNH.jar`
+- **added** Antique Atlas → `antiqueatlas-4.4.6-GTNH.jar`
+- **added** Antique Atlas Overlay → `AntiqueAtlasOverlay-1.7.10-1.2.jar`
+- **added** NotEnoughItems → `NotEnoughItems-2.8.176-GTNH.jar`
+- **added** WAILA → `Waila-1.19.36.jar`
+- **added** WAILA Harvestability → `WailaHarvestability-1.3.6-GTNH.jar`
+- **added** WAWLA → `Wawla-1.3.5-GTNH.jar`
+- **added** Inventory Tweaks → `inventorytweaks-1.7.1.jar`
+- **added** MouseTweaks → `MouseTweaks-2.5.4-GTNH.jar`
+- **added** Controlling → `controlling-2.1.10.jar`
+- **added** ChunkAPI → `chunkapi-mc1.7.10-0.8.4.jar`
+- **added** Carbon Config → `CarbonConfig-1.7.10-2.0.2.1.jar`
+- **added** CoroUtil → `coroutil-1.7.10-1.1.6.jar`
+- **added** Lumi → `lumi-mc1.7.10-1.2.2.jar`
+- **added** FoamFix → `FoamFix-1.7.10-universal-1.0.4.jar`
+- **added** spark → `spark-1.10.19-forge1710.jar`
+- **added** LagGoggles Legacy → `laggoggles-mc1.7.10-4.17.0.jar`
+- **added** Chunk Pregenerator → `Chunk-Pregenerator-1.7.10-4.4.9.3.jar`
+- **added** Pam's HarvestCraft → `Pam's HarvestCraft 1.7.10Lb.jar`
+- **added** Pam's Harvest the Nether → `Pam's Harvest the Nether 1.7.10a.jar`
+- **added** Pam's Simple Recipes → `Pam's Simple Recipes 1.7.10a.jar`
+- **added** Pam's Temperate Plants → `Pam's Temperate Plants 1.7.2b.zip`
+- **added** Pam's WeeeFlowers → `Pam's WeeeFlowers 1.7.2b.zip`
+- **added** Zombie Awareness → `zombieawareness-1.7.10-1.10.jar`
+- **added** Epic Siege Mod → `EpicSiegeMod-10.0.148.jar`
+- **added** GraveStone Mod → `GraveStone Mod 0.7.10.3.jar`
+- **added** Login Shield → `Login_Shield-1.7.10-2-gf6e21a7.jar`
+- **added** NotEnoughResources → `NotEnoughResources-1.7.10-0.1.0-128.jar`
+- **added** Catalogue Vintage → `catalogue-1.0.8-1.7.10.jar`
+- **added** Default Options → `defaultkeys-mc1.7.10-1.0.28.jar`
+- **added** TabFaces → `tabfaces-1.0.16.jar`
+- **added** Better Ping Display → `BetterPing-1.7.10-1.0.jar`
+- **added** CleanView → `CleanView-1.7.10-v2.jar`
+- **added** SmoothFont → `SmoothFont-1.7.10-1.15.3.jar`
+- **added** Lumy Skin Patch → `LumySkinPatch-1.0.13.jar`
+- **added** Armored Arms → `ArmoredArms-v1.3.9-1.7.10-release.jar`
+- **added** Dynamic Surroundings → `DynamicSurroundings-1.7.10-1.0.6.4.jar`
+- **added** SoundFilters → `SoundFilters-0.8_for_1.7.X.jar`
+- **added** Fancy Block Particles → `FancyBlockParticles-1.7.x-2.4.1.jar`
+

@@ -1,0 +1,13 @@
+name = "Fancy Block Particles"
+filename = "FancyBlockParticles-1.7.x-2.4.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "cd762baf83b226474807d55d0ea439b734a7f86a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 2632103
+project-id = 254441
