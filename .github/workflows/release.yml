@@ -1,0 +1,85 @@
+name: Build instance & server zips
+
+# Produces the one-time downloads, attached to the GitHub Release "latest":
+#   YaderniyPizdez-Prism.zip  -> Prism Launcher: Add Instance -> Import -> this zip
+#   YaderniyPizdez-Server.zip -> unzip on the host, run start.sh / start.bat
+# Both auto-update from pack/ afterwards, so you only re-download them when
+# lwjgl3ify's version changes (or the scripts in instance/ or server/ change).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "instance/**"
+      - "server/**"
+      - ".github/workflows/release.yml"
+      - "mods.toml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+
+      - name: Resolve versions
+        id: v
+        run: |
+          L=$(python3 -c 'import tomllib;print(next(m["version"] for m in tomllib.load(open("mods.toml","rb"))["mod"] if m.get("name")=="lwjgl3ify"))')
+          echo "lwjgl3ify=$L" >> "$GITHUB_OUTPUT"
+          echo "pack_url=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}/pack/pack.toml" >> "$GITHUB_OUTPUT"
+
+      - name: Download inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ steps.v.outputs.lwjgl3ify }}" -R GTNewHorizons/lwjgl3ify -p '*-multimc.zip' -O lwjgl3ify-multimc.zip
+          curl -fsSL -o bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
+
+      - name: Prism instance zip
+        run: |
+          set -e
+          D="build/Yaderniy Pizdez"
+          mkdir -p "$D/.minecraft"
+          unzip -q lwjgl3ify-multimc.zip -d "$D"
+          # some lwjgl3ify zips wrap everything in one folder - flatten it
+          if [ ! -f "$D/mmc-pack.json" ]; then sub=$(dirname "$(find "$D" -name mmc-pack.json | head -1)"); cp -r "$sub"/. "$D"/; rm -rf "$sub"; fi
+          rm -f "$D/instance.cfg"
+          sed "s#__PACK_URL__#${{ steps.v.outputs.pack_url }}#g" instance/instance.cfg > "$D/instance.cfg"
+          cp bootstrap.jar "$D/.minecraft/packwiz-installer-bootstrap.jar"
+          (cd build && zip -qr ../YaderniyPizdez-Prism.zip "Yaderniy Pizdez")
+          unzip -l YaderniyPizdez-Prism.zip
+
+      - name: Server zip
+        run: |
+          set -e
+          S=build/server && mkdir -p "$S" && cd "$S"
+          bash "$GITHUB_WORKSPACE/server/install-forge.sh" java
+          cp "$GITHUB_WORKSPACE/bootstrap.jar" packwiz-installer-bootstrap.jar
+          for f in start.sh start.bat; do sed "s#__PACK_URL__#${{ steps.v.outputs.pack_url }}#g" "$GITHUB_WORKSPACE/server/$f" > "$f"; done
+          chmod +x start.sh
+          cd .. && zip -qr ../YaderniyPizdez-Server.zip server && cd .. && unzip -l YaderniyPizdez-Server.zip | tail -n 15
+
+      - name: Publish to release "latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Prism instance + server bootstrap (lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}). Mods auto-update from ${{ steps.v.outputs.pack_url }} on every launch."
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest --title "Install files" --notes "$NOTES" --target "$GITHUB_SHA"
+          else
+            gh release edit latest --notes "$NOTES"
+          fi
+          gh release upload latest YaderniyPizdez-Prism.zip YaderniyPizdez-Server.zip --clobber

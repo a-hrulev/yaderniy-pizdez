@@ -70,9 +70,9 @@ jobs:
         run: |
           set -o pipefail
           case "$ACTION" in
-            update) python tools/pack.py update ${{ inputs.mods }} | tee tool.log ;;
-            check)  python tools/pack.py check | tee tool.log ;;
-            *)      python tools/pack.py sync | tee tool.log ;;
+            update) python -u tools/pack.py update ${{ inputs.mods }} 2>&1 | tee tool.log ;;
+            check)  python -u tools/pack.py check 2>&1 | tee tool.log ;;
+            *)      python -u tools/pack.py sync 2>&1 | tee tool.log ;;
           esac
           { echo '### `'"$ACTION"'`'; echo '```'; cat tool.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ "$ACTION" != check ]; then
@@ -130,6 +130,15 @@ jobs:
             ls crash-reports 2>/dev/null && cat crash-reports/* | head -n 200
             exit 1
           fi
+
+      - name: Report failure as annotation   # readable via API / the run page
+        if: failure()
+        run: |
+          for f in tool.log /tmp/verify/install.log /tmp/srv/server.log; do
+            [ -f "$f" ] || continue
+            msg=$(tail -n 60 "$f" | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
+            echo "::error title=tail of $f::$msg"
+          done
 
       - name: Upload logs
         if: always() && env.ACTION != 'check'
