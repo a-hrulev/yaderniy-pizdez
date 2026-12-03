@@ -1,6 +1,10 @@
 {
+  "performance": {
+    "use_entity_culling": false
+  },
   "advanced": {
     "multi_draw_mode": "DIRECT",
-    "enable_deferred_batching": false
+    "enable_deferred_batching": false,
+    "use_particle_culling": false
   }
 }
