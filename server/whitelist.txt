@@ -1,0 +1,5 @@
+# Players allowed on the server (white-list=true). One Minecraft name per line - EXACT spelling and case.
+# The launcher writes them into whitelist.json with offline-mode UUIDs on every start; other entries are kept.
+# Игроки, которым разрешён вход. Один ник Minecraft на строку - ТОЧНО как в игре (регистр важен).
+a_hrulev
+catpersikxvz

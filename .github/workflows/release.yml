@@ -88,12 +88,11 @@ jobs:
           javac -source 8 -target 8 -nowarn -d "$L" "$GITHUB_WORKSPACE/server/launcher/Launcher.java"
           printf 'packUrl=%s\nserverZip=https://github.com/%s/releases/download/latest/YaderniyPizdez-Server.zip\n' \
             "${{ steps.v.outputs.pack_url }}" "${{ github.repository }}" > "$L/launcher-defaults.properties"
-          cp "$GITHUB_WORKSPACE/server/server-defaults.properties" "$L/"
+          cp "$GITHUB_WORKSPACE/server/server-defaults.properties" "$GITHUB_WORKSPACE/server/whitelist.txt" "$L/"
           jar cfe server.jar yp.Launcher -C "$L" .
           cp server.jar "$GITHUB_WORKSPACE/server.jar"
           for f in start.sh start.bat; do sed "s#__PACK_URL__#${{ steps.v.outputs.pack_url }}#g" "$GITHUB_WORKSPACE/server/$f" > "$f"; done
           chmod +x start.sh
-          cp "$GITHUB_WORKSPACE/server/server-defaults.properties" .
           cd .. && zip -qr ../YaderniyPizdez-Server.zip server && cd .. && unzip -l YaderniyPizdez-Server.zip | tail -n 15
 
       - name: Publish to release "latest"

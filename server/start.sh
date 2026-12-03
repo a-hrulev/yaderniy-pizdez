@@ -13,9 +13,7 @@ MEM="${MEM:-6G}"
 JAVA_ARGS="${JAVA_ARGS:-}"
 "$JAVA" -jar packwiz-installer-bootstrap.jar -g -s server "$PACK_URL" \
   || echo "WARNING: pack sync failed - starting with the files already present / ВНИМАНИЕ: синхронизация не удалась - запуск с имеющимися файлами"
-# new server: the pack's settings (RTG, difficulty, motd, ...) / новый сервер: настройки сборки (RTG, сложность, ...)
-[ -f server.properties ] || cp server-defaults.properties server.properties
-# view-distance above 20: ArchaicFix raiseMaxRenderDistance, server only / дальность прорисовки больше 20
-[ -f config/archaicfix.cfg ] && sed -i -e '/raiseMaxRenderDistance=/d' -e 's/^general {$/general {\n    B:raiseMaxRenderDistance=true/' config/archaicfix.cfg
+# new world: pack server settings; whitelist; view-distance cap / новый мир: настройки сервера; белый список
+"$JAVA" -jar server.jar --prepare
 [ -f eula.txt ] || { echo "Accept the Minecraft EULA first / Сначала примите EULA Minecraft:  echo eula=true > eula.txt"; exit 1; }
 exec "$JAVA" -Xms"$MEM" -Xmx"$MEM" $JAVA_ARGS @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui
