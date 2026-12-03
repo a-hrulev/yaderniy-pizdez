@@ -38,6 +38,10 @@ file = "config/defaultoptions.txt"
 hash = "26aaab5aa868d1371bcfbf39ab4c2136ca7e84abfba2b843433106870e096be8"
 
 [[files]]
+file = "config/defaultworldgenerator.cfg"
+hash = "0411777b335490925c356a5206de3b5ab7c512236d0a8e1a31d6fe98c08eb65e"
+
+[[files]]
 file = "config/etfuturum/blocksitems.cfg"
 hash = "6019e2f17eef1863b50f2e985d48b072b24fe9728898fac531be3c3963a74e3a"
 
@@ -199,6 +203,11 @@ metafile = true
 [[files]]
 file = "mods/default-options.pw.toml"
 hash = "65df980aed0c03bcfba27e21f26dbf14491542928061c8b72467d5999fee2bf6"
+metafile = true
+
+[[files]]
+file = "mods/default-world-generator.pw.toml"
+hash = "660b1f3290f0bc62c70bf3fc9e014c32a0a9ae73943f2e0ed38255130795f3b1"
 metafile = true
 
 [[files]]

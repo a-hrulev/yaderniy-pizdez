@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — sync
+
+- **added** Default World Generator → `DefaultWorldGenerator-1.7.10-0.1-b13-universal.jar`
+
 ## 2026-12-03 — Hosting panel launcher (`server.jar`)
 - New release asset `server.jar` for Pterodactyl-style panels (Acore Hosting etc.): first start downloads the server
   files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
