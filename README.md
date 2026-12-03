@@ -99,12 +99,15 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
    Ready when the console shows `Done (…)! For help, type "help"`.
 5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: `op <name>` in the console.
 
-- **Settings:** `server.properties` (*Files*), e.g. `difficulty`, `max-players`, `view-distance=8`. Don't change `server-port`.
+- **Pack server settings** ([server-defaults.properties](server/server-defaults.properties)), written into `server.properties`
+  for a **new world**: RTG, hard (`difficulty=3`), flight allowed, 2 players, our motd, `online-mode=false` (unlicensed
+  friends can join — so anyone can use any name; `whitelist add <name>` + `white-list=true` keeps strangers out),
+  `view-distance=32` (above vanilla's 20: the launcher enables ArchaicFix `raiseMaxRenderDistance` on the server).
+  After the first start `server.properties` is yours (*Files*); 32 is heavy for the CPU — lower it if the server lags. Don't change `server-port`.
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
   `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed).
-- **World type:** new worlds are **RTG** (the launcher sets `level-type=RTG`; another type you set, e.g. `FLAT`, is kept).
-  Already started with a normal world? Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
+- **Already started once?** The settings above are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start. Make backups in the panel's *Backups* tab.
 - **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
   `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"
@@ -119,7 +122,7 @@ echo eula=true > eula.txt
 ```
 Each start syncs server-side mods and configs (client-only mods are skipped) and launches
 `lwjgl3ify-forgePatches.jar` with `@java9args.txt`. If GitHub is unreachable it starts with what it has.
-The first start creates `server.properties` with `level-type=RTG`, so the world is generated with RTG.
+The first start copies `server-defaults.properties` to `server.properties` (RTG, hard, motd, view distance 32, …).
 
 ### Updates: pause and test channel
 Mods are **never** updated by themselves. Versions only change when an `update` runs, and that goes to the **test
@@ -254,12 +257,15 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
    Сервер готов, когда в консоли появится `Done (…)! For help, type "help"`.
 5. Заходите по адресу и порту со страницы *Console/Network* панели. Права администратора: `op <ник>` в консоли.
 
-- **Настройки:** `server.properties` (*Files*), например `difficulty`, `max-players`, `view-distance=8`. `server-port` не меняйте.
+- **Настройки сервера сборки** ([server-defaults.properties](server/server-defaults.properties)) записываются в `server.properties`
+  для **нового мира**: RTG, сложность hard (`difficulty=3`), полёт разрешён, 2 игрока, наш motd, `online-mode=false` (могут
+  зайти друзья без лицензии — но и кто угодно под любым ником; `whitelist add <ник>` + `white-list=true` не пустит чужих),
+  `view-distance=32` (больше ванильных 20: лаунчер включает на сервере ArchaicFix `raiseMaxRenderDistance`).
+  После первого запуска `server.properties` ваш (*Files*); 32 сильно грузит процессор — уменьшите, если сервер лагает. `server-port` не меняйте.
 - **Необязательный `launcher.properties`** (*Files → New file*, рядом с `server.jar`), по одной настройке в строке:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (тестовый канал; удалите строку, чтобы вернуться) ·
   `memory=4G` (память сервера; по умолчанию 85 % тарифа) · `jvmArgs=-Dfml.queryResult=confirm` (один раз, после удаления мода).
-- **Тип мира:** новые миры — **RTG** (лаунчер ставит `level-type=RTG`; другой заданный вами тип, например `FLAT`, сохраняется).
-  Уже запускали с обычным миром? Stop, удалите папку `world`, Start. В одиночной игре «Создать новый мир» тоже сразу выбирает RTG.
+- **Уже запускали?** Настройки выше применяются только к новому миру: Stop, удалите папку `world`, Start. В одиночной игре «Создать новый мир» тоже сразу выбирает RTG.
 - **Обновления:** достаточно перезапуска — сервер синхронизируется со сборкой при каждом старте. Бэкапы — вкладка *Backups* панели.
 - **Проблемы:** `needs Java 21 or 25` → шаг 3. В консоли Paper/Vanilla вместо Forge → панель подменила `server.jar` при
   запуске: переименуйте наш в `yp.jar`, впишите `yp.jar` в *Server Jar File* или попросите у хостинга обычный тип сервера
@@ -274,7 +280,7 @@ echo eula=true > eula.txt
 ```
 Каждый запуск синхронизирует серверные моды и конфиги (клиентские пропускаются) и запускает
 `lwjgl3ify-forgePatches.jar` с `@java9args.txt`. Если GitHub недоступен, сервер стартует с тем, что есть.
-Первый запуск создаёт `server.properties` с `level-type=RTG`, поэтому мир генерируется RTG.
+Первый запуск копирует `server-defaults.properties` в `server.properties` (RTG, hard, motd, дальность 32, …).
 
 ### Обновления: пауза и тестовый канал
 Моды **никогда** не обновляются сами. Версии меняются только после `update`, и сначала попадают в **тестовый канал**:

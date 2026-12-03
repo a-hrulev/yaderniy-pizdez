@@ -13,7 +13,7 @@ import java.util.zip.ZipInputStream;
  * pick a jar file, not the start command. Started as `java -Xmx<plan memory> -jar server.jar`, it:
  *   1. first start only: downloads the server files (Forge 1.7.10 + lwjgl3ify bootstrap) from the GitHub release,
  *   2. every start: syncs mods/configs with the pack (packwiz, server side),
- *   3. new world only: level-type=RTG in server.properties (unless you chose another type),
+ *   3. new world only: the pack's server.properties settings (server-defaults.properties: RTG, difficulty, ...),
  *   4. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through).
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
@@ -61,7 +61,8 @@ public final class Launcher {
         List<String> cmd = new ArrayList<String>(Arrays.asList(java, "-Xms" + mem, "-Xmx" + mem, "@java9args.txt"));
         for (String a : p.getProperty("jvmArgs", "").trim().split("\\s+")) if (!a.isEmpty()) cmd.add(a);
         cmd.addAll(Arrays.asList("-jar", FORGE_PATCHES, "nogui"));
-        rtgForNewWorld();
+        newWorldDefaults();
+        raiseViewDistanceCap();
         if (!new File("eula.txt").isFile())
             say("No eula.txt yet: accept the Minecraft EULA when the panel asks (or create eula.txt with eula=true).");
         say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
@@ -69,30 +70,51 @@ public final class Launcher {
     }
 
     /**
-     * New worlds use RTG: while the world folder has no level.dat yet, a missing/empty/DEFAULT level-type in
-     * server.properties becomes RTG (any other type you set, e.g. FLAT, is kept). Existing worlds are not touched.
+     * New world: the pack's settings from server-defaults.properties (RTG, difficulty, motd, ...) are written into
+     * server.properties while the world folder has no level.dat yet. Existing worlds: server.properties is not touched.
      */
-    private static void rtgForNewWorld() throws IOException {
+    private static void newWorldDefaults() throws IOException {
         File props = new File("server.properties");
-        List<String> lines = new ArrayList<String>();
-        if (props.isFile()) {
-            BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(props), StandardCharsets.ISO_8859_1));
-            try { for (String l; (l = r.readLine()) != null; ) lines.add(l); } finally { r.close(); }
-        }
+        List<String> lines = readLines(props.isFile() ? new FileInputStream(props) : null);
         String level = "world";
-        int typeLine = -1;
-        for (int i = 0; i < lines.size(); i++) {
-            String l = lines.get(i);
-            if (l.startsWith("level-name=") && l.length() > 11) level = l.substring(11).trim();
-            if (l.startsWith("level-type=")) typeLine = i;
-        }
+        for (String l : lines) if (l.startsWith("level-name=") && l.trim().length() > 11) level = l.substring(11).trim();
         if (new File(level, "level.dat").isFile()) return;
-        String type = typeLine < 0 ? "" : lines.get(typeLine).substring(11).trim();
-        if (!type.isEmpty() && !type.equalsIgnoreCase("DEFAULT")) return;
-        if (typeLine < 0) lines.add("level-type=RTG"); else lines.set(typeLine, "level-type=RTG");
-        Writer w = new OutputStreamWriter(new FileOutputStream(props), StandardCharsets.ISO_8859_1);
+        for (String d : readLines(Launcher.class.getResourceAsStream("/server-defaults.properties"))) {
+            if (d.startsWith("#") || d.indexOf('=') < 1) continue;
+            String key = d.substring(0, d.indexOf('=') + 1);
+            int at = -1;
+            for (int i = 0; i < lines.size(); i++) if (lines.get(i).startsWith(key)) at = i;
+            if (at < 0) lines.add(d); else lines.set(at, d);
+        }
+        writeLines(props, lines);
+        say("New world: pack server settings applied (RTG, server-defaults.properties)"
+                + " / Новый мир: применены настройки сервера сборки");
+    }
+
+    /** view-distance above 20 (vanilla 1.7.10 cap): ArchaicFix raiseMaxRenderDistance, server only (re-applied after each sync). */
+    private static void raiseViewDistanceCap() throws IOException {
+        File cfg = new File("config/archaicfix.cfg");
+        if (!cfg.isFile()) return;
+        List<String> out = new ArrayList<String>();
+        for (String l : readLines(new FileInputStream(cfg))) {
+            if (l.contains("raiseMaxRenderDistance=")) continue;
+            out.add(l);
+            if (l.trim().equals("general {")) out.add("    B:raiseMaxRenderDistance=true");
+        }
+        writeLines(cfg, out);
+    }
+
+    private static List<String> readLines(InputStream in) throws IOException {
+        List<String> lines = new ArrayList<String>();
+        if (in == null) return lines;
+        BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.ISO_8859_1));
+        try { for (String l; (l = r.readLine()) != null; ) lines.add(l); } finally { r.close(); }
+        return lines;
+    }
+
+    private static void writeLines(File f, List<String> lines) throws IOException {
+        Writer w = new OutputStreamWriter(new FileOutputStream(f), StandardCharsets.ISO_8859_1);
         try { for (String l : lines) w.write(l + "\n"); } finally { w.close(); }
-        say("New world: level-type=RTG / Новый мир: level-type=RTG");
     }
 
     private static int run(List<String> cmd, boolean stopOnShutdown) throws Exception {

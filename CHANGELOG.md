@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Server settings / Настройки сервера
+- New `server/server-defaults.properties`, applied to a **new world** (launcher; start scripts on first start):
+  RTG, `difficulty=3`, `allow-flight=true`, `max-players=2`, motd «Ядерный Пиздец, или история о том как мы обдолбались
+  Ураном-235», `online-mode=false`, `view-distance=32`. Above 20 needs ArchaicFix `raiseMaxRenderDistance` — turned on
+  on the server only. CI checks all values. / Новые настройки сервера для нового мира (проверяются в CI).
+
 ## 2026-12-03 — Hosting panel launcher (`server.jar`), RTG worlds
 - New release asset `server.jar` for Pterodactyl-style panels (Acore Hosting etc.): first start downloads the server
   files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
