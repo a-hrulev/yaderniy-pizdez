@@ -149,13 +149,22 @@ jobs:
           set -e
           mkdir -p /tmp/srv && cd /tmp/srv
           exec > >(tee -a /tmp/srv/boot.log) 2>&1
+          # panel launcher (server.jar): build it, and check its first-start download of the release's server files
+          "$JAVA_HOME_25_X64/bin/javac" --release 8 -d /tmp/launcher "$GITHUB_WORKSPACE/server/launcher/Launcher.java"
+          printf 'serverZip=https://github.com/%s/releases/download/latest/YaderniyPizdez-Server.zip\n' "$GITHUB_REPOSITORY" > /tmp/launcher/launcher-defaults.properties
+          "$JAVA_HOME_25_X64/bin/jar" --create --file /tmp/server.jar --main-class yp.Launcher -C /tmp/launcher .
+          mkdir -p /tmp/setup && (cd /tmp/setup && cp /tmp/server.jar . && "$JAVA_HOME_25_X64/bin/java" -jar server.jar --setup-only && ls forge-*-universal.jar minecraft_server.1.7.10.jar packwiz-installer-bootstrap.jar)
+          J8=$(cd /tmp/setup && "$JAVA_HOME_8_X64/bin/java" -jar server.jar 2>&1 || true)
+          echo "$J8" | grep -q 'needs Java 21 or 25' || { echo "::error::launcher did not reject Java 8: $J8"; exit 1; }
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
           cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
-          "$JAVA_HOME_25_X64/bin/java" -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8000/pack/pack.toml
+          cp /tmp/server.jar server.jar
+          printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\n' > launcher.properties
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
           mkfifo console; sleep infinity > console &
-          "$JAVA_HOME_25_X64/bin/java" -Xms3G -Xmx5G @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui < console > server.log 2>&1 &
+          # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
+          "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &
           PID=$!
           for i in $(seq 1 180); do
             if grep -q 'Done (' server.log; then echo "Server started"; break; fi

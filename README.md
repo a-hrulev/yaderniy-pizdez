@@ -86,7 +86,29 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 | "Missing blocks/items" prompt on world load | The pack removed a mod. Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Crash | Send `crash-reports/…txt` and `logs/fml-client-latest.log` via [mclo.gs](https://mclo.gs). |
 
-### Server — once
+### Server on a hosting panel (Acore Hosting and other Pterodactyl-style panels) — once
+The panel starts `java -jar <jar file>`. Our **`server.jar`** (from [Releases → latest](../../releases/tag/latest)) does the
+rest: on the first start it downloads Forge 1.7.10 + the server files, on every start it syncs mods/configs with the
+pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel console, stop button and commands work as usual.
+
+1. Create a Minecraft server (any Java type). Free AcoreZero: 6 GB RAM, 10 GB disk — enough; renew it every 24 h.
+2. **Stop** it. *Files*: delete everything in it (a fresh server has nothing to keep), then *Upload* `server.jar`.
+3. *Startup*: **Docker image → Java 25** (or Java 21). If there is a **Server Jar File** field, it must say `server.jar`.
+   Leave the memory and the start command alone.
+4. **Start.** The first start downloads all mods (a few hundred MB) and takes a few minutes. When the panel asks about the **EULA**, accept.
+   Ready when the console shows `Done (…)! For help, type "help"`.
+5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: `op <name>` in the console.
+
+- **Settings:** `server.properties` (*Files*), e.g. `difficulty`, `max-players`, `view-distance=8`. Don't change `server-port`.
+- **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
+  `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
+  `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed).
+- **Updates:** a restart is enough — the server syncs with the pack on every start. Make backups in the panel's *Backups* tab.
+- **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
+  `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"
+  / "custom jar" server type. Crash → send `logs/fml-server-latest.log` via [mclo.gs](https://mclo.gs).
+
+### Server on your own PC / VPS — once
 ```bash
 # Java 25 (21 also works server-side), ~6 GB RAM. Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
 unzip YaderniyPizdez-Server.zip && cd server
@@ -216,7 +238,29 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 | При входе в мир «Missing blocks/items» | Сборка удалила мод. Сделайте копию мира и подтвердите. Сервер: один раз запустите с `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Вылет | Отправьте `crash-reports/…txt` и `logs/fml-client-latest.log` через [mclo.gs](https://mclo.gs). |
 
-### Сервер — один раз
+### Сервер на хостинге с панелью (Acore Hosting и другие панели вроде Pterodactyl) — один раз
+Панель запускает `java -jar <jar-файл>`. Наш **`server.jar`** (со страницы [Releases → latest](../../releases/tag/latest))
+делает остальное: при первом запуске скачивает Forge 1.7.10 и файлы сервера, при каждом запуске синхронизирует моды и
+конфиги со сборкой, затем запускает сам сервер (lwjgl3ify, `@java9args.txt`). Консоль, кнопка Stop и команды панели работают как обычно.
+
+1. Создайте сервер Minecraft (любой Java-тип). Бесплатный AcoreZero: 6 ГБ ОЗУ, 10 ГБ диска — хватает; продлевайте каждые 24 ч.
+2. **Остановите** его. *Files*: удалите всё содержимое (в новом сервере хранить нечего), затем *Upload* → `server.jar`.
+3. *Startup*: **Docker image → Java 25** (или Java 21). Если есть поле **Server Jar File**, в нём должно быть `server.jar`.
+   Память и команду запуска не трогайте.
+4. **Start.** Первый запуск скачивает все моды (несколько сотен МБ) и занимает несколько минут. Когда панель спросит про **EULA** — примите.
+   Сервер готов, когда в консоли появится `Done (…)! For help, type "help"`.
+5. Заходите по адресу и порту со страницы *Console/Network* панели. Права администратора: `op <ник>` в консоли.
+
+- **Настройки:** `server.properties` (*Files*), например `difficulty`, `max-players`, `view-distance=8`. `server-port` не меняйте.
+- **Необязательный `launcher.properties`** (*Files → New file*, рядом с `server.jar`), по одной настройке в строке:
+  `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (тестовый канал; удалите строку, чтобы вернуться) ·
+  `memory=4G` (память сервера; по умолчанию 85 % тарифа) · `jvmArgs=-Dfml.queryResult=confirm` (один раз, после удаления мода).
+- **Обновления:** достаточно перезапуска — сервер синхронизируется со сборкой при каждом старте. Бэкапы — вкладка *Backups* панели.
+- **Проблемы:** `needs Java 21 or 25` → шаг 3. В консоли Paper/Vanilla вместо Forge → панель подменила `server.jar` при
+  запуске: переименуйте наш в `yp.jar`, впишите `yp.jar` в *Server Jar File* или попросите у хостинга обычный тип сервера
+  «Forge» / «custom jar». Вылет → отправьте `logs/fml-server-latest.log` через [mclo.gs](https://mclo.gs).
+
+### Сервер на своём ПК / VPS — один раз
 ```bash
 # Java 25 (на сервере подойдёт и 21), ~6 ГБ ОЗУ. Обычный Forge/lwjgl3ify — НЕ Thermos/Crucible (HBM с ними не запускается)
 unzip YaderniyPizdez-Server.zip && cd server
