@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Hosting panel launcher (`server.jar`)
+- New release asset `server.jar` for Pterodactyl-style panels (Acore Hosting etc.): first start downloads the server
+  files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
+  Optional `launcher.properties` (`packUrl`, `memory`, `jvmArgs`). CI boot test now starts the server through it.
+- README: hosting panel steps (EN/RU). / README: инструкция для панели хостинга (EN/RU).
+
 ## 2026-12-03 — HBM config, mushroom clouds, InventoryBogoSorter, EN/RU
 
 - New `config/hbm.cfg`: the most useful HBM settings in one place (HBM defaults), AE2-breaking 528 option off.

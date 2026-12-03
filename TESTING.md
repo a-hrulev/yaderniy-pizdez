@@ -33,6 +33,7 @@ the client, the renderer and real worlds. About 15 minutes.
 ### 2. Server (only if server-side mods changed)
 CI's boot test already started a real server. For a full check, run a **copy** of the server on the test channel:
 - [ ] Copy the server folder, start it with `PACK_URL=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml ./start.sh`
+  (hosting panel: put `packUrl=…/test/pack/pack.toml` into `launcher.properties`, restart; delete the line afterwards)
       (Windows: `set PACK_URL=…` then `start.bat`). Use a world **copy**.
 - [ ] Console reaches `Done (…)`, no "missing blocks" prompt.
 - [ ] Join with the Test instance, walk around 2 minutes; `/spark tps` shows ~20 TPS when idle.
@@ -74,6 +75,7 @@ CI уже проверил, что все файлы скачиваются и �
 ### 2. Сервер (только если изменились серверные моды)
 CI уже запускал настоящий сервер. Для полной проверки запустите **копию** сервера на тестовом канале:
 - [ ] Скопируйте папку сервера, запустите `PACK_URL=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml ./start.sh`
+  (панель хостинга: впишите `packUrl=…/test/pack/pack.toml` в `launcher.properties`, перезапустите; потом удалите строку)
       (Windows: `set PACK_URL=…`, затем `start.bat`). Используйте **копию** мира.
 - [ ] Консоль доходит до `Done (…)`, нет вопроса про «missing blocks».
 - [ ] Зайдите тестовой сборкой, погуляйте 2 минуты; `/spark tps` показывает ~20 TPS в покое.
