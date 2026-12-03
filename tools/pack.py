@@ -7,15 +7,15 @@ Modpack manager for a packwiz pack driven by mods.toml.
     python tools/pack.py check           show available updates, change nothing
     python tools/pack.py list            show what is in the pack
 
-Mods tagged `renderer = "angelica"` / `renderer = "beddium"` in mods.toml only go into that
-variant. pack/ is the Beddium pack; pack-angelica/ is generated from it on every sync/update.
+`[settings] frozen = true` in mods.toml pauses `update` (unless mod ids are given).
+`[settings] preserve` lists pack files that are only installed when missing (player keeps edits).
 
 GitHub mods are handled here (packwiz's own GitHub support picks releases by date,
 which downgrades GTNH mods that publish back-ports, and can pick -dev/-sources jars).
 CurseForge / Modrinth mods are delegated to the `packwiz` CLI.
 
 Requires Python 3.11+. Needs `packwiz` on PATH (or $PACKWIZ) for CurseForge/Modrinth
-entries and for `packwiz refresh`; GitHub-only work runs without it.
+entries; GitHub-only work and the index rebuild run without it.
 Uses $GITHUB_TOKEN / $GH_TOKEN (or `gh auth token`) when available.
 """
 from __future__ import annotations
@@ -40,17 +40,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODS_TOML = ROOT / "mods.toml"
 PACK = ROOT / "pack"
-# Renderer variants. "beddium" is the main pack in pack/. Every other variant gets a generated
-# pack-<name>/ (= pack/ minus mods tagged for another renderer, plus variants/<name>/).
-DEFAULT_VARIANT = "beddium"
-VARIANTS = ("beddium", "angelica")
-VARIANT_SRC = ROOT / "variants"
-# Files in generated variant packs that only seed a default: installed when missing, never
-# overwritten afterwards (packwiz `preserve = true`), so players keep their own changes.
-# Only honoured for pack-<variant>/ (pack/ is indexed by real packwiz, which drops the flag).
-PRESERVE = {
-    "angelica": {"config/angelica-options.json"},
-}
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 GTNH_ORGS = {"gtnewhorizons", "gtnh-museum"}
@@ -211,22 +200,14 @@ class Entry:
     id: str = ""
     folder: str = "mods"
     filename: str | None = None
-    renderer: str | None = None  # None = in every variant
-
-    @property
-    def base(self) -> Path:
-        """Where the metafile lives: pack/ for shared + default-variant mods, else variants/<name>/."""
-        if self.renderer and self.renderer != DEFAULT_VARIANT:
-            return VARIANT_SRC / self.renderer
-        return PACK
 
     @property
     def meta_path(self) -> Path:
-        return (self.base / self.folder / f"{self.id}.pw.toml") if self.folder else (self.base / f"{self.id}.pw.toml")
+        return (PACK / self.folder / f"{self.id}.pw.toml") if self.folder else (PACK / f"{self.id}.pw.toml")
 
     @property
     def rel(self) -> str:
-        return self.meta_path.relative_to(self.base).as_posix()
+        return self.meta_path.relative_to(PACK).as_posix()
 
 
 def load_entries() -> tuple[dict, list[Entry]]:
@@ -257,17 +238,11 @@ def load_entries() -> tuple[dict, list[Entry]]:
             id=m.get("id", default_id),
             folder=m.get("folder", "mods"),
             filename=m.get("filename"),
-            renderer=m.get("renderer"),
         )
         if e.side not in ("both", "client", "server"):
             die(f"{name}: side must be both/client/server")
-        if e.renderer is not None and e.renderer not in VARIANTS:
-            die(f"{name}: renderer must be one of {', '.join(VARIANTS)}")
-        if e.renderer and e.renderer != DEFAULT_VARIANT:
-            if src != "github":
-                die(f"{name}: renderer-only mods outside pack/ must be GitHub mods (packwiz only manages pack/)")
-            if e.side == "both":
-                die(f"{name}: renderer-only mods must be side = \"client\" (the server runs pack/)")
+        if "renderer" in m:
+            die(f"{name}: `renderer` is gone - the pack is Angelica-only now, remove that key")
         if e.rel in seen:
             die(f"duplicate metafile {e.rel} - give one of the entries an explicit id")
         if src in ("curseforge", "modrinth") and e.id != ref:
@@ -417,9 +392,13 @@ def apply_github(e: Entry, settings: dict, bump: bool, dry: bool, changes: list)
 
 
 # ───────────────────────────── CurseForge / Modrinth ─────────────────
-def cf_project(slug: str) -> dict:
-    """Look up a CurseForge *mod* by slug via cfwidget (no API key needed)."""
-    url = f"https://api.cfwidget.com/minecraft/mc-mods/{slug}"
+# CurseForge URL section per pack folder (cfwidget needs it to find a slug)
+CF_SECTION = {"mods": "mc-mods", "resourcepacks": "texture-packs", "shaderpacks": "shaders"}
+
+
+def cf_project(slug: str, folder: str = "mods") -> dict:
+    """Look up a CurseForge project by slug via cfwidget (no API key needed)."""
+    url = f"https://api.cfwidget.com/minecraft/{CF_SECTION.get(folder, 'mc-mods')}/{slug}"
     for attempt in range(6):
         req = urllib.request.Request(url, headers={"User-Agent": "yaderniy-pizdez-pack"})
         try:
@@ -463,7 +442,7 @@ def apply_packwiz_source(e: Entry, dry: bool, changes: list) -> None:
     if cmd == "curseforge":
         # resolve the slug to a project id first: `packwiz curseforge add <slug>` falls back
         # to a fuzzy search (and an interactive menu) when the slug is not an exact mod slug
-        proj = cf_project(e.ref)
+        proj = cf_project(e.ref, e.folder)
         if not cf_has_1710(proj):
             die(f"{e.name}: CurseForge project '{proj.get('title')}' has no 1.7.10 files")
         args = [cmd, "add", "--addon-id", str(proj["id"])]
@@ -484,12 +463,14 @@ def apply_packwiz_source(e: Entry, dry: bool, changes: list) -> None:
 
 
 # ───────────────────────────── index ────────────────────────────────
-def refresh_index() -> None:
-    if packwiz_bin():
-        run_packwiz(["refresh"])
-        return
-    index_dir(PACK)
-    log("  (index refreshed without packwiz)")
+def refresh_index(settings: dict) -> None:
+    """Rebuild pack/index.toml. Done here instead of `packwiz refresh`, because packwiz never sets
+    `preserve` on new index entries."""
+    preserve = set(settings.get("preserve", []))
+    missing = {f for f in preserve if not (PACK / f).is_file()}
+    if missing:
+        die(f"[settings] preserve lists files that are not in pack/: {', '.join(sorted(missing))}")
+    index_dir(PACK, preserve)
 
 
 def index_dir(pack_dir: Path, preserve: set[str] = frozenset()) -> None:
@@ -523,39 +504,9 @@ def index_dir(pack_dir: Path, preserve: set[str] = frozenset()) -> None:
     (pack_dir / "pack.toml").write_text(pt, encoding="utf-8")
 
 
-def build_variants(entries: list[Entry]) -> None:
-    """Generate pack-<variant>/ for every non-default renderer from pack/ + variants/<name>/."""
-    for v in VARIANTS:
-        if v == DEFAULT_VARIANT:
-            continue
-        out = ROOT / f"pack-{v}"
-        drop = {e.meta_path.resolve() for e in entries if e.renderer and e.renderer != v and e.base == PACK}
-        if out.exists():
-            shutil.rmtree(out)
-        for src_dir in (PACK, VARIANT_SRC / v):
-            if not src_dir.exists():
-                continue
-            for p in sorted(src_dir.rglob("*")):
-                if not p.is_file() or p.name == "index.toml" or p.resolve() in drop:
-                    continue
-                dst = out / p.relative_to(src_dir)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(p, dst)
-        pt = (out / "pack.toml").read_text(encoding="utf-8")
-        pt = re.sub(r'(?m)^name\s*=\s*"([^"]*)"', lambda m: f'name = "{m.group(1)} ({v.capitalize()})"', pt, count=1)
-        (out / "pack.toml").write_text(pt, encoding="utf-8")
-        missing = PRESERVE.get(v, set()) - {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
-        if missing:
-            die(f"PRESERVE lists files that are not in {out.name}/: {', '.join(sorted(missing))}")
-        index_dir(out, PRESERVE.get(v, set()))
-        n = sum(1 for _ in out.rglob("*.pw.toml"))
-        log(f"  built {out.name}/ ({n} metafiles)")
-
-
 # ───────────────────────────── commands ─────────────────────────────
 def managed_dirs(entries: list[Entry]) -> set[Path]:
-    dirs = {(e.base / e.folder) if e.folder else e.base for e in entries} | {PACK / "mods"}
-    return dirs | {VARIANT_SRC / v / "mods" for v in VARIANTS if v != DEFAULT_VARIANT}
+    return {(PACK / e.folder) if e.folder else PACK for e in entries} | {PACK / "mods", PACK / "resourcepacks"}
 
 
 def remove_orphans(entries: list[Entry], dry: bool, changes: list) -> None:
@@ -590,6 +541,10 @@ def write_changelog(changes: list, title: str) -> None:
 
 def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
     settings, entries = load_entries()
+    if bump and not only and settings.get("frozen", False):
+        log("Updates are paused: [settings] frozen = true in mods.toml. Nothing was changed.\n"
+            "(Set it to false to resume, or update single mods by id: `update <id> ...`.)")
+        return 0
     if bump and settings.get("gtnh_channel", "gtnh-stable") == "gtnh-stable":
         rel, _ = gtnh_stable()
         log(f"GTNH-org mods follow GT:NH {rel} (stable)")
@@ -628,8 +583,7 @@ def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
     if dry:
         log(f"\n{len(changes)} change(s) available." if changes else "\nEverything is up to date.")
         return 0
-    refresh_index()
-    build_variants(entries)
+    refresh_index(settings)
     write_changelog(changes, "update" if bump else "sync")
     log(f"\nDone: {len(changes)} change(s).")
     return 0
@@ -643,7 +597,7 @@ def cmd_lookup() -> int:
         if e.source != "curseforge":
             continue
         try:
-            p = cf_project(e.ref)
+            p = cf_project(e.ref, e.folder)
         except SystemExit:
             bad += 1
             continue
@@ -661,8 +615,7 @@ def cmd_list() -> int:
     _, entries = load_entries()
     for e in entries:
         m = read_meta(e.meta_path)
-        tag = f"[{e.renderer}]" if e.renderer else ""
-        log(f"{e.side:6} {e.source:10} {e.name + ' ' + tag:40} {m.get('filename', '(not synced)')}")
+        log(f"{e.side:6} {e.source:10} {e.name:40} {m.get('filename', '(not synced)')}")
     return 0
 
 

@@ -1,8 +1,0 @@
-name = "lwjgl3ify forgePatches (server launcher)"
-filename = "lwjgl3ify-forgePatches.jar"
-side = "server"
-
-[download]
-url = "https://github.com/GTNewHorizons/lwjgl3ify/releases/download/3.1.0/lwjgl3ify-3.1.0-forgePatches.jar"
-hash-format = "sha256"
-hash = "d23da7c37b2787b7b5581d40eac04df86550a053b1a850f42107115f59d75699"

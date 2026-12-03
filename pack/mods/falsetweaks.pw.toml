@@ -1,8 +1,0 @@
-name = "FalseTweaks"
-filename = "falsetweaks-mc1.7.10-4.4.5.jar"
-side = "client"
-
-[download]
-url = "https://github.com/FalsePattern/FalseTweaks/releases/download/4.4.5/falsetweaks-mc1.7.10-4.4.5.jar"
-hash-format = "sha256"
-hash = "4719dac990fdc6578ff615c392077b433a62263c18d618ee2b79a6ce43966b59"

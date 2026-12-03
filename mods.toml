@@ -16,7 +16,7 @@
 #     asset   = regex for the release file        (GitHub only, when a release has several jars)
 #     tag     = regex the release tag must match  (GitHub only)
 #     id      = metafile name (default: derived from the name)
-#     renderer = "beddium" | "angelica"            only in that renderer's pack (pack/ or pack-angelica/)
+#     folder  = target folder in the pack         (default "mods"; e.g. "resourcepacks")
 #     note    = free text, ignored by the tool
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -27,6 +27,16 @@
 #   "latest"      -> newest GitHub release (bleeding edge, may need newer GTNHLib etc.)
 # Everything else always uses "latest" (highest version number, never pre-releases).
 gtnh_channel = "gtnh-stable"
+
+# Pause switch. true = `update` (manual "update all" and the weekly scheduled run) does nothing;
+# `sync` (applying edits to this file) and updating named mods still work.
+frozen = false
+
+# Files in pack/ that are only a starting point: installed when missing, never overwritten
+# afterwards (packwiz `preserve`), so every player keeps their own in-game changes.
+preserve = [
+  "config/angelica-options.json",
+]
 
 # ── Core / libraries ────────────────────────────────────────────────────────
 [[mod]]
@@ -123,37 +133,10 @@ curseforge = "foamfix-optimization-mod"
 note = "1.7.10 build abandoned (2023); low value next to ArchaicFix/Hodgepodge"
 
 [[mod]]
-name = "Beddium"
-github = "vfx-dev/Beddium"
-side = "client"
-renderer = "beddium"
-tag = '-j25$'
-note = "Java 25 build. The -j8 build refuses to run with lwjgl3ify, and 1.2.4+ has no -j21 build (last: 1.2.3-j21)"
-
-[[mod]]
-name = "FalseTweaks"
-github = "FalsePattern/FalseTweaks"
-side = "client"
-renderer = "beddium"
-note = "Angelica refuses to run with it. threadedChunkUpdates is off (pack/config/falsetweaks.cfg): its OpenComputers mixin no longer matches OC 1.12.6+"
-asset = '^falsetweaks-mc1\.7\.10-[0-9.]+\.jar$'
-
-# REMOVED: Beddium already does entity culling; a second culler is redundant at best.
-#   Re-add only if you switch to Angelica:
-# [[mod]]
-# name = "EntityCulling"
-# curseforge = "entityculling-unofficial"   # tclproject backport, 1.0.1 (2023, unmaintained)
-# side = "client"
-
-# Renderer variants: mods tagged renderer = "beddium" go only into pack/ (the default),
-# renderer = "angelica" only into the generated pack-angelica/. Untagged mods are in both.
-# The server always runs pack/, so renderer-specific mods must be client-only.
-[[mod]]
 name = "Angelica"
 github = "GTNewHorizons/Angelica"
 side = "client"
-renderer = "angelica"
-note = "Celeritas terrain + Iris shaders. Replaces Beddium, FalseTweaks and SmoothFont in pack-angelica/"
+note = "Celeritas terrain renderer + Iris shaders + built-in entity culling and font renderer. Never add OptiFine, FalseTweaks, Beddium, SmoothFont or another entity culler."
 
 [[mod]]
 name = "spark"
@@ -268,10 +251,6 @@ name = "GraveStone Mod"
 curseforge = "gravestone-mod"
 
 [[mod]]
-name = "BetterQuesting"
-github = "GTNewHorizons/BetterQuesting"
-
-[[mod]]
 name = "CraftTweaker"
 github = "GTNewHorizons/CraftTweaker"
 
@@ -366,13 +345,6 @@ curseforge = "cleanview"
 side = "client"
 
 [[mod]]
-name = "SmoothFont"
-curseforge = "smooth-font"
-side = "client"
-renderer = "beddium"
-note = "incompatible with Angelica (it has its own font renderer)"
-
-[[mod]]
 name = "Lumy Skin Patch"
 curseforge = "lumy-skin-patch"
 side = "client"
@@ -396,3 +368,12 @@ side = "client"
 name = "Fancy Block Particles"
 curseforge = "fancy-block-particles"
 side = "client"
+
+# ── Resource packs ──────────────────────────────────────────────────────────
+[[mod]]
+name = "Modernity"
+curseforge = "modernity"
+folder = "resourcepacks"
+side = "client"
+version = "5789806"
+note = "Modernity 3.10.2, format 1 (JE 1.6-1.8). Pinned: config/defaultoptions.txt enables it by file name for new installs"

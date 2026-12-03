@@ -1,6 +1,0 @@
-{
-  "advanced": {
-    "multi_draw_mode": "DIRECT",
-    "enable_deferred_batching": false
-  }
-}

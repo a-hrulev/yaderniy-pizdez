@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-03 — sync
+
+- **added** Modernity → `Modernity-f1-3.10.2.zip`
+
+## 2026-12-03 — Angelica-only pack, survival tuning, test channel
+
+- **Angelica is now the only renderer.** `pack-angelica/` and `variants/` are gone; `pack/` is the Angelica pack.
+  Old *(Angelica)* instances: change `/pack-angelica/pack.toml` → `/pack/pack.toml` in the pre-launch command.
+  - **removed** Beddium, FalseTweaks, SmoothFont (client-only) and `config/falsetweaks.cfg`
+  - lwjgl3ify `stbiTextureStitching` back on (FalseTweaks gone)
+- **removed** BetterQuesting
+- **added** Modernity 3.10.2 resource pack (`resourcepacks/`), enabled for new installs via `config/defaultoptions.txt`
+- Performance configs as in GT:NH 2.9: `archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`
+- Survival configs: `ESM.cfg` (no x-ray, no Overworld blazes, no hard days, diggers need tools and can't dig HBM
+  concrete etc.), `ZombieAwareness/` (sound/scent/light), `SpecialAI.cfg` (no light-smashing, no bored creepers, HBM safe)
+- Et Futurum: copper, deepslate, tuff, granite/diorite/andesite, netherite, crying obsidian, roses, raw ores,
+  shulkers, elytra, geodes and fossils off (`config/etfuturum/`)
+- Updates go to the `test` branch first (`update` → test with the Test instance → `promote`); weekly automatic
+  test update; `frozen = true` in `mods.toml` pauses updates. `SETTINGS.md` merged into the README.
+
 ## 2026-12-02 — Angelica rendering fixes
 
 - `pack-angelica/` seeds `config/angelica-options.json` (installed only if missing):

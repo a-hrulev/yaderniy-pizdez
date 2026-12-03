@@ -1,8 +1,0 @@
-name = "Wireless Crafting Terminal"
-filename = "WirelessCraftingTerminal-1.12.17.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/WirelessCraftingTerminal/releases/download/1.12.17/WirelessCraftingTerminal-1.12.17.jar"
-hash-format = "sha256"
-hash = "334216e53507d8a02742f710acf896be664d593e8093f797d293ba737f6f355f"

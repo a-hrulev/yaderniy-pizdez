@@ -1,0 +1,14 @@
+name = "Modernity"
+filename = "Modernity-f1-3.10.2.zip"
+side = "client"
+pin = true
+
+[download]
+hash-format = "sha1"
+hash = "b97e7cd60e0067431443371a181b8fadaef58b37"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5789806
+project-id = 300317

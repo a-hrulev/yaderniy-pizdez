@@ -1,8 +1,0 @@
-name = "Hodgepodge"
-filename = "hodgepodge-2.7.227.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.7.227/hodgepodge-2.7.227.jar"
-hash-format = "sha256"
-hash = "f3c3d568545cbd23b17fe539edb01559500212a090d7ad99239e30565f861569"
