@@ -103,6 +103,8 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
   `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed).
+- **World type:** new worlds are **RTG** (the launcher sets `level-type=RTG`; another type you set, e.g. `FLAT`, is kept).
+  Already started with a normal world? Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start. Make backups in the panel's *Backups* tab.
 - **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
   `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"
@@ -117,6 +119,7 @@ echo eula=true > eula.txt
 ```
 Each start syncs server-side mods and configs (client-only mods are skipped) and launches
 `lwjgl3ify-forgePatches.jar` with `@java9args.txt`. If GitHub is unreachable it starts with what it has.
+The first start creates `server.properties` with `level-type=RTG`, so the world is generated with RTG.
 
 ### Updates: pause and test channel
 Mods are **never** updated by themselves. Versions only change when an `update` runs, and that goes to the **test
@@ -255,6 +258,8 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 - **Необязательный `launcher.properties`** (*Files → New file*, рядом с `server.jar`), по одной настройке в строке:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (тестовый канал; удалите строку, чтобы вернуться) ·
   `memory=4G` (память сервера; по умолчанию 85 % тарифа) · `jvmArgs=-Dfml.queryResult=confirm` (один раз, после удаления мода).
+- **Тип мира:** новые миры — **RTG** (лаунчер ставит `level-type=RTG`; другой заданный вами тип, например `FLAT`, сохраняется).
+  Уже запускали с обычным миром? Stop, удалите папку `world`, Start. В одиночной игре «Создать новый мир» тоже сразу выбирает RTG.
 - **Обновления:** достаточно перезапуска — сервер синхронизируется со сборкой при каждом старте. Бэкапы — вкладка *Backups* панели.
 - **Проблемы:** `needs Java 21 or 25` → шаг 3. В консоли Paper/Vanilla вместо Forge → панель подменила `server.jar` при
   запуске: переименуйте наш в `yp.jar`, впишите `yp.jar` в *Server Jar File* или попросите у хостинга обычный тип сервера
@@ -269,6 +274,7 @@ echo eula=true > eula.txt
 ```
 Каждый запуск синхронизирует серверные моды и конфиги (клиентские пропускаются) и запускает
 `lwjgl3ify-forgePatches.jar` с `@java9args.txt`. Если GitHub недоступен, сервер стартует с тем, что есть.
+Первый запуск создаёт `server.properties` с `level-type=RTG`, поэтому мир генерируется RTG.
 
 ### Обновления: пауза и тестовый канал
 Моды **никогда** не обновляются сами. Версии меняются только после `update`, и сначала попадают в **тестовый канал**:

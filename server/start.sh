@@ -13,5 +13,7 @@ MEM="${MEM:-6G}"
 JAVA_ARGS="${JAVA_ARGS:-}"
 "$JAVA" -jar packwiz-installer-bootstrap.jar -g -s server "$PACK_URL" \
   || echo "WARNING: pack sync failed - starting with the files already present / ВНИМАНИЕ: синхронизация не удалась - запуск с имеющимися файлами"
+# new server: worlds are generated with RTG / новый сервер: мир генерируется RTG
+[ -f server.properties ] || echo "level-type=RTG" > server.properties
 [ -f eula.txt ] || { echo "Accept the Minecraft EULA first / Сначала примите EULA Minecraft:  echo eula=true > eula.txt"; exit 1; }
 exec "$JAVA" -Xms"$MEM" -Xmx"$MEM" $JAVA_ARGS @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui

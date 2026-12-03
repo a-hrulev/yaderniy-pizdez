@@ -5,6 +5,9 @@
   files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
   Optional `launcher.properties` (`packUrl`, `memory`, `jvmArgs`). CI boot test now starts the server through it.
 - README: hosting panel steps (EN/RU). / README: инструкция для панели хостинга (EN/RU).
+- **New worlds use RTG.** Server: launcher / start scripts set `level-type=RTG` for a new world (CI checks the
+  generated world). Singleplayer: **added** Default World Generator (client) → *Create New World* starts on RTG.
+  / Новые миры генерируются RTG (сервер и одиночная игра).
 
 ## 2026-12-03 — HBM config, mushroom clouds, InventoryBogoSorter, EN/RU
 

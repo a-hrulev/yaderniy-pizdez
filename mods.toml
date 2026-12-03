@@ -188,6 +188,12 @@ id = "rtg"
 github = "GTNewHorizons/Realistic-Terrain-Generation"
 
 [[mod]]
+name = "Default World Generator"
+curseforge = "default-world-generator"
+side = "client"
+note = "Create World starts on RTG (config/defaultworldgenerator.cfg). Server: launcher/start scripts set level-type=RTG"
+
+[[mod]]
 name = "Pam's HarvestCraft"
 curseforge = "pams-harvestcraft"
 

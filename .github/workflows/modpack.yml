@@ -161,7 +161,7 @@ jobs:
           cp /tmp/server.jar server.jar
           printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\n' > launcher.properties
           echo "eula=true" > eula.txt
-          printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
+          printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must add level-type=RTG
           mkfifo console; sleep infinity > console &
           # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
           "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &
@@ -176,6 +176,8 @@ jobs:
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
             grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
+            # new worlds must be RTG (launcher sets level-type; the world's level.dat stores the generator name)
+            grep -q '^level-type=RTG' server.properties && zcat world/level.dat | grep -aq RTG || { echo "::error::world was not generated with RTG"; exit 1; }
           else
             kill $PID 2>/dev/null || true
             echo "::error::Server did not start"
