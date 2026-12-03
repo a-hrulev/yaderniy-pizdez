@@ -1,10 +1,22 @@
 # Changelog
 
-## 2026-12-03 — Hosting panel launcher (`server.jar`)
+## 2026-12-03 — Server settings / Настройки сервера
+- New `server/server-defaults.properties`, applied to a **new world** (launcher; start scripts on first start):
+  RTG, `difficulty=3`, `allow-flight=true`, `max-players=2`, motd «Ядерный Пиздец, или история о том как мы обдолбались
+  Ураном-235», `online-mode=false`, `white-list=true`, `view-distance=24`. Above 20 needs ArchaicFix `raiseMaxRenderDistance` — turned on
+  on the server only. CI checks all values. / Новые настройки сервера для нового мира (проверяются в CI).
+- Whitelist `server/whitelist.txt` (a_hrulev, catpersikxvz) → `whitelist.json` with offline-mode UUIDs on every start.
+  `start.sh`/`start.bat` now use `server.jar --prepare` for all of this. / Белый список с offline-UUID.
+- README: how to pre-generate the world with Chunk Pregenerator (EN/RU). / README: предгенерация мира.
+
+## 2026-12-03 — Hosting panel launcher (`server.jar`), RTG worlds
 - New release asset `server.jar` for Pterodactyl-style panels (Acore Hosting etc.): first start downloads the server
   files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
   Optional `launcher.properties` (`packUrl`, `memory`, `jvmArgs`). CI boot test now starts the server through it.
 - README: hosting panel steps (EN/RU). / README: инструкция для панели хостинга (EN/RU).
+- **New worlds use RTG.** Server: launcher / start scripts set `level-type=RTG` for a new world (CI checks the
+  generated world). Singleplayer: **added** Default World Generator (client, `DefaultWorldGenerator-1.7.10-0.1-b13-universal.jar`) → *Create New World* starts on RTG.
+  / Новые миры генерируются RTG (сервер и одиночная игра).
 
 ## 2026-12-03 — HBM config, mushroom clouds, InventoryBogoSorter, EN/RU
 

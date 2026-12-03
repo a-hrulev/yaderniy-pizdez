@@ -13,7 +13,9 @@ import java.util.zip.ZipInputStream;
  * pick a jar file, not the start command. Started as `java -Xmx<plan memory> -jar server.jar`, it:
  *   1. first start only: downloads the server files (Forge 1.7.10 + lwjgl3ify bootstrap) from the GitHub release,
  *   2. every start: syncs mods/configs with the pack (packwiz, server side),
- *   3. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through).
+ *   3. new world only: the pack's server.properties settings (server-defaults.properties: RTG, difficulty, ...),
+ *   4. pack whitelist (whitelist.txt) with offline-mode uuids, ArchaicFix view-distance cap raised,
+ *   5. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through).
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
  */
@@ -35,6 +37,10 @@ public final class Launcher {
                     + ". В панели: Startup -> Docker image -> Java 25 (или 21), затем запустите снова.");
         }
 
+        if (Arrays.asList(args).contains("--prepare")) {  // used by start.sh / start.bat after their own pack sync
+            prepare();
+            return;
+        }
         if (!forgeInstalled()) {
             String zip = p.getProperty("serverZip");
             say("First start: downloading server files / Первый запуск: скачиваю файлы сервера\n  " + zip);
@@ -60,10 +66,103 @@ public final class Launcher {
         List<String> cmd = new ArrayList<String>(Arrays.asList(java, "-Xms" + mem, "-Xmx" + mem, "@java9args.txt"));
         for (String a : p.getProperty("jvmArgs", "").trim().split("\\s+")) if (!a.isEmpty()) cmd.add(a);
         cmd.addAll(Arrays.asList("-jar", FORGE_PATCHES, "nogui"));
+        prepare();
         if (!new File("eula.txt").isFile())
             say("No eula.txt yet: accept the Minecraft EULA when the panel asks (or create eula.txt with eula=true).");
         say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
         System.exit(run(cmd, true));
+    }
+
+    /**
+     * New world: the pack's settings from server-defaults.properties (RTG, difficulty, motd, ...) are written into
+     * server.properties while the world folder has no level.dat yet. Existing worlds: server.properties is not touched.
+     */
+    private static void newWorldDefaults() throws IOException {
+        File props = new File("server.properties");
+        List<String> lines = readLines(props.isFile() ? new FileInputStream(props) : null);
+        String level = "world";
+        for (String l : lines) if (l.startsWith("level-name=") && l.trim().length() > 11) level = l.substring(11).trim();
+        if (new File(level, "level.dat").isFile()) return;
+        for (String d : readLines(Launcher.class.getResourceAsStream("/server-defaults.properties"))) {
+            if (d.startsWith("#") || d.indexOf('=') < 1) continue;
+            String key = d.substring(0, d.indexOf('=') + 1);
+            int at = -1;
+            for (int i = 0; i < lines.size(); i++) if (lines.get(i).startsWith(key)) at = i;
+            if (at < 0) lines.add(d); else lines.set(at, d);
+        }
+        writeLines(props, lines);
+        say("New world: pack server settings applied (RTG, server-defaults.properties)"
+                + " / Новый мир: применены настройки сервера сборки");
+    }
+
+    private static void prepare() throws IOException {
+        newWorldDefaults();
+        raiseViewDistanceCap();
+        whitelist();
+    }
+
+    /**
+     * The pack's whitelist (server/whitelist.txt) goes into whitelist.json with OFFLINE uuids. In offline mode the
+     * server identifies players by UUID.nameUUIDFromBytes("OfflinePlayer:" + name), but `whitelist add` looks names up
+     * at Mojang and stores the online uuid - then that player is refused. Entries of other names are kept.
+     */
+    private static void whitelist() throws IOException {
+        List<String> props = readLines(new File("server.properties").isFile() ? new FileInputStream("server.properties") : null);
+        if (props.contains("online-mode=true")) return;  // online mode: Mojang uuids are right, use `whitelist add`
+        List<String> names = new ArrayList<String>();
+        for (String l : readLines(Launcher.class.getResourceAsStream("/whitelist.txt"))) {
+            l = l.trim();
+            if (!l.isEmpty() && !l.startsWith("#")) names.add(l);
+        }
+        if (names.isEmpty()) return;
+        List<String> entries = new ArrayList<String>();
+        File f = new File("whitelist.json");
+        if (f.isFile()) {
+            StringBuilder sb = new StringBuilder();
+            for (String l : readLines(new FileInputStream(f))) sb.append(l);
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{[^{}]*\\}").matcher(sb);
+            while (m.find()) {
+                java.util.regex.Matcher n = java.util.regex.Pattern.compile("\"name\"\\s*:\\s*\"([^\"]*)\"").matcher(m.group());
+                boolean ours = false;
+                if (n.find()) for (String name : names) ours |= name.equalsIgnoreCase(n.group(1));
+                if (!ours) entries.add(m.group());
+            }
+        }
+        for (String name : names) {
+            UUID id = UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
+            entries.add("{\"uuid\": \"" + id + "\", \"name\": \"" + name + "\"}");
+        }
+        List<String> out = new ArrayList<String>();
+        out.add("[");
+        for (int i = 0; i < entries.size(); i++) out.add("  " + entries.get(i) + (i < entries.size() - 1 ? "," : ""));
+        out.add("]");
+        writeLines(f, out);
+    }
+
+    /** view-distance above 20 (vanilla 1.7.10 cap): ArchaicFix raiseMaxRenderDistance, server only (re-applied after each sync). */
+    private static void raiseViewDistanceCap() throws IOException {
+        File cfg = new File("config/archaicfix.cfg");
+        if (!cfg.isFile()) return;
+        List<String> out = new ArrayList<String>();
+        for (String l : readLines(new FileInputStream(cfg))) {
+            if (l.contains("raiseMaxRenderDistance=")) continue;
+            out.add(l);
+            if (l.trim().equals("general {")) out.add("    B:raiseMaxRenderDistance=true");
+        }
+        writeLines(cfg, out);
+    }
+
+    private static List<String> readLines(InputStream in) throws IOException {
+        List<String> lines = new ArrayList<String>();
+        if (in == null) return lines;
+        BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.ISO_8859_1));
+        try { for (String l; (l = r.readLine()) != null; ) lines.add(l); } finally { r.close(); }
+        return lines;
+    }
+
+    private static void writeLines(File f, List<String> lines) throws IOException {
+        Writer w = new OutputStreamWriter(new FileOutputStream(f), StandardCharsets.ISO_8859_1);
+        try { for (String l : lines) w.write(l + "\n"); } finally { w.close(); }
     }
 
     private static int run(List<String> cmd, boolean stopOnShutdown) throws Exception {

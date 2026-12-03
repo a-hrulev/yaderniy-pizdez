@@ -152,6 +152,7 @@ jobs:
           # panel launcher (server.jar): build it, and check its first-start download of the release's server files
           "$JAVA_HOME_25_X64/bin/javac" --release 8 -d /tmp/launcher "$GITHUB_WORKSPACE/server/launcher/Launcher.java"
           printf 'serverZip=https://github.com/%s/releases/download/latest/YaderniyPizdez-Server.zip\n' "$GITHUB_REPOSITORY" > /tmp/launcher/launcher-defaults.properties
+          cp "$GITHUB_WORKSPACE/server/server-defaults.properties" "$GITHUB_WORKSPACE/server/whitelist.txt" /tmp/launcher/
           "$JAVA_HOME_25_X64/bin/jar" --create --file /tmp/server.jar --main-class yp.Launcher -C /tmp/launcher .
           mkdir -p /tmp/setup && (cd /tmp/setup && cp /tmp/server.jar . && "$JAVA_HOME_25_X64/bin/java" -jar server.jar --setup-only && ls forge-*-universal.jar minecraft_server.1.7.10.jar packwiz-installer-bootstrap.jar)
           J8=$(cd /tmp/setup && "$JAVA_HOME_8_X64/bin/java" -jar server.jar 2>&1 || true)
@@ -161,7 +162,7 @@ jobs:
           cp /tmp/server.jar server.jar
           printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\n' > launcher.properties
           echo "eula=true" > eula.txt
-          printf 'online-mode=false\nview-distance=4\nlevel-seed=12345\n' > server.properties
+          printf 'online-mode=true\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must apply server-defaults.properties
           mkfifo console; sleep infinity > console &
           # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
           "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &
@@ -176,6 +177,18 @@ jobs:
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
             grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
+            # new worlds must be RTG (launcher sets level-type; the world's level.dat stores the generator name)
+            grep -q '^level-type=RTG' server.properties && zcat world/level.dat | grep -aq RTG || { echo "::error::world was not generated with RTG"; exit 1; }
+            # pack server settings applied (Minecraft re-saves the file, so the motd is checked as \u escapes) + view-distance cap raised
+            for kv in 'allow-flight=true' 'difficulty=3' 'max-players=2' 'online-mode=false' 'view-distance=24' 'white-list=true' 'level-seed=12345' 'motd=\\u042F\\u0434'; do
+              grep -qi "^$kv" server.properties || { echo "::error::server.properties: $kv missing"; cat server.properties; exit 1; }
+            done
+            # whitelist.json: pack names with offline uuids (what the server checks in offline mode)
+            for n in $(grep -v '^#' "$GITHUB_WORKSPACE/server/whitelist.txt"); do
+              u=$(python3 -c "import hashlib,uuid,sys;print(uuid.UUID(bytes=hashlib.md5(('OfflinePlayer:'+sys.argv[1]).encode()).digest(),version=3))" "$n")
+              grep -q "$u" whitelist.json || { echo "::error::whitelist.json: $n ($u) missing"; cat whitelist.json; exit 1; }
+            done
+            grep -q 'B:raiseMaxRenderDistance=true' config/archaicfix.cfg || { echo "::error::archaicfix raiseMaxRenderDistance not set"; exit 1; }
           else
             kill $PID 2>/dev/null || true
             echo "::error::Server did not start"

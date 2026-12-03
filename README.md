@@ -97,16 +97,41 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
    Leave the memory and the start command alone.
 4. **Start.** The first start downloads all mods (a few hundred MB) and takes a few minutes. When the panel asks about the **EULA**, accept.
    Ready when the console shows `Done (…)! For help, type "help"`.
-5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: `op <name>` in the console.
+5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: join once, then `op <name>` in the console
+   (offline mode: before the first join it would store the wrong UUID).
 
-- **Settings:** `server.properties` (*Files*), e.g. `difficulty`, `max-players`, `view-distance=8`. Don't change `server-port`.
+- **Pack server settings** ([server-defaults.properties](server/server-defaults.properties)), written into `server.properties`
+  for a **new world**: RTG, hard (`difficulty=3`), flight allowed, 2 players, our motd, `online-mode=false` (unlicensed
+  friends can join), `white-list=true`, `view-distance=24` (above vanilla's 20: the launcher enables ArchaicFix
+  `raiseMaxRenderDistance` on the server). After the first start `server.properties` is yours (*Files*). Don't change `server-port`.
+- **Whitelist:** [server/whitelist.txt](server/whitelist.txt) (exact names, case matters) — the launcher writes it into
+  `whitelist.json` on every start. Add players there, not with `whitelist add` (in offline mode that stores the wrong UUID).
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
   `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed).
+- **Already started once?** The settings above (not the whitelist) are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start. Make backups in the panel's *Backups* tab.
 - **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
   `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"
   / "custom jar" server type. Crash → send `logs/fml-server-latest.log` via [mclo.gs](https://mclo.gs).
+
+### Pre-generating the world (Chunk Pregenerator)
+Generating RTG + HBM terrain while you explore is the main cause of server lag. Generate it in advance, once, right after
+the first start — from the panel **console** (no `/`; in game you need `op` and the `/`):
+```
+pregen gen startradius square s s b2000     # everything within 2000 blocks of spawn (s s = spawn, b = blocks)
+pregen stop          # pause      pregen continue   # resume (also after a restart)      pregen clear   # cancel the task
+pregen help startradius                         # all options
+```
+- **Nobody online** while it runs: it uses all CPU. The console shows progress; it finishes on its own.
+- **Size:** b2000 ≈ 63 000 chunks — roughly 1–2 h on the free plan and ~0.5–1 GB of disk (estimates; 10 GB total
+  with mods and backups). Start there and extend later (e.g. `b3000`); already generated chunks are not generated again.
+  Bigger isn't better: a huge world only fills the disk and makes backups slow.
+- **Why b2000:** with `view-distance=24` each player loads 24 chunks (384 blocks) around them, so you can roam ~1600
+  blocks from spawn without the server generating anything.
+- **Nether** (optional, smaller): `pregen gen startradius square 0 0 b500 -1`.
+- **Backup** in *Backups* first; **restart** the server afterwards (frees memory). If it stops (free-plan renewal,
+  crash), start the server and type `pregen continue`.
 
 ### Server on your own PC / VPS — once
 ```bash
@@ -117,6 +142,7 @@ echo eula=true > eula.txt
 ```
 Each start syncs server-side mods and configs (client-only mods are skipped) and launches
 `lwjgl3ify-forgePatches.jar` with `@java9args.txt`. If GitHub is unreachable it starts with what it has.
+Each start also applies the pack's server settings to a new world and the whitelist (same as `server.jar`).
 
 ### Updates: pause and test channel
 Mods are **never** updated by themselves. Versions only change when an `update` runs, and that goes to the **test
@@ -249,16 +275,41 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
    Память и команду запуска не трогайте.
 4. **Start.** Первый запуск скачивает все моды (несколько сотен МБ) и занимает несколько минут. Когда панель спросит про **EULA** — примите.
    Сервер готов, когда в консоли появится `Done (…)! For help, type "help"`.
-5. Заходите по адресу и порту со страницы *Console/Network* панели. Права администратора: `op <ник>` в консоли.
+5. Заходите по адресу и порту со страницы *Console/Network* панели. Права администратора: зайдите один раз, затем `op <ник>` в консоли
+   (offline-режим: до первого входа сохранится не тот UUID).
 
-- **Настройки:** `server.properties` (*Files*), например `difficulty`, `max-players`, `view-distance=8`. `server-port` не меняйте.
+- **Настройки сервера сборки** ([server-defaults.properties](server/server-defaults.properties)) записываются в `server.properties`
+  для **нового мира**: RTG, сложность hard (`difficulty=3`), полёт разрешён, 2 игрока, наш motd, `online-mode=false` (могут
+  зайти друзья без лицензии), `white-list=true`, `view-distance=24` (больше ванильных 20: лаунчер включает на сервере
+  ArchaicFix `raiseMaxRenderDistance`). После первого запуска `server.properties` ваш (*Files*). `server-port` не меняйте.
+- **Белый список:** [server/whitelist.txt](server/whitelist.txt) (ники точно как в игре, регистр важен) — лаунчер записывает его
+  в `whitelist.json` при каждом запуске. Добавляйте игроков туда, а не через `whitelist add` (в offline-режиме он сохраняет не тот UUID).
 - **Необязательный `launcher.properties`** (*Files → New file*, рядом с `server.jar`), по одной настройке в строке:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (тестовый канал; удалите строку, чтобы вернуться) ·
   `memory=4G` (память сервера; по умолчанию 85 % тарифа) · `jvmArgs=-Dfml.queryResult=confirm` (один раз, после удаления мода).
+- **Уже запускали?** Настройки выше (кроме белого списка) применяются только к новому миру: Stop, удалите папку `world`, Start. В одиночной игре «Создать новый мир» тоже сразу выбирает RTG.
 - **Обновления:** достаточно перезапуска — сервер синхронизируется со сборкой при каждом старте. Бэкапы — вкладка *Backups* панели.
 - **Проблемы:** `needs Java 21 or 25` → шаг 3. В консоли Paper/Vanilla вместо Forge → панель подменила `server.jar` при
   запуске: переименуйте наш в `yp.jar`, впишите `yp.jar` в *Server Jar File* или попросите у хостинга обычный тип сервера
   «Forge» / «custom jar». Вылет → отправьте `logs/fml-server-latest.log` через [mclo.gs](https://mclo.gs).
+
+### Предгенерация мира (Chunk Pregenerator)
+Генерация RTG + HBM во время исследования — главная причина лагов сервера. Сгенерируйте мир заранее, один раз, сразу
+после первого запуска — в **консоли** панели (без `/`; в игре нужны `op` и `/`):
+```
+pregen gen startradius square s s b2000     # всё в радиусе 2000 блоков от спавна (s s = спавн, b = блоки)
+pregen stop          # пауза      pregen continue   # продолжить (и после перезапуска)      pregen clear   # отменить задачу
+pregen help startradius                         # все параметры
+```
+- Пока идёт генерация, **никого на сервере**: она занимает весь процессор. Прогресс виден в консоли, закончит сама.
+- **Размер:** b2000 ≈ 63 000 чанков — примерно 1–2 ч на бесплатном тарифе и ~0,5–1 ГБ диска (оценка; всего 10 ГБ вместе
+  с модами и бэкапами). Начните с этого, потом можно расширить (например `b3000`); уже готовые чанки заново не генерируются.
+  Больше — не лучше: огромный мир только забивает диск и замедляет бэкапы.
+- **Почему b2000:** при `view-distance=24` вокруг игрока загружено 24 чанка (384 блока), значит можно отходить от спавна
+  на ~1600 блоков, и сервер ничего не генерирует.
+- **Незер** (по желанию, меньше): `pregen gen startradius square 0 0 b500 -1`.
+- Сначала **бэкап** во вкладке *Backups*; после — **перезапуск** сервера (освобождает память). Если сервер остановился
+  (продление бесплатного тарифа, вылет) — запустите его и введите `pregen continue`.
 
 ### Сервер на своём ПК / VPS — один раз
 ```bash
@@ -269,6 +320,7 @@ echo eula=true > eula.txt
 ```
 Каждый запуск синхронизирует серверные моды и конфиги (клиентские пропускаются) и запускает
 `lwjgl3ify-forgePatches.jar` с `@java9args.txt`. Если GitHub недоступен, сервер стартует с тем, что есть.
+Каждый запуск также применяет настройки сервера сборки к новому миру и белый список (как `server.jar`).
 
 ### Обновления: пауза и тестовый канал
 Моды **никогда** не обновляются сами. Версии меняются только после `update`, и сначала попадают в **тестовый канал**:
