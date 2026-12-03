@@ -421,3 +421,8 @@ metafile = true
 file = "mods/zombie-awareness.pw.toml"
 hash = "29504814212707cf3c7a79e4fac4e525d622d3820e00b2df7ca448b7ecf352fd"
 metafile = true
+
+[[files]]
+file = "resourcepacks/modernity.pw.toml"
+hash = "475a442d7ec609d3b260e42d83d972044680be2ad51f13ad4b58fe7705858af4"
+metafile = true

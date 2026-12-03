@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — sync
+
+- **added** Modernity → `Modernity-f1-3.10.2.zip`
+
 ## 2026-12-03 — Angelica-only pack, survival tuning, test channel
 
 - **Angelica is now the only renderer.** `pack-angelica/` and `variants/` are gone; `pack/` is the Angelica pack.
