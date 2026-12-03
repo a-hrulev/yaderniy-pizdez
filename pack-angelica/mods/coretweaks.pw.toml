@@ -1,8 +1,0 @@
-name = "CoreTweaks"
-filename = "coretweaks-0.3.4.8-GTNH.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/CoreTweaks/releases/download/0.3.4.8-GTNH/coretweaks-0.3.4.8-GTNH.jar"
-hash-format = "sha256"
-hash = "f3b9a28360407631027fdfd2ebc8cd74c6d658246acfd397d01baed0d1fb6f1f"

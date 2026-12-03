@@ -1,8 +1,0 @@
-name = "The Spice of Life - Carrot Edition"
-filename = "SpiceOfLife-2.2.13-carrot.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/SpiceOfLife/releases/download/2.2.13-carrot/SpiceOfLife-2.2.13-carrot.jar"
-hash-format = "sha256"
-hash = "a26c304316659fdb9c66f0eea56dd6653ecf0023a1c587724cf70b21c8858216"

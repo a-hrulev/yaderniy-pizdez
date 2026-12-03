@@ -1,10 +1,10 @@
 name: Build instance & server zips
 
 # Produces the one-time downloads, attached to the GitHub Release "latest":
-#   YaderniyPizdez-Prism.zip          -> Prism Launcher: Add Instance -> Import -> this zip (Beddium)
-#   YaderniyPizdez-Angelica-Prism.zip -> same, but auto-updates from pack-angelica/ (Angelica)
-#   YaderniyPizdez-Server.zip -> unzip on the host, run start.sh / start.bat
-# Both auto-update from pack/ afterwards, so you only re-download them when
+#   YaderniyPizdez-Prism.zip       -> Prism Launcher: Add Instance -> Import -> this zip (main pack)
+#   YaderniyPizdez-Test-Prism.zip  -> same, but follows the `test` branch (update testing)
+#   YaderniyPizdez-Server.zip      -> unzip on the host, run start.sh / start.bat
+# They auto-update from pack/ afterwards, so you only re-download them when
 # lwjgl3ify's version changes (or the scripts in instance/ or server/ change).
 
 on:
@@ -16,7 +16,6 @@ on:
       - "server/**"
       - ".github/workflows/release.yml"
       - "mods.toml"
-      - "variants/**"
 
 permissions:
   contents: write
@@ -44,6 +43,7 @@ jobs:
           BASE="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}"
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           echo "pack_url=$BASE/pack/pack.toml" >> "$GITHUB_OUTPUT"
+          echo "test_url=https://raw.githubusercontent.com/${{ github.repository }}/test/pack/pack.toml" >> "$GITHUB_OUTPUT"
 
       - name: Download inputs
         env:
@@ -52,17 +52,17 @@ jobs:
           gh release download "${{ steps.v.outputs.lwjgl3ify }}" -R GTNewHorizons/lwjgl3ify -p '*-multimc.zip' -O lwjgl3ify-multimc.zip
           curl -fsSL -o bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
 
-      - name: Prism instance zips (Beddium + Angelica)
+      - name: Prism instance zips (main + test)
         run: |
           set -e
-          build() {  # $1 = pack dir, $2 = instance name, $3 = zip name
+          build() {  # $1 = pack.toml URL, $2 = instance name, $3 = zip name
             D="build/$2"
             mkdir -p "$D/.minecraft"
             unzip -q lwjgl3ify-multimc.zip -d "$D"
             # some lwjgl3ify zips wrap everything in one folder - flatten it
             if [ ! -f "$D/mmc-pack.json" ]; then sub=$(dirname "$(find "$D" -name mmc-pack.json | head -1)"); cp -r "$sub"/. "$D"/; rm -rf "$sub"; fi
             rm -f "$D/instance.cfg"
-            sed -e "s#__PACK_URL__#${{ steps.v.outputs.base }}/$1/pack.toml#g" -e "s#^name=.*#name=$2#" instance/instance.cfg > "$D/instance.cfg"
+            sed -e "s#__PACK_URL__#$1#g" -e "s#^name=.*#name=$2#" instance/instance.cfg > "$D/instance.cfg"
             cp bootstrap.jar "$D/.minecraft/packwiz-installer-bootstrap.jar"
             # Without ConfigVersion, Prism parses instance.cfg with its legacy parser, which strips the
             # backslashes in \"$INST_JAVA\" -> unquoted "C:\Program Files\..." -> pre-launch fails
@@ -73,8 +73,8 @@ jobs:
             (cd build && zip -qr "../$3" "$2")
             unzip -l "$3"
           }
-          build pack "Yaderniy Pizdez" YaderniyPizdez-Prism.zip
-          build pack-angelica "Yaderniy Pizdez (Angelica)" YaderniyPizdez-Angelica-Prism.zip
+          build "${{ steps.v.outputs.pack_url }}" "Yaderniy Pizdez" YaderniyPizdez-Prism.zip
+          build "${{ steps.v.outputs.test_url }}" "Yaderniy Pizdez (Test)" YaderniyPizdez-Test-Prism.zip
 
       - name: Server zip
         run: |
@@ -90,10 +90,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="Prism instance + server bootstrap (lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}). Mods auto-update on every launch from ${{ steps.v.outputs.pack_url }} (Angelica zip: pack-angelica/pack.toml)."
+          NOTES="Prism instance + server bootstrap (lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}). Mods auto-update on every launch from ${{ steps.v.outputs.pack_url }}. The Test zip follows ${{ steps.v.outputs.test_url }} (only for trying updates before everyone gets them)."
           if ! gh release view latest >/dev/null 2>&1; then
             gh release create latest --title "Install files" --notes "$NOTES" --target "$GITHUB_SHA"
           else
             gh release edit latest --notes "$NOTES"
           fi
-          gh release upload latest YaderniyPizdez-Prism.zip YaderniyPizdez-Angelica-Prism.zip YaderniyPizdez-Server.zip --clobber
+          gh release upload latest YaderniyPizdez-Prism.zip YaderniyPizdez-Test-Prism.zip YaderniyPizdez-Server.zip --clobber
+          # the Angelica instance zip is gone (the main pack is Angelica now)
+          gh release delete-asset latest YaderniyPizdez-Angelica-Prism.zip -y 2>/dev/null || true

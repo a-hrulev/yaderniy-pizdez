@@ -1,8 +1,0 @@
-name = "Antique Atlas"
-filename = "antiqueatlas-4.4.6-GTNH.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/AntiqueAtlas/releases/download/4.4.6-GTNH/antiqueatlas-4.4.6-GTNH.jar"
-hash-format = "sha256"
-hash = "bd08a922913338fb0d181e86567561de455109a9264bc48ef371e2e7d2fee206"

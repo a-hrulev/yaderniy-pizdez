@@ -1,16 +1,77 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/archaicfix.cfg"
-hash = "3d4932db3ed0e6f3a034f103ffde4e872385aca5f6bad4dbbc224c84903a0e6a"
+file = "config/ESM.cfg"
+hash = "bea24b192389f252d14797496fb1270fb8649fd3021cfbe7535394120bf88ed5"
 
 [[files]]
-file = "config/falsetweaks.cfg"
-hash = "8925995d436e766fc3556bebf91b2ca8ccea093d90897a49d4c45bf239f66659"
+file = "config/SpecialAI.cfg"
+hash = "30dac7c4d69b1c2a805f12aa1033d93821cb31b3179442c60bf8d5bfedb21236"
+
+[[files]]
+file = "config/ZombieAwareness/Features.cfg"
+hash = "f070fa1c01e531b046128c0eef60aa8048aec07b929c7106be252063087d7dbb"
+
+[[files]]
+file = "config/ZombieAwareness/General.cfg"
+hash = "f5cc26664ab5d262eb95182cfcd2d2c6e891ffda57225bc818d85e7bd8fa5a38"
+
+[[files]]
+file = "config/angelica-options.json"
+hash = "b93dbd60dcd16e9e656684493be5b73976534098912d8c6046ebfc35099384e6"
+preserve = true
+
+[[files]]
+file = "config/archaicfix.cfg"
+hash = "7ec9a625f661735a8afab827887943566c237d1fe394deba46b7fd9cca80a113"
+
+[[files]]
+file = "config/bugtorch/mixins.cfg"
+hash = "5ca1d75254fcf09a28a500c5458217cf39ebf00a096b8f65c8e09877ac37da7c"
+
+[[files]]
+file = "config/coretweaks.cfg"
+hash = "0a8e787a1d7ed99e4c680e08bc177038d0dc7a86b65a7562bfa36ac91d0cb964"
+
+[[files]]
+file = "config/defaultoptions.txt"
+hash = "26aaab5aa868d1371bcfbf39ab4c2136ca7e84abfba2b843433106870e096be8"
+
+[[files]]
+file = "config/etfuturum/blocksitems.cfg"
+hash = "6019e2f17eef1863b50f2e985d48b072b24fe9728898fac531be3c3963a74e3a"
+
+[[files]]
+file = "config/etfuturum/entities.cfg"
+hash = "b3a6aead942e0cc682399e29a1ed36492f1bfe1f71e5684fe9ab9f1b3ee73459"
+
+[[files]]
+file = "config/etfuturum/functions.cfg"
+hash = "d19fb8d6261cb2d2d14e5af2a0e7a36ad0fdfe5a5a0dde3fafd0a31c24f88d70"
+
+[[files]]
+file = "config/etfuturum/mixins.cfg"
+hash = "94c72a7478da3aed53d7122e1607413730e69dce0a47484fa12bee037cd47f4f"
+
+[[files]]
+file = "config/etfuturum/modcompat.cfg"
+hash = "a4efa6fdbe7bc2ef798b721152447f06f4f4152a4a2bd6ff9bda4736e1a5d7c6"
+
+[[files]]
+file = "config/etfuturum/tweaks.cfg"
+hash = "c2cdba138ea46c95bdbb968fe8ce7e45e692d5916362bbdec49e295254509d0c"
+
+[[files]]
+file = "config/etfuturum/world.cfg"
+hash = "0a898f77a7bc24f80b94232c241c336c2aad6aabf535454d536831d0a8984066"
+
+[[files]]
+file = "config/hodgepodge.cfg"
+hash = "f89b3ac08f552588fdfd2c704f8dd23c607b60582014dab7777e69c926ab5f53"
 
 [[files]]
 file = "config/lwjgl3ify.cfg"
-hash = "b42f2a39050c1f8795105834cfce1edf19de0f60ba4f20382d20e99acee7bd28"
+hash = "c809fa771919653dfa868d5b01b6ed3fb64288d053b7a0dd669b559a6a37f7c1"
 
 [[files]]
 file = "java9args.txt"
@@ -29,6 +90,11 @@ metafile = true
 [[files]]
 file = "mods/ae2stuff.pw.toml"
 hash = "784731772dc47a8bd535ecec45b114016fbfb3c70fe6460d2fd7a1e255b56488"
+metafile = true
+
+[[files]]
+file = "mods/angelica.pw.toml"
+hash = "d49e88304b638abcabfad419dbcd3b090877abf6747e5b44dcc8ce008bd0cdb9"
 metafile = true
 
 [[files]]
@@ -62,18 +128,8 @@ hash = "a6b2633113ebe05abf323a0dee05fc180c5d5ea1cbfa5e6e7c0bf77b437b6190"
 metafile = true
 
 [[files]]
-file = "mods/beddium.pw.toml"
-hash = "fd3fde3c5c3931da1567c04828b58c8acbfc6119a66c52e55941bfe72b508791"
-metafile = true
-
-[[files]]
 file = "mods/better-ping-display.pw.toml"
 hash = "9e2dc2d5f7a8909ece3a86c9a27eb6422752bd1bbecdb3f8c3818cb645c286ca"
-metafile = true
-
-[[files]]
-file = "mods/betterquesting.pw.toml"
-hash = "6cd18dc52249b13290c691847acbeb2471ac4690604f7176a84bfe238cf22e7f"
 metafile = true
 
 [[files]]
@@ -169,11 +225,6 @@ metafile = true
 [[files]]
 file = "mods/falsepatternlib.pw.toml"
 hash = "5e7251bd0d5a6530de6a9c28179ca64ab5a54a7cd14552a496f0f5ee7e5ab710"
-metafile = true
-
-[[files]]
-file = "mods/falsetweaks.pw.toml"
-hash = "d66d9f693441c0ab3012aebd88eeb881882d71b1183f4cc30e2abb212426e9cb"
 metafile = true
 
 [[files]]
@@ -314,11 +365,6 @@ metafile = true
 [[files]]
 file = "mods/serverutilities.pw.toml"
 hash = "cbdc405cfa3f36163a3728c9d2d068c6368269d9f3515743784ab731e1853959"
-metafile = true
-
-[[files]]
-file = "mods/smooth-font.pw.toml"
-hash = "02afb996ab2d2c9d7c9f8bcbd66d2abd3835fb665467859d51765b79fc492ca5"
 metafile = true
 
 [[files]]

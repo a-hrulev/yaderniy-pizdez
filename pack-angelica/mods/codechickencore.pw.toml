@@ -1,8 +1,0 @@
-name = "CodeChickenCore"
-filename = "CodeChickenCore-1.4.24.jar"
-side = "both"
-
-[download]
-url = "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/1.4.24/CodeChickenCore-1.4.24.jar"
-hash-format = "sha256"
-hash = "5064be7071cb761dc677e5139bd0034a9c01dd2361aa3ecd6d65ebbb61a9771a"

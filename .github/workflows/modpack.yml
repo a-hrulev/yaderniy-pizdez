@@ -1,8 +1,12 @@
 name: Modpack
 
-# Push a change to mods.toml (or pack/config etc.)  -> "sync"   (add/remove mods, no version bumps)
-# Actions tab -> Modpack -> Run workflow -> update   -> bump everything, test it, commit it
-# Actions tab -> Modpack -> Run workflow -> check    -> only list available updates
+# Push a change to mods.toml (or pack/config etc.)  -> "sync"    (add/remove mods, no version bumps)
+# Actions -> Modpack -> Run workflow -> update        -> bump mods; result goes to the `test` branch
+#                                                        (target = main: straight to players instead)
+# Actions -> Modpack -> Run workflow -> promote       -> copy the tested `test` branch to main
+# Actions -> Modpack -> Run workflow -> check         -> only list available updates
+# Every Monday 04:00 UTC the same "update -> test" runs by itself, unless mods.toml has
+# [settings] frozen = true.
 #
 # Nothing is committed unless every file downloads with a valid hash AND a real
 # Forge server boots with the new mod set. Players only ever see a tested pack.
@@ -12,17 +16,23 @@ on:
     paths:
       - "mods.toml"
       - "pack/**"
-      - "variants/**"
       - "tools/**"
       - "server/**"
       - ".github/workflows/modpack.yml"
+  schedule:
+    - cron: "0 4 * * 1"
   workflow_dispatch:
     inputs:
       action:
-        description: "update = bump mods, sync = only apply mods.toml, check = dry run, lookup = validate CurseForge slugs"
+        description: "update = bump mods, promote = test -> main, sync = only apply mods.toml, check = dry run, lookup = validate CurseForge slugs"
         type: choice
-        options: [update, sync, check, lookup]
+        options: [update, promote, sync, check, lookup]
         default: update
+      target:
+        description: "update only: where the result goes (test = test instance only, main = everyone)"
+        type: choice
+        options: [test, main]
+        default: test
       mods:
         description: "(optional) only update these ids, space separated"
         required: false
@@ -40,7 +50,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTION: ${{ inputs.action || 'sync' }}
+  ACTION: ${{ inputs.action || (github.event_name == 'schedule' && 'update') || 'sync' }}
+  TARGET: ${{ inputs.target || 'test' }}
   PACKWIZ_COMMIT: 170b22d785959dda5876b54b7f16e1b807a57fb6 # packwiz main, 2026-10-14
   FORGE: 1.7.10-10.13.4.1614-1.7.10
 
@@ -50,22 +61,43 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # updates for the test channel are always rebuilt on top of the current main
+          ref: ${{ (env.ACTION == 'update' && env.TARGET == 'test') && github.event.repository.default_branch || '' }}
+          fetch-depth: 0
+
+      - name: Promote test -> main
+        if: env.ACTION == 'promote'
+        run: |
+          MAIN=${{ github.event.repository.default_branch }}
+          git fetch origin test "$MAIN"
+          if ! git merge-base --is-ancestor "origin/$MAIN" origin/test; then
+            echo "::error::main changed after the last test update. Run 'update' again, test it, then promote."
+            exit 1
+          fi
+          if [ "$(git rev-parse origin/test)" = "$(git rev-parse "origin/$MAIN")" ]; then echo "test = main already"; exit 0; fi
+          git log --oneline "origin/$MAIN..origin/test" | tee -a "$GITHUB_STEP_SUMMARY"
+          git push origin "origin/test:refs/heads/$MAIN"
 
       - uses: actions/setup-python@v5
+        if: env.ACTION != 'promote'
         with:
           python-version: "3.12"
 
       - uses: actions/setup-go@v5
+        if: env.ACTION != 'promote'
         with:
           go-version: stable
           cache: false
 
       - name: Install packwiz
+        if: env.ACTION != 'promote'
         run: |
           go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Run tool (${{ env.ACTION }})
+        if: env.ACTION != 'promote'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -90,7 +122,7 @@ jobs:
             8
             25
 
-      - name: Verify every file downloads (client + server, both renderer variants)
+      - name: Verify every file downloads (client + server)
         if: (env.ACTION == 'sync' || env.ACTION == 'update')
         run: |
           ( python -m http.server 8000 >/dev/null 2>&1 & )
@@ -98,19 +130,20 @@ jobs:
           curl -fsSL -o /tmp/bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
           mkdir -p /tmp/verify && cd /tmp/verify && cp /tmp/bootstrap.jar .
           "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s both http://localhost:8000/pack/pack.toml 2>&1 | tee install.log
-          # switch the same folder to the Angelica pack, exactly like a player editing the URL in Prism
-          "$JAVA_HOME_25_X64/bin/java" -jar bootstrap.jar -g -s client http://localhost:8000/pack-angelica/pack.toml 2>&1 | tee -a install.log
           if grep -qiE "failed to|exception|manual" install.log; then
             echo "::error::Some files could not be installed - see log above"; exit 1
           fi
-          ls mods | grep -qi '^angelica' || { echo "::error::Angelica missing after switching"; exit 1; }
+          ls mods | grep -qi '^angelica' || { echo "::error::Angelica missing"; exit 1; }
           grep -q '"DIRECT"' config/angelica-options.json || { echo "::error::config/angelica-options.json not seeded"; exit 1; }
-          if ls mods | grep -qiE '^(beddium|falsetweaks)'; then echo "::error::Beddium/FalseTweaks left behind after switching to Angelica"; exit 1; fi
-          echo "### Installed files (after switching to Angelica)" >> "$GITHUB_STEP_SUMMARY"
-          ( ls mods; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+          ls resourcepacks 2>/dev/null | grep -qi '^modernity' || { echo "::error::Modernity resource pack missing"; exit 1; }
+          RP=$(ls resourcepacks | grep -i '^modernity' | head -1)
+          grep -qF "\"$RP\"" config/defaultoptions.txt || { echo "::error::config/defaultoptions.txt must name resourcepacks/$RP"; exit 1; }
+          if ls mods | grep -qiE '^(beddium|falsetweaks|smoothfont|optifine)'; then echo "::error::a renderer that conflicts with Angelica is in the pack"; exit 1; fi
+          echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
+          ( ls mods; ls resourcepacks; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Boot test (Forge server + lwjgl3ify, Java 25)
-        if: (env.ACTION == 'sync' || env.ACTION == 'update') && (github.event_name == 'push' || inputs.boot_test)
+        if: (env.ACTION == 'sync' || env.ACTION == 'update') && (github.event_name != 'workflow_dispatch' || inputs.boot_test)
         run: |
           set -e
           mkdir -p /tmp/srv && cd /tmp/srv
@@ -167,7 +200,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A pack pack-angelica variants CHANGELOG.md
+          git add -A pack CHANGELOG.md
+          if [ "$ACTION" = update ] && [ "$TARGET" = test ]; then
+            # test channel = current main + this update. Force-push: it is rebuilt from main every time.
+            if git diff --cached --quiet; then echo "No updates - test branch reset to main"; else
+              git commit -m "pack: update (test channel)" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
+            fi
+            git push -f origin HEAD:refs/heads/test
+            echo "Pushed to the test branch. Play-test with the Test instance, then run 'promote'." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "pack: ${ACTION}" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
           git push origin "HEAD:${GITHUB_REF_NAME}"

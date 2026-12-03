@@ -1,8 +1,0 @@
-name = "Hbm's Nuclear Tech Mod"
-filename = "HBM-NTM-.1.0.27_X5896.jar"
-side = "both"
-
-[download]
-url = "https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/releases/download/1.0.27_X5896/HBM-NTM-.1.0.27_X5896.jar"
-hash-format = "sha256"
-hash = "6feb6c71172879f7bdd2879229d58d7967dad01df742544f34793b8622a26acd"
