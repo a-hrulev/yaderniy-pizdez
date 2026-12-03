@@ -73,11 +73,6 @@ curseforge = "coroutil"
 note = "required by Zombie Awareness"
 
 [[mod]]
-name = "CreativeCore"
-github = "GTNH-Museum/CreativeCore"
-note = "archived; only needed by LittleTiles/RandomAdditions-type mods - likely removable"
-
-[[mod]]
 name = "bdlib"
 github = "GTNewHorizons/bdlib"
 note = "CHANGED from CurseForge original -> GTNH fork (required by the GTNH AE2Stuff fork)"
@@ -128,23 +123,14 @@ name = "Lumi"
 curseforge = "lumi"
 
 [[mod]]
-name = "FoamFix"
-curseforge = "foamfix-optimization-mod"
-note = "1.7.10 build abandoned (2023); low value next to ArchaicFix/Hodgepodge"
-
-[[mod]]
 name = "Angelica"
 github = "GTNewHorizons/Angelica"
 side = "client"
-note = "Celeritas terrain renderer + Iris shaders + built-in entity culling and font renderer. Never add OptiFine, FalseTweaks, Beddium, SmoothFont or another entity culler."
+note = "Celeritas terrain renderer + Iris shaders + font renderer. Its entity/particle culling is off in config/angelica-options.json (it hides HBM mushroom clouds). Never add OptiFine, FalseTweaks, Beddium, SmoothFont, Neodymium or an entity-culling mod."
 
 [[mod]]
 name = "spark"
 curseforge = "spark"
-
-[[mod]]
-name = "LagGoggles Legacy"
-curseforge = "lglegacy"
 
 [[mod]]
 name = "Chunk Pregenerator"
@@ -305,10 +291,14 @@ name = "WAWLA"
 github = "GTNewHorizons/WAWLA"
 
 [[mod]]
-name = "Inventory Tweaks"
-id = "inventorytweaks"
-github = "GTNH-Museum/inventory-tweaks"
-note = "archived Feb 2025; GT:NH replaced it with InventoryBogoSorter (GTNewHorizons/InventoryBogoSorter)"
+name = "InventoryBogoSorter"
+github = "GTNewHorizons/InventoryBogoSorter"
+note = "replaces Inventory Tweaks (archived). Sorting runs on the server (no desync), HBM/AE2/Et Futurum compat, RU translation. Needs ModularUI2 + GTNHLib"
+
+[[mod]]
+name = "ModularUI2"
+github = "GTNewHorizons/ModularUI2"
+note = "required by InventoryBogoSorter"
 
 [[mod]]
 name = "MouseTweaks"

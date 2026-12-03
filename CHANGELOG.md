@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-03 — Tsar Bomba, mushroom clouds, InventoryBogoSorter, EN/RU
+
+- **Fix: Tsar Bomba destroyed nothing.** HBM traces all rays before it breaks a single block; at the default
+  radius 500 that takes 6.5+ min at 20 TPS (far longer on a laptop) and a reload cancels it.
+  New `config/hbm.cfg`: Tsar radius **300** (~4.6× faster), extended nuke logging on, AE2-breaking 528 option off.
+- **Fix: mushroom clouds vanished at some view angles.** Angelica's entity and particle culling ignore HBM's
+  "always render" flag → both off in the `config/angelica-options.json` seed.
+- **added** InventoryBogoSorter → `bogosorter-1.3.55-GTNH.jar` (replaces Inventory Tweaks; sorting runs on the server)
+- **added** ModularUI2 → `modularui2-2.3.97-1.7.10.jar` (needed by InventoryBogoSorter)
+- **removed** Inventory Tweaks, FoamFix, LagGoggles Legacy, CreativeCore (no mod in the pack needs it)
+- Prism instance icon `fox_legacy`; README, TESTING, instance notes and server scripts in English and Russian.
+
 ## 2026-12-03 — sync
 
 - **added** Modernity → `Modernity-f1-3.10.2.zip`
@@ -7,7 +19,6 @@
 ## 2026-12-03 — Angelica-only pack, survival tuning, test channel
 
 - **Angelica is now the only renderer.** `pack-angelica/` and `variants/` are gone; `pack/` is the Angelica pack.
-  Old *(Angelica)* instances: change `/pack-angelica/pack.toml` → `/pack/pack.toml` in the pre-launch command.
   - **removed** Beddium, FalseTweaks, SmoothFont (client-only) and `config/falsetweaks.cfg`
   - lwjgl3ify `stbiTextureStitching` back on (FalseTweaks gone)
 - **removed** BetterQuesting

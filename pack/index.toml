@@ -18,7 +18,7 @@ hash = "f5cc26664ab5d262eb95182cfcd2d2c6e891ffda57225bc818d85e7bd8fa5a38"
 
 [[files]]
 file = "config/angelica-options.json"
-hash = "b93dbd60dcd16e9e656684493be5b73976534098912d8c6046ebfc35099384e6"
+hash = "d4a64cdaecbef3af171eafa7b4403005f04322d6cacdf69636d67dd05d3b6593"
 preserve = true
 
 [[files]]
@@ -64,6 +64,10 @@ hash = "c2cdba138ea46c95bdbb968fe8ce7e45e692d5916362bbdec49e295254509d0c"
 [[files]]
 file = "config/etfuturum/world.cfg"
 hash = "0a898f77a7bc24f80b94232c241c336c2aad6aabf535454d536831d0a8984066"
+
+[[files]]
+file = "config/hbm.cfg"
+hash = "966f4e4cac7dbc7a109607f9130e2336e1ca5fd1febf0fe58cddb2a456549c08"
 
 [[files]]
 file = "config/hodgepodge.cfg"
@@ -188,11 +192,6 @@ hash = "7952bcac997479e5c17d26a9524a065154a7e619317c4517b4a5782989fe43f2"
 metafile = true
 
 [[files]]
-file = "mods/creativecore.pw.toml"
-hash = "5918716f1235ffb7a91d8662bf5b8bc971c46bfd2cab2cbfdd8577a59b0ef316"
-metafile = true
-
-[[files]]
 file = "mods/darkerer.pw.toml"
 hash = "c895cd9feb572512cefb42f994be3f76d9ac309e6d9e8c2295e1577294f6ded4"
 metafile = true
@@ -233,11 +232,6 @@ hash = "63232636c1cd6dd380419d7e3c687f9cfadb8652cfa00164840841f74781f7f0"
 metafile = true
 
 [[files]]
-file = "mods/foamfix-optimization-mod.pw.toml"
-hash = "9c562e68ea529e4f835b9af28eda92fd88e65d7174d24c13bcbce162c49e9fd8"
-metafile = true
-
-[[files]]
 file = "mods/gravestone-mod.pw.toml"
 hash = "d451fd8fe5310103844d248fe6826636bb1ac4cbcd62b2bb2f49c18e5f02489b"
 metafile = true
@@ -263,13 +257,8 @@ hash = "fc12cabb51cab5d3ef2b96c64598e0280d5c37fdc3d18068f11a726e88f655e8"
 metafile = true
 
 [[files]]
-file = "mods/inventorytweaks.pw.toml"
-hash = "7261efa5cc53ec74c5eb1c8e87abd82677660d905d41b588e2ad509ea0c8ae68"
-metafile = true
-
-[[files]]
-file = "mods/lglegacy.pw.toml"
-hash = "53da8002b302769da229055294a792d40972502956c963e17374d83338a142a9"
+file = "mods/inventorybogosorter.pw.toml"
+hash = "9100dae2cb87dc9e1e65e55d665725a5e9e6249e85065f1c71b49e1fd043f0c3"
 metafile = true
 
 [[files]]
@@ -290,6 +279,11 @@ metafile = true
 [[files]]
 file = "mods/lwjgl3ify.pw.toml"
 hash = "0145dbf45cd2e58be474b4e2de83bb41b49acb3ce2939e7a398af06d5b661322"
+metafile = true
+
+[[files]]
+file = "mods/modularui2.pw.toml"
+hash = "7b163eb0ac0fa222e1b2055363a7720124608e9108abfc6721938c07c5124dd3"
 metafile = true
 
 [[files]]

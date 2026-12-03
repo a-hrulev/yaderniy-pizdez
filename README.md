@@ -1,24 +1,27 @@
 # Yaderniy Pizdez
 
-Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…), on the
-modern 1.7.10 stack: **Java 25 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks,
-**Angelica** (renderer + shaders), **Lumi** (lighting), **Modernity** resource pack.
+**[English](#english) · [Русский](#русский)**
 
-Shipped with [packwiz](https://packwiz.infra.link): every Prism launch / server start pulls exactly what is in
-[`pack/`](pack) on `main`, verified by sha256.
+Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…) on the modern
+1.7.10 stack: **Java 25 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks, **Angelica** (renderer +
+shaders), **Lumi** (lighting), **Modernity** resource pack. Shipped with [packwiz](https://packwiz.infra.link): every
+Prism launch / server start pulls exactly what is in [`pack/`](pack) on `main`, verified by sha256.
 
-## Play (Prism Launcher) — once
+---
+
+## English
+
+### Play (Prism Launcher) — once
 1. Download **`YaderniyPizdez-Prism.zip`** from [Releases → latest](../../releases/tag/latest).
-2. Prism → *Add Instance* → *Import* → pick the zip.
+2. Prism → *Add Instance* → *Import* → pick the zip. Prism suggests the zip's file name — set **Name** to
+   `Yaderniy Pizdez`. Leave the icon alone: the instance brings the fox icon (`fox_legacy`).
 3. Java **25**: *Edit → Settings → Java → Java installation → Download Java* → Java 25 (Adoptium/Temurin), select it.
 4. Memory: *Edit → Settings → Java → Memory* — **4 GB** max is plenty; on an 8 GB PC don't go higher.
 5. Launch. A small window syncs mods/configs first — that happens on every launch, nothing else to do.
 
-**Already have the old *(Angelica)* instance?** `pack-angelica/` no longer exists. *Edit → Settings → Custom commands*,
-in the pre-launch command change `/pack-angelica/pack.toml` to **`/pack/pack.toml`**. Worlds and settings stay.
-The old default instance (`/pack/`) needs nothing: it switches from Beddium to Angelica by itself.
+The game is fully translated: *Options → Language → Русский*.
 
-## Settings and configs — how they work together
+### Settings and configs
 | Kind | Files | What happens to your changes |
 |---|---|---|
 | **Pack rules** | everything in [`pack/config/`](pack/config) (except seeds) | Kept until the pack ships a new version of *that* file — then replaced. Change these in the repo, not in-game. |
@@ -27,103 +30,245 @@ The old default instance (`/pack/`) needs nothing: it switches from Beddium to A
 
 - **In-game config GUI (Carbon Config):** in a world press **Numpad 0** (*Shift + Numpad 0* = mod list). No numpad?
   Rebind under *Options → Controls → Carbon Config*. Main menu: *Mods → mod → Config*. Most options need a restart.
-- Carbon edits only **your** game. Gameplay rules (mob AI, Et Futurum, HBM) are decided by the **server**: edit the file
-  in the repo's `pack/config/` (or, for files the pack doesn't ship, in the server's `config/`) and restart the server.
-- Video settings are Angelica's: *Options → Video Settings*. Resource pack: *Options → Resource Packs* (new installs get
-  Modernity enabled via `config/defaultoptions.txt`; existing installs: enable it there once).
+- Carbon edits only **your** game. Gameplay rules (mobs, Et Futurum, HBM) are decided by the **server**: change the
+  file in the repo's `pack/config/` and restart the server.
+- **Video:** *Options → Video Settings* (Angelica). **Resource pack:** *Options → Resource Packs* (Modernity is on by default).
+- **Inventory sorting** (InventoryBogoSorter): **middle-click** in any inventory or chest. More keys (sort outside
+  GUIs, drop off into nearby chests, settings) under *Options → Controls → Inventory Bogo Sorter*.
 
-### Shipped configs (what and why)
+### What the shipped configs do
 - **Mobs** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`): mobs need line of sight (no x-ray) and find you by
-  **sound, smell and visible light** (Zombie Awareness). Quiet, closed, unlit-from-outside shelter = safe; noise
-  (mining, fighting, sometimes eating) or a lit open window draws them. No blazes / wither skeletons / creeper riders /
-  TNT zombies / ESM forts in the Overworld, no ESM "hard days" (they spawned mobs inside lit houses). Zombies dig
-  only with a proper tool and **never through HBM concrete/ducrete/reinforced blocks, bunker/blast doors, obsidian, iron**.
-- **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite/ancient debris/smithing
-  table, crying obsidian, old rose, wither rose, raw ores, shulkers/shulker boxes, elytra, geodes, fossils — nothing
-  that competes with HBM's ores in underground stone. Changes to world generation only affect **new** chunks.
+  **sound, smell and visible light**. Quiet, closed, unlit-from-outside shelter = safe; noise (mining, fighting) or a lit
+  open window draws them. No blazes / wither skeletons / creeper riders / TNT zombies / ESM forts in the Overworld, no
+  ESM "hard days". Zombies dig only with a proper tool and **never through HBM concrete/ducrete/reinforced blocks,
+  bunker/blast doors, obsidian, iron**.
+- **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
+  raw ores, shulkers, elytra, geodes, fossils — nothing that competes with HBM's ores. Only affects **new** chunks.
 - **Performance** (`archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`): the overrides GT:NH 2.9
-  uses with the same Angelica + Hodgepodge stack. ArchaicFix's Phosphor must stay **off** (Lumi replaces it).
-- **Angelica seed:** *Multi-Draw Mode = Direct* (chunk flicker on Intel iGPUs, [Angelica#2338](https://github.com/GTNewHorizons/Angelica/issues/2338))
-  and *Particle Batching = off* (Fancy Block Particles bug, [Angelica#2237](https://github.com/GTNewHorizons/Angelica/issues/2237)).
+  uses with the same stack. ArchaicFix's Phosphor stays **off** (Lumi replaces it).
+- **Angelica seed:** *Multi-Draw Mode = Direct* (chunk flicker on Intel iGPUs, [Angelica#2338](https://github.com/GTNewHorizons/Angelica/issues/2338)),
+  *Particle Batching = off* (Fancy Block Particles bug, [Angelica#2237](https://github.com/GTNewHorizons/Angelica/issues/2237)),
+  **Entity Culling** and **Particle Culling = off**: Angelica ignores HBM's "always render" flag, so mushroom clouds
+  vanished when their base was out of view.
+- **HBM** (`hbm.cfg`): see below.
 
-### HBM: `config/hbm.cfg` (not shipped — edit on the server and on every client)
-| What | Category → key | Default |
-|---|---|---|
-| **528 mode** (hard mode), needed for the `X528_*` keys | `528` → `enable528Mode` | false |
-| ↳ **makes AE2 unusable** — set false in this pack | `528` → `X528_enable528ExplosiveEnergistics` | true |
-| ↳ other 528 extras (coltan deposit, mines, Nether burn, pressurized recipes, machine gravity) | `528` → `X528_*` | true |
-| Less Bullshit Mode (easier, forced off with 528) | `LESS BULLSHIT MODE` → `enableLessBullshitMode` | false |
-| Post-impact sky; set false if Darkerer's darkness misbehaves | `01_general` → `1.32_enableImpactWorldProvider` | true |
-| Faster MK5 nukes (ms per tick spent on the blast; 100 ≈ 2× faster, server TPS drops while it runs) | `06_explosions` → `6.02_mk5BlastTime` | 50 |
-| Faster fallout spreading (ticks between fallout chunks; 1–2 = faster) | `06_explosions` → `6.04_falloutDelay` | 4 |
+### HBM settings — [`pack/config/hbm.cfg`](pack/config/hbm.cfg)
+Edit the file on GitHub → commit → clients get it on the next launch, the server on restart. Any other HBM key: copy
+it from your game's `config/hbm.cfg` into the same category of this file. Client-only HBM toggles: `/ntmclient`.
 
-528 world generation only appears in new chunks. Client-side HBM toggles: `/ntmclient`.
+| What | Category → key | Pack | HBM default |
+|---|---|---|---|
+| **Tsar Bomba radius** | `03_nukes` → `3.04_tsarRadius` | **300** | 500 |
+| Other bomb radii (Gadget, Little Boy, Fat Man, Ivy Mike, missile, MIRV, Fatman launcher, N2) | `03_nukes` → `3.0x_…Radius` | default | 150, 120, 175, 250, 100, 100, 35, 200 |
+| Nuke block-breaking speed (ms per tick; 100 ≈ 2× faster, more lag) | `06_explosions` → `6.02_mk5BlastTime` | 50 | 50 |
+| Fallout size (% of radius) / delay (ticks, lower = faster) | `06_explosions` → `6.03_falloutRange` / `6.04_falloutDelay` | 100 / 4 | 100 / 4 |
+| Meteors / meteor showers | `05_meteors` → `5.00_enableMeteorStrikes` / `5.01_enableMeteorShowers` | true | true |
+| Glyphid hives / infested structures | `12_mobs` → `12.G00_enableHives` / `12.I01_enableInfestation` | true | true |
+| Mask Man / radiation elementals / FBI raids | `12_mobs` → `12.M00_enableMaskman` / `12.E00_enableMeltdownElementals` / `12.F00_enableFBIRaids` | true / true / false | same |
+| Radiation sickness / chunk radiation / radiation kills plants | `13_radiation` → `RADIATION_00_enableContamination` / `RADIATION_01_enableChunkRads` / `RADWORLD_00_toggle` | true | true |
+| Pollution (soot, smog, lead) | `16_pollution` → `POL_00_enablePollution` | true | true |
+| **528 mode** (hard mode) | `528` → `enable528Mode` | false | false |
+| ↳ 528 option that **breaks AE2** | `528` → `X528_enable528ExplosiveEnergistics` | **false** | true |
+| Easier recipes ("Less Bullshit Mode"; add it to the file to use it) | `less bullshit mode` → `enableLessBullshitMode` | — | false |
+| Post-impact sky (set false if it fights Darkerer) | `01_general` → `1.32_enableImpactWorldProvider` | true | true |
+| Log every nuke and how long it took (server log) | `01_general` → `1.18_enableExtendedLogging` | **true** | false |
 
-## Troubleshooting
+**Big bombs take time.** HBM first traces every ray, then breaks blocks; nothing breaks until tracing is done. Time
+grows with radius³: Tsar 300 ≈ 1.5 min at 20 TPS, longer on a laptop. Stay nearby, **don't press Esc in singleplayer**
+(it pauses the game) and **don't leave or reload the world** — a reload cancels the blast.
+
+### Troubleshooting
 | Problem | Fix |
 |---|---|
 | Launch fails at "pre-launch command" | Internet/GitHub down, or the URL is wrong: *Edit → Settings → Custom commands* must contain `…/main/pack/pack.toml`. |
 | Chunks flicker / disappear | *Video Settings → Advanced → Multi-Draw Mode → Direct*. |
 | Particles all over the screen | *Video Settings → Advanced → Particle Batching → off*. |
-| Low FPS | *Video Settings*: render distance 8–10, shaders off; pause Fancy Block Particles (its key is under *Options → Controls*) or remove it and Dynamic Surroundings. Max memory 4 GB, not more. |
+| Mushroom clouds disappear when you turn | *Video Settings → Performance → Entity Culling → off* and *Advanced → Particle Culling → off*. |
+| Nuke exploded but nothing is destroyed | Wait (see *Big bombs take time*); the server log shows `[NUKE] Explosion complete`. |
+| Low FPS | Render distance 8–10, shaders off; pause Fancy Block Particles (key in *Options → Controls*) or remove it and Dynamic Surroundings. Max memory 4 GB, not more. |
 | Chunks update late after explosions | *Video Settings → Performance → Always Defer Chunk Updates → off* (costs FPS). |
-| Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt` for video/keys). It comes back with defaults — pack configs come back from the pack on the next launch. |
-| Mod settings I changed got reset | That file is a pack rule (see table above) and the pack updated it. Ask for the change in the repo. |
-| "Missing blocks/items" prompt on world load | The pack removed a mod or block. Make a backup, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
+| Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt`). It comes back with defaults; pack configs come back from the pack on the next launch. |
+| Mod settings I changed got reset | That file is a pack rule (table above) and the pack updated it. Change it in the repo. |
+| "Missing blocks/items" prompt on world load | The pack removed a mod. Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Crash | Send `crash-reports/…txt` and `logs/fml-client-latest.log` via [mclo.gs](https://mclo.gs). |
-| Someone needs to see your settings | Prism → right-click instance → *Folder* → zip `.minecraft/config` (+ `options.txt`) and send it. |
 
-## Server — once
+### Server — once
 ```bash
-# needs Java 25 (21 also works server-side), ~6 GB RAM.  Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
+# Java 25 (21 also works server-side), ~6 GB RAM. Plain Forge/lwjgl3ify — NOT Thermos/Crucible (HBM refuses them)
 unzip YaderniyPizdez-Server.zip && cd server
 echo eula=true > eula.txt
 ./start.sh                  # Windows: start.bat     options: JAVA=/path/java MEM=8G ./start.sh
 ```
-Each start syncs the server-side mods and configs (client-only mods are skipped) and launches
+Each start syncs server-side mods and configs (client-only mods are skipped) and launches
 `lwjgl3ify-forgePatches.jar` with `@java9args.txt`. If GitHub is unreachable it starts with what it has.
 
-## Updates: pause and test channel
-Mods are **never** updated on players by themselves. Versions only change when an `update` runs, and that goes to the
-**test channel** first:
-
+### Updates: pause and test channel
+Mods are **never** updated by themselves. Versions only change when an `update` runs, and that goes to the **test
+channel** first:
 1. *Actions → Modpack → Run workflow → `update`* (or the automatic Monday run) → builds and boot-tests the newest
    versions and pushes them to the **`test` branch**. Main is untouched.
-2. Play-test with the **Test instance** (`YaderniyPizdez-Test-Prism.zip`, or copy your instance in Prism and change the
-   URL to `…/test/pack/pack.toml`). Copy a world into it to test on real saves. Checklist: [TESTING.md](TESTING.md).
-3. All good → *Run workflow → `promote`* → main = test, everyone gets it on the next launch.
-   Something broke → don't promote; pin the bad mod (`version = "…"`) in `mods.toml` and run `update` again.
+2. Play-test with the **Test instance** (`YaderniyPizdez-Test-Prism.zip`). Checklist: [TESTING.md](TESTING.md).
+3. All good → *Run workflow → `promote`* → everyone gets it on the next launch. Something broke → don't promote; pin
+   the bad mod (`version = "…"`) in `mods.toml` and run `update` again.
 
-**Pause everything:** `frozen = true` under `[settings]` in `mods.toml` — `update` and the Monday run do nothing.
-Want to skip testing once: `update` with *target = main*.
+**Pause everything:** `frozen = true` under `[settings]` in `mods.toml`. Skip testing once: `update` with *target = main*.
 
-## Maintain
-Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its top). You never touch `pack/mods/` by hand.
+### Maintain
+Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its top). Never touch `pack/mods/` by hand.
 
 | I want to… | Do this |
 |---|---|
 | add / remove a mod | edit `mods.toml` (GitHub web editor is fine) → commit |
-| update mods | *Actions → Modpack → Run workflow → `update`* (optional: list ids to update only those) → test → `promote` |
+| update mods | *Actions → Modpack → Run workflow → `update`* (optional: list ids) → test → `promote` |
 | see what would update | same, `check` |
 | pin a version | `version = "<tag / CF file-id>"` in its block |
 | ship a config | put the file in `pack/config/`; if players should keep their edits, also list it under `preserve` |
 
-On each change the **Modpack** workflow: resolves versions → verifies every file downloads →
-**boots a real Forge + lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/` and [`CHANGELOG.md`](CHANGELOG.md).
-If it fails, nothing reaches players; the error shows as an annotation on the run. (Client-only mods can't be boot-tested in CI — that's what the test instance is for.)
+On each change the **Modpack** workflow resolves versions → verifies every file downloads → **boots a real Forge +
+lwjgl3ify server on Java 25 with the whole pack** (and checks `hbm.cfg` was applied) → only then commits `pack/` and
+[`CHANGELOG.md`](CHANGELOG.md). If it fails, nothing reaches players. Client-only mods can't be boot-tested in CI —
+that's what the test instance is for.
 
-Version rules: GTNH-org mods follow the newest **stable GT:NH release** (tested together; set
-`gtnh_channel = "latest"` to go bleeding-edge); everything else takes the highest non-prerelease version.
-CurseForge dependencies are **not** auto-added — list them in `mods.toml`.
+GTNH-org mods follow the newest **stable GT:NH release** (`gtnh_channel = "latest"` = bleeding edge); everything else
+takes the highest non-prerelease version. CurseForge dependencies are **not** auto-added — list them in `mods.toml`.
+Local use (optional): `python tools/pack.py sync|update|check|list|lookup` (Python 3.11+, [packwiz](https://github.com/packwiz/packwiz) on PATH).
 
-Local use (optional): `python tools/pack.py sync|update|check|list|lookup` (Python 3.11+, [packwiz](https://github.com/packwiz/packwiz) on PATH for CurseForge mods).
+**When lwjgl3ify changes version** (pinned: the Prism instance carries matching library patches): run *Actions → Build
+instance & server zips*, then re-import the Prism zip (copy `saves/` and `options.txt` over).
 
-**When lwjgl3ify changes version** (it's pinned in `mods.toml` because the Prism instance carries matching
-library patches): run *Actions → Build instance & server zips*, then re-import the Prism zip (worlds/settings: copy `saves/`, `options.txt`).
-
-## Notes
-- Do **not** add OptiFine, FastCraft, Neodymium, Beddium, FalseTweaks, SmoothFont or an entity-culling mod: Angelica
-  already has terrain rendering, entity/particle/tile-entity culling and its own font renderer.
-- Angelica + Lumi: one open Lumi issue ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). If lighting looks wrong, report it there.
+### Notes
+- Do **not** add OptiFine, FastCraft, Neodymium, Beddium, FalseTweaks, SmoothFont or an entity-culling mod.
+- Angelica + Lumi: one open Lumi issue ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). Wrong lighting → report it there.
 - Shaders break HBM guns (fix: *Shader Fixer*).
-- Fancy Block Particles and Dynamic Surroundings are the heaviest client mods here; drop them first on weak PCs.
+- Fancy Block Particles and Dynamic Surroundings are the heaviest client mods; drop them first on weak PCs.
+
+---
+
+## Русский
+
+### Как играть (Prism Launcher) — один раз
+1. Скачайте **`YaderniyPizdez-Prism.zip`** со страницы [Releases → latest](../../releases/tag/latest).
+2. Prism → *Добавить экземпляр* (Add Instance) → *Импорт* (Import) → выберите zip. Prism подставит имя файла — впишите в поле **Название** (Name)
+   `Yaderniy Pizdez`. Иконку не трогайте: лиса (`fox_legacy`) приходит вместе со сборкой.
+3. Java **25**: *Изменить → Настройки → Java* (Edit → Settings → Java) → *Скачать Java* (Download Java) → Java 25 (Adoptium/Temurin), выберите её.
+4. Память: *Изменить → Настройки → Java → Память* (Memory) — максимум **4 ГБ** хватает; на ПК с 8 ГБ больше не ставьте.
+5. Запуск. Сначала маленькое окно синхронизирует моды и конфиги — так при каждом запуске, больше ничего делать не нужно.
+
+Язык игры: *Настройки → Язык → Русский*.
+
+### Настройки и конфиги
+| Тип | Файлы | Что будет с вашими изменениями |
+|---|---|---|
+| **Правила сборки** | всё в [`pack/config/`](pack/config) (кроме «семян») | Остаются, пока сборка не выпустит новую версию *этого* файла — тогда заменяются. Меняйте их в репозитории, не в игре. |
+| **Семена** | `config/angelica-options.json` (список: `preserve` в [`mods.toml`](mods.toml)) | Ставятся, только если файла нет. Дальше он ваш. |
+| **Ваши** | все остальные конфиги, `options.txt`, клавиши | Сборка их не трогает. |
+
+- **Настройки модов в игре (Carbon Config):** в мире нажмите **Numpad 0** (*Shift + Numpad 0* — список модов). Нет
+  нампада — переназначьте в *Настройки → Управление → Carbon Config*. В главном меню: *Моды → мод → Config*.
+  Большинство опций требуют перезапуска.
+- Carbon меняет только **вашу** игру. Правила игры (мобы, Et Futurum, HBM) решает **сервер**: измените файл в
+  `pack/config/` репозитория и перезапустите сервер.
+- **Графика:** *Настройки → Настройки графики* (Angelica). **Ресурспак:** *Настройки → Пакеты ресурсов* (Modernity включён).
+- **Сортировка инвентаря** (InventoryBogoSorter): **средняя кнопка мыши** в любом инвентаре или сундуке. Остальные
+  клавиши (сортировка вне GUI, сброс в ближайшие сундуки, настройки) — *Настройки → Управление → Inventory Bogo Sorter*.
+
+### Что делают конфиги сборки
+- **Мобы** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`): мобам нужна прямая видимость (не видят сквозь стены), они
+  находят вас по **звуку, запаху и видимому свету**. Тихое закрытое укрытие без света наружу — безопасно; шум (копание,
+  бой) или освещённое открытое окно их притягивает. В Обычном мире нет ифритов, скелетов-иссушителей, жокеев на
+  криперах, зомби с динамитом и фортов ESM, нет «тяжёлых ночей» ESM. Зомби копают только подходящим инструментом и
+  **никогда не пробивают бетон/дюкрит/укреплённые блоки HBM, бункерные и взрывозащитные двери, обсидиан, железо**.
+- **Et Futurum** (`etfuturum/`): нет меди, глубинного сланца/туфа, гранита/диорита/андезита, незерита, плачущего
+  обсидиана, роз, рудных слитков-сырья, шалкеров, элитр, жеод, окаменелостей — ничего, что мешает рудам HBM.
+  Действует только на **новые** чанки.
+- **Производительность** (`archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`): те же настройки, что в
+  GT:NH 2.9. Phosphor из ArchaicFix **выключен** (его заменяет Lumi).
+- **Семя Angelica:** *Multi-Draw Mode = Direct* (мерцание чанков на встройке Intel), *Particle Batching = выкл.* (баг с
+  Fancy Block Particles), **Отсечение сущностей** и **Отсечение частиц = выкл.**: Angelica не учитывает флаг HBM
+  «рисовать всегда», и ядерные грибы пропадали, когда их основание уходило из вида.
+- **HBM** (`hbm.cfg`): см. ниже.
+
+### Настройки HBM — [`pack/config/hbm.cfg`](pack/config/hbm.cfg)
+Измените файл на GitHub → commit → клиенты получат его при следующем запуске, сервер — при перезапуске. Любой другой
+ключ HBM: скопируйте его из `config/hbm.cfg` вашей игры в ту же категорию этого файла. Клиентские опции HBM: `/ntmclient`.
+
+| Что | Категория → ключ | Сборка | По умолчанию в HBM |
+|---|---|---|---|
+| **Радиус Царь-бомбы** | `03_nukes` → `3.04_tsarRadius` | **300** | 500 |
+| Радиусы других бомб (Gadget, Little Boy, Fat Man, Ivy Mike, ракета, MIRV, ручной Fatman, N2) | `03_nukes` → `3.0x_…Radius` | по умолч. | 150, 120, 175, 250, 100, 100, 35, 200 |
+| Скорость разрушения блоков ядерным взрывом (мс за тик; 100 ≈ в 2 раза быстрее, но больше лагов) | `06_explosions` → `6.02_mk5BlastTime` | 50 | 50 |
+| Размер осадков (% от радиуса) / задержка (тиков, меньше = быстрее) | `06_explosions` → `6.03_falloutRange` / `6.04_falloutDelay` | 100 / 4 | 100 / 4 |
+| Метеориты / метеорные дожди | `05_meteors` → `5.00_enableMeteorStrikes` / `5.01_enableMeteorShowers` | true | true |
+| Ульи глифидов / заражённые постройки | `12_mobs` → `12.G00_enableHives` / `12.I01_enableInfestation` | true | true |
+| Mask Man / радиационные элементали / рейды ФБР | `12_mobs` → `12.M00_enableMaskman` / `12.E00_enableMeltdownElementals` / `12.F00_enableFBIRaids` | true / true / false | так же |
+| Лучевая болезнь / радиация чанков / радиация убивает растения | `13_radiation` → `RADIATION_00_enableContamination` / `RADIATION_01_enableChunkRads` / `RADWORLD_00_toggle` | true | true |
+| Загрязнение (сажа, смог, свинец) | `16_pollution` → `POL_00_enablePollution` | true | true |
+| **Режим 528** (хардкор) | `528` → `enable528Mode` | false | false |
+| ↳ опция 528, которая **ломает AE2** | `528` → `X528_enable528ExplosiveEnergistics` | **false** | true |
+| Упрощённые рецепты («Less Bullshit Mode»; добавьте ключ в файл) | `less bullshit mode` → `enableLessBullshitMode` | — | false |
+| Особое небо после падения астероида (false, если конфликтует с Darkerer) | `01_general` → `1.32_enableImpactWorldProvider` | true | true |
+| Писать каждый ядерный взрыв и его длительность в лог сервера | `01_general` → `1.18_enableExtendedLogging` | **true** | false |
+
+**Большие бомбы — это долго.** HBM сначала просчитывает все лучи, потом ломает блоки; до конца расчёта не ломается
+ничего. Время растёт как радиус³: Царь-бомба 300 ≈ 1,5 мин при 20 TPS, на ноутбуке дольше. Оставайтесь рядом, **не жмите
+Esc в одиночной игре** (это пауза) и **не выходите из мира** — перезагрузка отменяет взрыв.
+
+### Если что-то не так
+| Проблема | Решение |
+|---|---|
+| Запуск падает на «pre-launch command» | Нет интернета/GitHub или неверный адрес: в *Изменить → Настройки → Свои команды* (Custom commands) должно быть `…/main/pack/pack.toml`. |
+| Чанки мерцают / пропадают | *Настройки графики → Расширенные → Multi-Draw Mode → Direct*. |
+| Частицы по всему экрану | *Настройки графики → Расширенные → Particle Batching → выкл.* |
+| Ядерный гриб пропадает при повороте камеры | *Настройки графики → Производительность → Отсечение сущностей → выкл.* и *Расширенные → Отсечение частиц → выкл.* |
+| Бомба взорвалась, но ничего не разрушено | Подождите (см. *Большие бомбы — это долго*); в логе сервера появится `[NUKE] Explosion complete`. |
+| Мало FPS | Дальность прорисовки 8–10, шейдеры выкл.; поставьте Fancy Block Particles на паузу (клавиша в *Настройки → Управление*) или удалите его и Dynamic Surroundings. Память максимум 4 ГБ, не больше. |
+| Чанки после взрывов обновляются с опозданием | *Настройки графики → Производительность → Всегда откладывать обновления чанков → выкл.* (стоит FPS). |
+| Сломал настройку | Закройте игру, удалите этот файл в `.minecraft/config/` сборки (или `options.txt`). Он вернётся по умолчанию; конфиги сборки вернутся из сборки при следующем запуске. |
+| Мои настройки мода сбросились | Этот файл — правило сборки (таблица выше), и сборка его обновила. Меняйте его в репозитории. |
+| При входе в мир «Missing blocks/items» | Сборка удалила мод. Сделайте копию мира и подтвердите. Сервер: один раз запустите с `JAVA_ARGS=-Dfml.queryResult=confirm`. |
+| Вылет | Отправьте `crash-reports/…txt` и `logs/fml-client-latest.log` через [mclo.gs](https://mclo.gs). |
+
+### Сервер — один раз
+```bash
+# Java 25 (на сервере подойдёт и 21), ~6 ГБ ОЗУ. Обычный Forge/lwjgl3ify — НЕ Thermos/Crucible (HBM с ними не запускается)
+unzip YaderniyPizdez-Server.zip && cd server
+echo eula=true > eula.txt
+./start.sh                  # Windows: start.bat     опции: JAVA=/путь/java MEM=8G ./start.sh
+```
+Каждый запуск синхронизирует серверные моды и конфиги (клиентские пропускаются) и запускает
+`lwjgl3ify-forgePatches.jar` с `@java9args.txt`. Если GitHub недоступен, сервер стартует с тем, что есть.
+
+### Обновления: пауза и тестовый канал
+Моды **никогда** не обновляются сами. Версии меняются только после `update`, и сначала попадают в **тестовый канал**:
+1. *Actions → Modpack → Run workflow → `update`* (или автоматически по понедельникам) → собирает, проверяет запуском
+   сервера и кладёт новые версии в ветку **`test`**. Main не меняется.
+2. Проверьте игрой в **тестовой сборке** (`YaderniyPizdez-Test-Prism.zip`). Чек-лист: [TESTING.md](TESTING.md#русский).
+3. Всё хорошо → *Run workflow → `promote`* → все получат обновление при следующем запуске. Что-то сломалось → не делайте
+   promote; закрепите версию мода (`version = "…"`) в `mods.toml` и снова запустите `update`.
+
+**Поставить всё на паузу:** `frozen = true` в `[settings]` файла `mods.toml`. Без теста один раз: `update` с *target = main*.
+
+### Обслуживание
+Всем управляет **[`mods.toml`](mods.toml)** (формат описан в начале файла). `pack/mods/` руками не трогайте.
+
+| Хочу… | Как |
+|---|---|
+| добавить / убрать мод | изменить `mods.toml` (можно в веб-редакторе GitHub) → commit |
+| обновить моды | *Actions → Modpack → Run workflow → `update`* (можно перечислить id) → тест → `promote` |
+| посмотреть, что обновится | то же, `check` |
+| закрепить версию | `version = "<тег / CF file-id>"` в блоке мода |
+| добавить конфиг | положить файл в `pack/config/`; если игроки должны сохранять свои правки — ещё и в `preserve` |
+
+При каждом изменении workflow **Modpack** подбирает версии → проверяет, что всё скачивается → **запускает настоящий
+сервер Forge + lwjgl3ify на Java 25 со всей сборкой** (и проверяет, что `hbm.cfg` применился) → только потом коммитит
+`pack/` и [`CHANGELOG.md`](CHANGELOG.md). При ошибке до игроков ничего не доходит. Клиентские моды в CI проверить
+нельзя — для этого тестовая сборка.
+
+**Когда меняется версия lwjgl3ify** (она закреплена: сборка Prism содержит патчи библиотек под неё): *Actions → Build
+instance & server zips*, затем заново импортируйте zip в Prism (перенесите `saves/` и `options.txt`).
+
+### Заметки
+- **Не** добавляйте OptiFine, FastCraft, Neodymium, Beddium, FalseTweaks, SmoothFont или моды на отсечение сущностей.
+- Angelica + Lumi: есть один открытый баг Lumi ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). Странное освещение — пишите туда.
+- Шейдеры ломают оружие HBM (исправление: *Shader Fixer*).
+- Fancy Block Particles и Dynamic Surroundings — самые тяжёлые клиентские моды; на слабых ПК убирайте их первыми.

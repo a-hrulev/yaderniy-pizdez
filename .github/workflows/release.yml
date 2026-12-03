@@ -28,9 +28,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 8
@@ -90,12 +90,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="Prism instance + server bootstrap (lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}). Mods auto-update on every launch from ${{ steps.v.outputs.pack_url }}. The Test zip follows ${{ steps.v.outputs.test_url }} (only for trying updates before everyone gets them)."
+          NOTES=$(printf '%s\n\n%s\n' \
+            "**EN:** Prism: Add Instance → Import → YaderniyPizdez-Prism.zip, set the name to *Yaderniy Pizdez*, Java 25. Server: YaderniyPizdez-Server.zip. Mods auto-update on every launch from ${{ steps.v.outputs.pack_url }}. The Test zip follows the test branch (only for trying updates). lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}." \
+            "**RU:** Prism: Добавить экземпляр → Импорт → YaderniyPizdez-Prism.zip, название *Yaderniy Pizdez*, Java 25. Сервер: YaderniyPizdez-Server.zip. Моды обновляются при каждом запуске из ${{ steps.v.outputs.pack_url }}. Test-zip берёт ветку test (только для проверки обновлений). lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}.")
           if ! gh release view latest >/dev/null 2>&1; then
             gh release create latest --title "Install files" --notes "$NOTES" --target "$GITHUB_SHA"
           else
             gh release edit latest --notes "$NOTES"
           fi
           gh release upload latest YaderniyPizdez-Prism.zip YaderniyPizdez-Test-Prism.zip YaderniyPizdez-Server.zip --clobber
-          # the Angelica instance zip is gone (the main pack is Angelica now)
-          gh release delete-asset latest YaderniyPizdez-Angelica-Prism.zip -y 2>/dev/null || true
