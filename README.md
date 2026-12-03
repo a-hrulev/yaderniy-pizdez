@@ -58,8 +58,7 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 
 | What | Category → key | Pack | HBM default |
 |---|---|---|---|
-| **Tsar Bomba radius** | `03_nukes` → `3.04_tsarRadius` | **300** | 500 |
-| Other bomb radii (Gadget, Little Boy, Fat Man, Ivy Mike, missile, MIRV, Fatman launcher, N2) | `03_nukes` → `3.0x_…Radius` | default | 150, 120, 175, 250, 100, 100, 35, 200 |
+| Bomb radii (Gadget, Little Boy, Fat Man, Ivy Mike, Tsar Bomba, missile, MIRV, Fatman launcher, N2) | `03_nukes` → `3.0x_…Radius` | default | 150, 120, 175, 250, 500, 100, 100, 35, 200 |
 | Nuke block-breaking speed (ms per tick; 100 ≈ 2× faster, more lag) | `06_explosions` → `6.02_mk5BlastTime` | 50 | 50 |
 | Fallout size (% of radius) / delay (ticks, lower = faster) | `06_explosions` → `6.03_falloutRange` / `6.04_falloutDelay` | 100 / 4 | 100 / 4 |
 | Meteors / meteor showers | `05_meteors` → `5.00_enableMeteorStrikes` / `5.01_enableMeteorShowers` | true | true |
@@ -71,11 +70,7 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 | ↳ 528 option that **breaks AE2** | `528` → `X528_enable528ExplosiveEnergistics` | **false** | true |
 | Easier recipes ("Less Bullshit Mode"; add it to the file to use it) | `less bullshit mode` → `enableLessBullshitMode` | — | false |
 | Post-impact sky (set false if it fights Darkerer) | `01_general` → `1.32_enableImpactWorldProvider` | true | true |
-| Log every nuke and how long it took (server log) | `01_general` → `1.18_enableExtendedLogging` | **true** | false |
 
-**Big bombs take time.** HBM first traces every ray, then breaks blocks; nothing breaks until tracing is done. Time
-grows with radius³: Tsar 300 ≈ 1.5 min at 20 TPS, longer on a laptop. Stay nearby, **don't press Esc in singleplayer**
-(it pauses the game) and **don't leave or reload the world** — a reload cancels the blast.
 
 ### Troubleshooting
 | Problem | Fix |
@@ -84,7 +79,6 @@ grows with radius³: Tsar 300 ≈ 1.5 min at 20 TPS, longer on a laptop. Stay ne
 | Chunks flicker / disappear | *Video Settings → Advanced → Multi-Draw Mode → Direct*. |
 | Particles all over the screen | *Video Settings → Advanced → Particle Batching → off*. |
 | Mushroom clouds disappear when you turn | *Video Settings → Performance → Entity Culling → off* and *Advanced → Particle Culling → off*. |
-| Nuke exploded but nothing is destroyed | Wait (see *Big bombs take time*); the server log shows `[NUKE] Explosion complete`. |
 | Low FPS | Render distance 8–10, shaders off; pause Fancy Block Particles (key in *Options → Controls*) or remove it and Dynamic Surroundings. Max memory 4 GB, not more. |
 | Chunks update late after explosions | *Video Settings → Performance → Always Defer Chunk Updates → off* (costs FPS). |
 | Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt`). It comes back with defaults; pack configs come back from the pack on the next launch. |
@@ -125,7 +119,7 @@ Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its to
 | ship a config | put the file in `pack/config/`; if players should keep their edits, also list it under `preserve` |
 
 On each change the **Modpack** workflow resolves versions → verifies every file downloads → **boots a real Forge +
-lwjgl3ify server on Java 25 with the whole pack** (and checks `hbm.cfg` was applied) → only then commits `pack/` and
+lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/` and
 [`CHANGELOG.md`](CHANGELOG.md). If it fails, nothing reaches players. Client-only mods can't be boot-tested in CI —
 that's what the test instance is for.
 
@@ -194,8 +188,7 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 
 | Что | Категория → ключ | Сборка | По умолчанию в HBM |
 |---|---|---|---|
-| **Радиус Царь-бомбы** | `03_nukes` → `3.04_tsarRadius` | **300** | 500 |
-| Радиусы других бомб (Gadget, Little Boy, Fat Man, Ivy Mike, ракета, MIRV, ручной Fatman, N2) | `03_nukes` → `3.0x_…Radius` | по умолч. | 150, 120, 175, 250, 100, 100, 35, 200 |
+| Радиусы бомб (Gadget, Little Boy, Fat Man, Ivy Mike, Царь-бомба, ракета, MIRV, ручной Fatman, N2) | `03_nukes` → `3.0x_…Radius` | по умолч. | 150, 120, 175, 250, 500, 100, 100, 35, 200 |
 | Скорость разрушения блоков ядерным взрывом (мс за тик; 100 ≈ в 2 раза быстрее, но больше лагов) | `06_explosions` → `6.02_mk5BlastTime` | 50 | 50 |
 | Размер осадков (% от радиуса) / задержка (тиков, меньше = быстрее) | `06_explosions` → `6.03_falloutRange` / `6.04_falloutDelay` | 100 / 4 | 100 / 4 |
 | Метеориты / метеорные дожди | `05_meteors` → `5.00_enableMeteorStrikes` / `5.01_enableMeteorShowers` | true | true |
@@ -207,11 +200,7 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 | ↳ опция 528, которая **ломает AE2** | `528` → `X528_enable528ExplosiveEnergistics` | **false** | true |
 | Упрощённые рецепты («Less Bullshit Mode»; добавьте ключ в файл) | `less bullshit mode` → `enableLessBullshitMode` | — | false |
 | Особое небо после падения астероида (false, если конфликтует с Darkerer) | `01_general` → `1.32_enableImpactWorldProvider` | true | true |
-| Писать каждый ядерный взрыв и его длительность в лог сервера | `01_general` → `1.18_enableExtendedLogging` | **true** | false |
 
-**Большие бомбы — это долго.** HBM сначала просчитывает все лучи, потом ломает блоки; до конца расчёта не ломается
-ничего. Время растёт как радиус³: Царь-бомба 300 ≈ 1,5 мин при 20 TPS, на ноутбуке дольше. Оставайтесь рядом, **не жмите
-Esc в одиночной игре** (это пауза) и **не выходите из мира** — перезагрузка отменяет взрыв.
 
 ### Если что-то не так
 | Проблема | Решение |
@@ -220,7 +209,6 @@ Esc в одиночной игре** (это пауза) и **не выходи�
 | Чанки мерцают / пропадают | *Настройки графики → Расширенные → Multi-Draw Mode → Direct*. |
 | Частицы по всему экрану | *Настройки графики → Расширенные → Particle Batching → выкл.* |
 | Ядерный гриб пропадает при повороте камеры | *Настройки графики → Производительность → Отсечение сущностей → выкл.* и *Расширенные → Отсечение частиц → выкл.* |
-| Бомба взорвалась, но ничего не разрушено | Подождите (см. *Большие бомбы — это долго*); в логе сервера появится `[NUKE] Explosion complete`. |
 | Мало FPS | Дальность прорисовки 8–10, шейдеры выкл.; поставьте Fancy Block Particles на паузу (клавиша в *Настройки → Управление*) или удалите его и Dynamic Surroundings. Память максимум 4 ГБ, не больше. |
 | Чанки после взрывов обновляются с опозданием | *Настройки графики → Производительность → Всегда откладывать обновления чанков → выкл.* (стоит FPS). |
 | Сломал настройку | Закройте игру, удалите этот файл в `.minecraft/config/` сборки (или `options.txt`). Он вернётся по умолчанию; конфиги сборки вернутся из сборки при следующем запуске. |
@@ -260,7 +248,7 @@ echo eula=true > eula.txt
 | добавить конфиг | положить файл в `pack/config/`; если игроки должны сохранять свои правки — ещё и в `preserve` |
 
 При каждом изменении workflow **Modpack** подбирает версии → проверяет, что всё скачивается → **запускает настоящий
-сервер Forge + lwjgl3ify на Java 25 со всей сборкой** (и проверяет, что `hbm.cfg` применился) → только потом коммитит
+сервер Forge + lwjgl3ify на Java 25 со всей сборкой** → только потом коммитит
 `pack/` и [`CHANGELOG.md`](CHANGELOG.md). При ошибке до игроков ничего не доходит. Клиентские моды в CI проверить
 нельзя — для этого тестовая сборка.
 

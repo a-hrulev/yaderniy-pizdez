@@ -67,7 +67,7 @@ hash = "0a898f77a7bc24f80b94232c241c336c2aad6aabf535454d536831d0a8984066"
 
 [[files]]
 file = "config/hbm.cfg"
-hash = "966f4e4cac7dbc7a109607f9130e2336e1ca5fd1febf0fe58cddb2a456549c08"
+hash = "e8469148eaa63aeb79d0d55894ff5ebd4458886c7129e849cef8ee84d4266c21"
 
 [[files]]
 file = "config/hodgepodge.cfg"

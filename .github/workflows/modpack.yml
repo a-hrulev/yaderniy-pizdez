@@ -166,8 +166,7 @@ jobs:
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
-            want=$(grep -oE '[0-9]+$' <<< "$(grep 'I:3.04_tsarRadius=' "$GITHUB_WORKSPACE/pack/config/hbm.cfg")")
-            grep -qE "I:\"?3\.04_tsarRadius\"?=$want\b" config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM (tsarRadius != $want)"; exit 1; }
+            grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
           else
             kill $PID 2>/dev/null || true
             echo "::error::Server did not start"

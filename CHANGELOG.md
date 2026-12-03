@@ -1,10 +1,8 @@
 # Changelog
 
-## 2026-12-03 — Tsar Bomba, mushroom clouds, InventoryBogoSorter, EN/RU
+## 2026-12-03 — HBM config, mushroom clouds, InventoryBogoSorter, EN/RU
 
-- **Fix: Tsar Bomba destroyed nothing.** HBM traces all rays before it breaks a single block; at the default
-  radius 500 that takes 6.5+ min at 20 TPS (far longer on a laptop) and a reload cancels it.
-  New `config/hbm.cfg`: Tsar radius **300** (~4.6× faster), extended nuke logging on, AE2-breaking 528 option off.
+- New `config/hbm.cfg`: the most useful HBM settings in one place (HBM defaults), AE2-breaking 528 option off.
 - **Fix: mushroom clouds vanished at some view angles.** Angelica's entity and particle culling ignore HBM's
   "always render" flag → both off in the `config/angelica-options.json` seed.
 - **added** InventoryBogoSorter → `bogosorter-1.3.55-GTNH.jar` (replaces Inventory Tweaks; sorting runs on the server)
