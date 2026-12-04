@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Lighting: Phosphor instead of Lumi / Освещение: Phosphor вместо Lumi
+- **removed** Lumi (`lumi-mc1.7.10-1.2.2.jar`) and its dependency ChunkAPI (`chunkapi-mc1.7.10-0.8.4.jar`): with Angelica
+  whole chunks got no sky light (black patches, e.g. on oceans).
+- ArchaicFix's Phosphor lighting engine **on** (`enablePhosphor=true`, the mod's and GT:NH's default).
+- / Lumi удалён (чёрные чанки вместе с Angelica), включён Phosphor из ArchaicFix.
+
 ## 2026-12-03 — Harder mobs / Мобы сложнее
 - **ESM:** `Xray Mobs` on, but only within 16 blocks — before, mobs only targeted you in sight, so creepers never
   breached walls and zombies rarely dug. Every zombie digs soft blocks (no-tool blocks: any wood, wool, leaves, glass,

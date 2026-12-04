@@ -26,7 +26,7 @@ the client, the renderer and real worlds. About 15 minutes.
 - [ ] Open one GUI each from HBM, AE2 (terminal), OpenComputers (case), Railcraft, NEI (`R`/`U` on an item), Pam's.
       Middle-click in a chest sorts it (InventoryBogoSorter).
 - [ ] Mobs at night (survival, in a wooden hut): zombies dig in, creepers blow the wall. A pickaxe zombie can't dig HBM concrete; a creeper doesn't break it.
-- [ ] If HBM/Angelica/Lumi changed: detonate a small nuke (e.g. Fat Man launcher) far from base. The mushroom cloud
+- [ ] If HBM/Angelica/ArchaicFix changed: detonate a small nuke (e.g. Fat Man launcher) far from base. The mushroom cloud
       stays visible while you turn around and look past it; blocks break within seconds; chunks re-render.
 - [ ] Optional, if shaders are used: enable one shader pack, look around for 30 s.
 
@@ -68,7 +68,7 @@ CI уже проверил, что все файлы скачиваются и �
 - [ ] Откройте по одному GUI из HBM, AE2 (терминал), OpenComputers (корпус), Railcraft, NEI (`R`/`U` на предмете), Pam's.
       Средняя кнопка мыши в сундуке сортирует его (InventoryBogoSorter).
 - [ ] Мобы ночью (выживание, в деревянной хижине): зомби прокапываются, криперы взрывают стену. Зомби с киркой не копает бетон HBM, крипер его не пробивает.
-- [ ] Если обновились HBM/Angelica/Lumi: взорвите маленькую ядерную бомбу (например, из ручного Fat Man) подальше от
+- [ ] Если обновились HBM/Angelica/ArchaicFix: взорвите маленькую ядерную бомбу (например, из ручного Fat Man) подальше от
       базы. Гриб не пропадает, когда вы поворачиваетесь и смотрите мимо него; блоки ломаются за секунды; чанки перерисовываются.
 - [ ] По желанию, если пользуетесь шейдерами: включите один шейдерпак, осмотритесь 30 секунд.
 
