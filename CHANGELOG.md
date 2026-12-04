@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-03 — Hard mobs / Сложные мобы
+- **ESM:** `Xray Mobs` on (64 blocks) — before, mobs only targeted you in sight, so creepers never breached walls and
+  zombies rarely dug. `Warm Up Days` 7 → 0 (new worlds no longer start with a fraction of the mobs). Charged creepers
+  1 in 5, napalm (fire) explosions, TNT zombies on, potion-buffed mobs 5%, creeper-riding spiders 1 in 5. HBM
+  concrete/reinforced blocks stay undiggable; still no hard days.
+- **SpecialAI:** idle zombies/creepers go for light sources, doors, glass, beds; creepers explode at them.
+- **Zombie Awareness:** sound/scent range 38 → 64 blocks, light sight 16 → 32, creepers react to senses, extra night
+  surface zombies, zombie reinforcements and baby zombies back to vanilla chances.
+- / Мобы намного сложнее: видят сквозь стены в радиусе 64, криперы пробивают стены, зомби копают и носят динамит,
+  полная сила с первой ночи. Безопасно только за укреплённым камнем/бетоном HBM.
+
 ## 2026-12-03 — Server settings / Настройки сервера
 - New `server/server-defaults.properties`, applied to a **new world** (launcher; start scripts on first start):
   RTG, `difficulty=3`, `allow-flight=true`, `max-players=2`, motd «Ядерный Пиздец, или история о том как мы обдолбались

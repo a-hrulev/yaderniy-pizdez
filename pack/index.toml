@@ -2,19 +2,23 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "bea24b192389f252d14797496fb1270fb8649fd3021cfbe7535394120bf88ed5"
+hash = "ac97336a0394f5339c1b0635a5ef96b201c5960908bd09f38f7a030025c30a88"
 
 [[files]]
 file = "config/SpecialAI.cfg"
-hash = "30dac7c4d69b1c2a805f12aa1033d93821cb31b3179442c60bf8d5bfedb21236"
+hash = "61076998017fb842daa18997e0a1a405db04b95003ee0c42fdcdc6bd858b2bd2"
 
 [[files]]
 file = "config/ZombieAwareness/Features.cfg"
-hash = "f070fa1c01e531b046128c0eef60aa8048aec07b929c7106be252063087d7dbb"
+hash = "4eda58e881bd37740557b0e42efdaeef8a8251d770b6b6f0e087db28f0f38e2b"
 
 [[files]]
 file = "config/ZombieAwareness/General.cfg"
-hash = "f5cc26664ab5d262eb95182cfcd2d2c6e891ffda57225bc818d85e7bd8fa5a38"
+hash = "25de4ee492338b24e7d3df68752e595ce999b6134f820ce743e75343f01f0134"
+
+[[files]]
+file = "config/ZombieAwareness/PlayerRulesAndLists.cfg"
+hash = "bc4453269650c802d8c08189dd80051ead289cdc56dd34eb8ef2b34a10a84c22"
 
 [[files]]
 file = "config/angelica-options.json"

@@ -37,11 +37,14 @@ The game is fully translated: *Options → Language → Русский*.
   GUIs, drop off into nearby chests, settings) under *Options → Controls → Inventory Bogo Sorter*.
 
 ### What the shipped configs do
-- **Mobs** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`): mobs need line of sight (no x-ray) and find you by
-  **sound, smell and visible light**. Quiet, closed, unlit-from-outside shelter = safe; noise (mining, fighting) or a lit
-  open window draws them. No blazes / wither skeletons / creeper riders / TNT zombies / ESM forts in the Overworld, no
-  ESM "hard days". Zombies dig only with a proper tool and **never through HBM concrete/ducrete/reinforced blocks,
-  bunker/blast doors, obsidian, iron**.
+- **Mobs** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`) — **hard**: mobs within 64 blocks know where you are
+  even through walls, and Zombie Awareness pulls more from afar by noise, blood and light (+ extra night zombies and
+  roaming hordes). Zombies dig through dirt/wood/glass bare-handed, pickaxe zombies (~10%) through stone; creepers blow a
+  hole in any wall between you and them (1 in 5 charged, explosions set fires); ~9% of zombies light TNT next to you;
+  idle zombies and creepers go for torches, doors, glass and beds. Full strength from night 1. **A surface base is only
+  safe from HBM reinforced stone/concrete/ducrete (+ turrets)** — zombies never dig those, and creepers/TNT don't
+  break them; cobblestone, stone bricks, wood and glass don't hold. No ESM "hard days" (mobs spawning inside lit houses),
+  no blazes / wither skeletons in the Overworld, no ESM forts.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
   raw ores, shulkers, elytra, geodes, fossils — nothing that competes with HBM's ores. Only affects **new** chunks.
 - **Performance** (`archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`): the overrides GT:NH 2.9
@@ -215,11 +218,14 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
   клавиши (сортировка вне GUI, сброс в ближайшие сундуки, настройки) — *Настройки → Управление → Inventory Bogo Sorter*.
 
 ### Что делают конфиги сборки
-- **Мобы** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`): мобам нужна прямая видимость (не видят сквозь стены), они
-  находят вас по **звуку, запаху и видимому свету**. Тихое закрытое укрытие без света наружу — безопасно; шум (копание,
-  бой) или освещённое открытое окно их притягивает. В Обычном мире нет ифритов, скелетов-иссушителей, жокеев на
-  криперах, зомби с динамитом и фортов ESM, нет «тяжёлых ночей» ESM. Зомби копают только подходящим инструментом и
-  **никогда не пробивают бетон/дюкрит/укреплённые блоки HBM, бункерные и взрывозащитные двери, обсидиан, железо**.
+- **Мобы** (`ESM.cfg`, `ZombieAwareness/`, `SpecialAI.cfg`) — **сложно**: мобы в радиусе 64 блоков знают, где вы,
+  даже сквозь стены, а Zombie Awareness стягивает новых издалека на шум, кровь и свет (+ дополнительные зомби ночью и
+  бродячие орды). Зомби голыми руками копают землю/дерево/стекло, зомби с киркой (~10%) — камень; криперы взрывают
+  любую стену между вами (каждый 5-й заряженный, взрывы поджигают); ~9% зомби поджигают динамит рядом с вами; зомби и
+  криперы без цели идут ломать факелы, двери, стекло и кровати. Полная сила с первой ночи. **База на поверхности
+  безопасна только из укреплённого камня/бетона/дюкрита HBM (+ турели)** — их зомби не копают, а криперы и динамит
+  не пробивают; булыжник, каменный кирпич, дерево и стекло не держат. Нет «тяжёлых ночей» ESM (спавн внутри освещённых
+  домов), ифритов и скелетов-иссушителей в Обычном мире, фортов ESM.
 - **Et Futurum** (`etfuturum/`): нет меди, глубинного сланца/туфа, гранита/диорита/андезита, незерита, плачущего
   обсидиана, роз, рудных слитков-сырья, шалкеров, элитр, жеод, окаменелостей — ничего, что мешает рудам HBM.
   Действует только на **новые** чанки.
