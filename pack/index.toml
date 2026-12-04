@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "ac97336a0394f5339c1b0635a5ef96b201c5960908bd09f38f7a030025c30a88"
+hash = "163997250cc205e2acfa2b30befc596121349227e3e15287c6b6f98e2fb7eaa1"
 
 [[files]]
 file = "config/SpecialAI.cfg"
@@ -10,11 +10,11 @@ hash = "61076998017fb842daa18997e0a1a405db04b95003ee0c42fdcdc6bd858b2bd2"
 
 [[files]]
 file = "config/ZombieAwareness/Features.cfg"
-hash = "4eda58e881bd37740557b0e42efdaeef8a8251d770b6b6f0e087db28f0f38e2b"
+hash = "f906b3975a3bf3810c7c05c0291055d58aa5ec619c353cf15f6d8311b3c07fde"
 
 [[files]]
 file = "config/ZombieAwareness/General.cfg"
-hash = "25de4ee492338b24e7d3df68752e595ce999b6134f820ce743e75343f01f0134"
+hash = "cc73dc24060e7f1cf713b2f4321fc98df5e9c3c4027101f7d534f85cc9b24ee9"
 
 [[files]]
 file = "config/ZombieAwareness/PlayerRulesAndLists.cfg"
