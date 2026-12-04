@@ -27,7 +27,7 @@ preserve = true
 
 [[files]]
 file = "config/archaicfix.cfg"
-hash = "7ec9a625f661735a8afab827887943566c237d1fe394deba46b7fd9cca80a113"
+hash = "9ea75a9375559bcd865f122bced3bd4ccc15969e3017c042e387afbe5d1e0c4f"
 
 [[files]]
 file = "config/bugtorch/mixins.cfg"
@@ -160,11 +160,6 @@ hash = "4ce0c5f6b9f734011eb4e3155a6d938530790e2069052c255342d9bd8372c066"
 metafile = true
 
 [[files]]
-file = "mods/chunkapi.pw.toml"
-hash = "e2a6bef7d7911a2ece1a50cd6821aa4ce6cd58c34d61b949e6dfa201c9fc6ae3"
-metafile = true
-
-[[files]]
 file = "mods/chunkpregenerator.pw.toml"
 hash = "144e2129b6d0f39089d976f68fe9dedbac3d7b0df0edbd80d7bc0f046cdf6bb1"
 metafile = true
@@ -277,11 +272,6 @@ metafile = true
 [[files]]
 file = "mods/login-shield.pw.toml"
 hash = "dd5512fdb8d7649b7abdecb49a3024cabb832f1e39ba7738a7e5b029e6abbe0a"
-metafile = true
-
-[[files]]
-file = "mods/lumi.pw.toml"
-hash = "0d5fd7975f355b9ed99d591ab98520c875a282a6b2cc8d20d6b9c35f68bfc81f"
 metafile = true
 
 [[files]]

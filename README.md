@@ -4,7 +4,7 @@
 
 Forge **1.7.10** modpack (~70 mods: HBM NTM, AE2, OpenComputers, Railcraft, Et Futurum, Pam's…) on the modern
 1.7.10 stack: **Java 25 via lwjgl3ify**, UniMixins, Hodgepodge / ArchaicFix / CoreTweaks, **Angelica** (renderer +
-shaders), **Lumi** (lighting), **Modernity** resource pack. Shipped with [packwiz](https://packwiz.infra.link): every
+shaders), ArchaicFix's **Phosphor** (lighting), **Modernity** resource pack. Shipped with [packwiz](https://packwiz.infra.link): every
 Prism launch / server start pulls exactly what is in [`pack/`](pack) on `main`, verified by sha256.
 
 ---
@@ -48,7 +48,8 @@ The game is fully translated: *Options → Language → Русский*.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
   raw ores, shulkers, elytra, geodes, fossils — nothing that competes with HBM's ores. Only affects **new** chunks.
 - **Performance** (`archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`): the overrides GT:NH 2.9
-  uses with the same stack. ArchaicFix's Phosphor stays **off** (Lumi replaces it).
+  uses with the same stack, including ArchaicFix's **Phosphor** lighting engine. Never add Lumi (crash with Phosphor;
+  with Angelica it left chunks black).
 - **Angelica seed:** *Multi-Draw Mode = Direct* (chunk flicker on Intel iGPUs, [Angelica#2338](https://github.com/GTNewHorizons/Angelica/issues/2338)),
   *Particle Batching = off* (Fancy Block Particles bug, [Angelica#2237](https://github.com/GTNewHorizons/Angelica/issues/2237)),
   **Entity Culling** and **Particle Culling = off**: Angelica ignores HBM's "always render" flag, so mushroom clouds
@@ -183,7 +184,6 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 
 ### Notes
 - Do **not** add OptiFine, FastCraft, Neodymium, Beddium, FalseTweaks, SmoothFont or an entity-culling mod.
-- Angelica + Lumi: one open Lumi issue ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). Wrong lighting → report it there.
 - Shaders break HBM guns (fix: *Shader Fixer*).
 - Fancy Block Particles and Dynamic Surroundings are the heaviest client mods; drop them first on weak PCs.
 
@@ -229,7 +229,8 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
   обсидиана, роз, рудных слитков-сырья, шалкеров, элитр, жеод, окаменелостей — ничего, что мешает рудам HBM.
   Действует только на **новые** чанки.
 - **Производительность** (`archaicfix`, `coretweaks`, `hodgepodge`, `bugtorch/mixins`, `lwjgl3ify`): те же настройки, что в
-  GT:NH 2.9. Phosphor из ArchaicFix **выключен** (его заменяет Lumi).
+  GT:NH 2.9, включая движок освещения **Phosphor** из ArchaicFix. Не добавляйте Lumi (крэш вместе с Phosphor;
+  с Angelica он оставлял чанки чёрными).
 - **Семя Angelica:** *Multi-Draw Mode = Direct* (мерцание чанков на встройке Intel), *Particle Batching = выкл.* (баг с
   Fancy Block Particles), **Отсечение сущностей** и **Отсечение частиц = выкл.**: Angelica не учитывает флаг HBM
   «рисовать всегда», и ядерные грибы пропадали, когда их основание уходило из вида.
@@ -358,6 +359,5 @@ instance & server zips*, затем заново импортируйте zip в
 
 ### Заметки
 - **Не** добавляйте OptiFine, FastCraft, Neodymium, Beddium, FalseTweaks, SmoothFont или моды на отсечение сущностей.
-- Angelica + Lumi: есть один открытый баг Lumi ([GTMEGA/Lumi#12](https://github.com/GTMEGA/Lumi/issues/12)). Странное освещение — пишите туда.
 - Шейдеры ломают оружие HBM (исправление: *Shader Fixer*).
 - Fancy Block Particles и Dynamic Surroundings — самые тяжёлые клиентские моды; на слабых ПК убирайте их первыми.

@@ -54,11 +54,6 @@ github = "FalsePattern/FalsePatternLib"
 asset = '^falsepatternlib-mc1\.7\.10-[0-9.]+\.jar$'
 
 [[mod]]
-name = "ChunkAPI"
-curseforge = "chunkapi"
-note = "ADDED: hard dependency of Lumi 1.2.x (required-after:chunkapi@[0.8.2,))"
-
-[[mod]]
 name = "CodeChickenCore"
 github = "GTNewHorizons/CodeChickenCore"
 
@@ -117,10 +112,6 @@ github = "GTNewHorizons/CoreTweaks"
 name = "BugTorch"
 github = "jss2a98aj/BugTorch"
 note = "CHANGED: GTNH fork is frozen since 2024 ('[UPSTREAM ACTIVE]'); GT:NH 2.9.x ships this upstream build"
-
-[[mod]]
-name = "Lumi"
-curseforge = "lumi"
 
 [[mod]]
 name = "Angelica"
