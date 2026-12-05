@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — update
+
+- Armored Arms: `ArmoredArms-v1.3.9-1.7.10-release.jar` → `ArmoredArms-v1.3.10-1.7.10-release.jar`
+
 ## 2026-12-03 — Lighting: Phosphor instead of Lumi / Освещение: Phosphor вместо Lumi
 - **removed** Lumi (`lumi-mc1.7.10-1.2.2.jar`) and its dependency ChunkAPI (`chunkapi-mc1.7.10-0.8.4.jar`): with Angelica
   whole chunks got no sky light (black patches, e.g. on oceans).
