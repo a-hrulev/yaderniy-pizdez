@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Server: HBM "isn't a logic block" log flood hidden
+
+- An HBM bug leaves a stale placeholder tile entity in its trap rooms, which logs `Somehow the block at … isn't a logic
+  block … cancelling!` every tick. The server now starts with `log4j2-server.xml` (Forge's log config + a filter for that
+  line, via `java9args.txt`); CI pregenerates an affected spot and checks. / Баг HBM спамил в лог каждый тик — строка
+  теперь отфильтрована на сервере (`log4j2-server.xml`); CI проверяет.
+
 ## 2026-12-06 — Fix: pregen command in README
 
 - Chunk Pregenerator 4.x on 1.7.10 uses the new syntax: `pregen start gen radius world SQUARE 0 0 125` (chunks); the
