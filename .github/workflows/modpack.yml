@@ -185,6 +185,8 @@ jobs:
             sleep 10
             tail -n +$((m+1)) server.log | grep -q 'Pregeneration Finished' || { echo "::error::pregen output missing from the console log"; exit 1; }
             ! grep -q "isn't a logic block" server.log logs/latest.log logs/fml-server-latest.log || { echo "::error::HBM 'isn't a logic block' spam not filtered"; exit 1; }
+            # pack CraftTweaker scripts ran without errors
+            grep -q 'Setting localization for the key: tile.logic_block_invis.name' logs/minetweaker.log && ! grep -qi 'error' logs/minetweaker.log || { echo "::error::scripts/yp-lang.zs did not run cleanly"; cat logs/minetweaker.log; exit 1; }
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true

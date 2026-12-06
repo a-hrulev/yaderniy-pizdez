@@ -6,6 +6,8 @@
   block … cancelling!` every tick. The server now starts with `log4j2-server.xml` (Forge's log config + a filter for that
   line, via `java9args.txt`); CI pregenerates an affected spot and checks. / Баг HBM спамил в лог каждый тик — строка
   теперь отфильтрована на сервере (`log4j2-server.xml`); CI проверяет.
+- HBM's invisible trap block had no name (`tile.logic_block_invis.name`): `scripts/yp-lang.zs` (CraftTweaker) names it
+  *Dungeon Action Block (invisible)* / *Блок действия подземелья (невидимый)*.
 
 ## 2026-12-06 — Fix: pregen command in README
 

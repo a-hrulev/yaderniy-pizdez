@@ -142,7 +142,8 @@ from guides on the internet doesn't work (*"Command … doesn't exist"*).
   repaired a loot block itself, harmless. `… isn't a logic block … cancelling!` = an HBM bug: in its trap rooms the old
   placeholder stays stuck in the world (saved with it) and repeats this warning every tick while the chunk is loaded;
   the only effect is that this trap never fires. The pack's server hides that line (`log4j2-server.xml`), so the log
-  stays readable.
+  stays readable. The invisible block itself (WAILA: *Dungeon Action Block (invisible)*, HBM left it untranslated) breaks
+  with one punch and drops nothing; breaking it also removes the stuck placeholder.
 - **Size:** radius 125 ≈ 63 000 chunks — roughly 1–2 h on the free plan and ~0.5–1 GB of disk (estimates; 10 GB total
   with mods and backups). Start there and extend later (e.g. radius `190` ≈ 3000 blocks); already generated chunks are not generated again.
   Bigger isn't better: a huge world only fills the disk and makes backups slow.
@@ -344,6 +345,8 @@ pregen stop          # пауза      pregen continue   # продолжить 
   починил блок лута, безвредно. `… isn't a logic block … cancelling!` — баг HBM: в комнатах-ловушках старая заготовка
   застревает в мире (и сохраняется) и повторяет это предупреждение каждый тик, пока чанк загружен; итог лишь в том, что
   эта ловушка не срабатывает. Сервер пака скрывает эту строку (`log4j2-server.xml`), чтобы лог оставался читаемым.
+  Сам невидимый блок (WAILA: *Блок действия подземелья (невидимый)*, HBM не дал ему перевода) ломается одним ударом и
+  ничего не выпадает; вместе с ним удаляется и застрявшая заготовка.
 - **Размер:** радиус 125 ≈ 63 000 чанков — примерно 1–2 ч на бесплатном тарифе и ~0,5–1 ГБ диска (оценка; всего 10 ГБ вместе
   с модами и бэкапами). Начните с этого, потом можно расширить (например радиус `190` ≈ 3000 блоков); уже готовые чанки заново не генерируются.
   Больше — не лучше: огромный мир только забивает диск и замедляет бэкапы.
