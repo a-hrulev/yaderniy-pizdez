@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04 — Mob cap, quick checklist / Лимит мобов, быстрый чек-лист
+- ESM `Pathing Cap` 16 → unlimited (-1): every mob that senses you may hunt you, not just 16.
+- README: why a night can still be easy (warm-up week, villages, mobs approach from one side).
+- TESTING: new "Quick check" list (start, rendering/lighting, mods, mobs with spawn eggs).
+- / Без ограничения числа мобов, охотящихся на игрока; README объясняет, почему ночь может быть лёгкой; новый быстрый чек-лист.
+
 ## 2026-12-03 — Lighting: Phosphor instead of Lumi / Освещение: Phosphor вместо Lumi
 - **removed** Lumi (`lumi-mc1.7.10-1.2.2.jar`) and its dependency ChunkAPI (`chunkapi-mc1.7.10-0.8.4.jar`): with Angelica
   whole chunks got no sky light (black patches, e.g. on oceans).
