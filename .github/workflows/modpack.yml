@@ -173,18 +173,12 @@ jobs:
             sleep 5
           done
           if grep -q 'Done (' server.log; then
-            # TEMP diagnostics: is Chunk Pregenerator's /pregen registered?
-            echo "pregen help" > console; sleep 15
-            ( set +e; mkdir -p /tmp/cp && cd /tmp/cp && unzip -qo /tmp/srv/mods/Chunk-Pregenerator*.jar
-              for c in BaseCommands GenCommands base/PregenCommands; do echo "## $c"; "$JAVA_HOME_25_X64/bin/javap" -c -p -cp . pregenerator/impl/commands/$c 2>&1 | grep -o '// String .*' | sed 's#// String ##' | awk 'length<40' | sort -u | tr '\n' ' '; echo; done | cut -c1-1500 > /tmp/srv/d1.txt
-              cd /tmp/srv
-              m=$(wc -l < server.log)
-              for c in "pregen" "pregen stop" "pregen start gen radius YPTest SQUARE 0 0 2" "pregen gen startradius square 0 0 b32"; do echo "$c" > console; sleep 6; done
-              sleep 20
-              tail -n +$((m+1)) server.log | grep -v 'STDOUT\|dsurround\|Saving\|coretweaks' | cut -c1-230 | tail -n 40 > /tmp/srv/d2.txt
-              ls -R world/pregen* config/pregen 2>/dev/null | head -n 20 > /tmp/srv/d3.txt
-            ) || true
-            for d in d1 d2 d3; do echo "::notice title=pregen $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | awk 'BEGIN{ORS="%0A"} {print}')"; done
+            # /pregen must be Chunk Pregenerator's (ServerUtilities has a /pregen of its own; turned off in serverutilities.cfg)
+            m=$(wc -l < server.log)
+            for c in "pregen stop" "pregen start gen radius YPN1 SQUARE 0 0 1 -1" "pregen start gen radius YPN2 SQUARE 0 0 1 minecraft:the_nether" "pregen start gen radius YPN3 SQUARE 0 0 1 DIM-1" "pregen start gen radius YPS CIRCLE ^ ^ 1"; do echo "$c" > console; sleep 8; done
+            tail -n +$((m+1)) server.log | grep 'Server thread/INFO\]: ' | grep -v 'STDOUT\|dsurround\|Hodgepodge\|HBM' | cut -c1-230 | tail -n 30 > /tmp/srv/d1.txt
+            echo "::notice title=pregen probe::$(sed 's/%/%25/g' /tmp/srv/d1.txt | awk 'BEGIN{ORS="%0A"} {print}')"
+            grep -q 'No Task to Stop' /tmp/srv/d1.txt || { echo "::error::/pregen is not Chunk Pregenerator's"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
