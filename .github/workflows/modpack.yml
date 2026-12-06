@@ -177,14 +177,7 @@ jobs:
             m=$(wc -l < server.log)
             echo "pregen stop" > console; sleep 8
             tail -n +$((m+1)) server.log | grep -q 'No Task to Stop' || { echo "::error::/pregen is not Chunk Pregenerator's"; tail -n 20 server.log; exit 1; }
-            # TEMP probe
-            grep -B6 'auto-resume\|player-limit\|memory-limit' config/pregen/base.cfg | cut -c1-200 > /tmp/srv/d1.txt || true
-            ( set +e; mkdir -p /tmp/cp && cd /tmp/cp && unzip -qo /tmp/srv/mods/Chunk-Pregenerator*.jar
-              grep -rl 'auto-resume' --include=*.class . | head -n 3
-              f=$(grep -rl 'auto-resume' --include=*.class . | head -n1); "$JAVA_HOME_25_X64/bin/javap" -c -p -cp . "${f#./}" | grep -B3 -A3 'auto-resume' | cut -c1-160 | head -n 20
-              for c in $(grep -rl 'PregenConfig' --include=*.class . | head -n 60); do "$JAVA_HOME_25_X64/bin/javap" -c -p -cp . "${c#./}" 2>/dev/null | grep -B2 -A3 'Field pregenerator/PregenConfig.autoResume\|autoResume\|AUTO_RESUME' | grep -q 'set\|BoolValue' && echo "uses: $c"; done
-            ) > /tmp/srv/d2.txt 2>&1 || true
-            for d in d1 d2; do echo "::notice title=probe $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | head -c 3800 | awk 'BEGIN{ORS="%0A"} {print}')"; done
+            grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
