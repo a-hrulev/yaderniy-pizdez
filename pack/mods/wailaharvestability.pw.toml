@@ -1,8 +1,8 @@
 name = "WAILA Harvestability"
-filename = "WailaHarvestability-1.3.6-GTNH.jar"
+filename = "WailaHarvestability-1.4.0-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/WailaHarvestability/releases/download/1.3.6-GTNH/WailaHarvestability-1.3.6-GTNH.jar"
+url = "https://github.com/GTNewHorizons/WailaHarvestability/releases/download/1.4.0-GTNH/WailaHarvestability-1.4.0-GTNH.jar"
 hash-format = "sha256"
-hash = "f947078e58bb765b79bda0100dfb6388b6dff6c8d1098827240f3204405254aa"
+hash = "5a4ffdc157133a34533412cfc21227a195d4e9804041e8a78e88826dc2ed7138"

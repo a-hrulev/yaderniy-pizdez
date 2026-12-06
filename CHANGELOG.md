@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-06 — update
+
+- GTNHLib: `gtnhlib-0.11.58.jar` → `gtnhlib-0.12.15.jar`
+- CodeChickenCore: `CodeChickenCore-1.4.24.jar` → `CodeChickenCore-1.5.2.jar`
+- bdlib: `bdlib-1.11.1-GTNH.jar` → `bdlib-1.12.0-GTNH.jar`
+- AppleCore: `AppleCore-3.3.13.jar` → `AppleCore-3.4.0.jar`
+- Hodgepodge: `hodgepodge-2.7.227.jar` → `hodgepodge-2.8.20.jar`
+- CoreTweaks: `coretweaks-0.3.4.8-GTNH.jar` → `coretweaks-0.3.6.1-GTNH.jar`
+- Angelica: `angelica-2.2.46.jar` → `angelica-2.2.50.jar`
+- Applied Energistics 2 Unofficial: `appliedenergistics2-rv3-beta-1104-GTNH.jar` → `appliedenergistics2-rv3-beta-1107-GTNH.jar`
+- Wireless Crafting Terminal: `WirelessCraftingTerminal-1.12.17.jar` → `WirelessCraftingTerminal-1.13.1.jar`
+- OpenComputers: `OpenComputers-1.12.71-GTNH.jar` → `OpenComputers-1.13.3-GTNH.jar`
+- Railcraft: `Railcraft-9.17.37.jar` → `Railcraft-9.18.2.jar`
+- Et Futurum Requiem: `etfuturum-2.6.66-GTNH.jar` → `etfuturum-2.7.8-GTNH.jar`
+- The Spice of Life - Carrot Edition: `SpiceOfLife-2.2.13-carrot.jar` → `SpiceOfLife-2.3.2-carrot.jar`
+- Darkerer: `darkerer-1.1.0.jar` → `darkerer-1.2.0.jar`
+- CraftTweaker: `CraftTweaker-3.4.8.jar` → `CraftTweaker-3.5.0.jar`
+- ServerUtilities: `ServerUtilities-2.5.4.jar` → `ServerUtilities-2.5.10.jar`
+- NetherPortalFix: `netherportalfix-1.4.0.jar` → `netherportalfix-1.5.0.jar`
+- NaturesCompass: `naturescompass-1.5.2-GTNH.jar` → `naturescompass-1.6.1-GTNH.jar`
+- NotEnoughItems: `NotEnoughItems-2.8.176-GTNH.jar` → `NotEnoughItems-2.9.28-GTNH.jar`
+- WAILA: `Waila-1.19.36.jar` → `Waila-1.20.4.jar`
+- WAILA Harvestability: `WailaHarvestability-1.3.6-GTNH.jar` → `WailaHarvestability-1.4.0-GTNH.jar`
+- WAWLA: `Wawla-1.3.5-GTNH.jar` → `Wawla-1.4.1-GTNH.jar`
+- InventoryBogoSorter: `bogosorter-1.3.55-GTNH.jar` → `bogosorter-1.4.2-GTNH.jar`
+- ModularUI2: `modularui2-2.3.97-1.7.10.jar` → `modularui2-2.4.6-1.7.10.jar`
+- MouseTweaks: `MouseTweaks-2.5.4-GTNH.jar` → `MouseTweaks-2.6.0-GTNH.jar`
+- Controlling: `controlling-2.1.10.jar` → `controlling-2.2.2.jar`
+- Armored Arms: `ArmoredArms-v1.3.9-1.7.10-release.jar` → `ArmoredArms-v1.3.10-1.7.10-release.jar`
+
 ## 2026-12-06 — Updates: newest versions for all mods / Обновления: новейшие версии всех модов
 - GTNH-org mods no longer wait for the stable GT:NH release (2.9.2): `gtnh_channel = "latest"`, like every other mod
   (~30 of them, e.g. Angelica, Hodgepodge, NEI, AE2, Et Futurum, OpenComputers, Railcraft, had newer releases).

@@ -1,8 +1,8 @@
 name = "CraftTweaker"
-filename = "CraftTweaker-3.4.8.jar"
+filename = "CraftTweaker-3.5.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/CraftTweaker/releases/download/3.4.8/CraftTweaker-3.4.8.jar"
+url = "https://github.com/GTNewHorizons/CraftTweaker/releases/download/3.5.0/CraftTweaker-3.5.0.jar"
 hash-format = "sha256"
-hash = "9895f0253e02f49d3870f5d2375227f7d1b782b895d595f74e7dfc7031435cd2"
+hash = "cd880d3bb6e13b9f71bc548589a946261adb568d09230f1ac3f9f5177c7c59e6"

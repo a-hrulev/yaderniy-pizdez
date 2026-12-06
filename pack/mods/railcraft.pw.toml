@@ -1,8 +1,8 @@
 name = "Railcraft"
-filename = "Railcraft-9.17.37.jar"
+filename = "Railcraft-9.18.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/Railcraft/releases/download/9.17.37/Railcraft-9.17.37.jar"
+url = "https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.2/Railcraft-9.18.2.jar"
 hash-format = "sha256"
-hash = "72bb750d6a44b4231c0492bf4126accfa036142278728b8e5bc20c69bc0f0c71"
+hash = "791d13ff37125544327445735dd63002bedc037fda5e18ed3268c017e82bb66f"

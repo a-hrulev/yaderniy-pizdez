@@ -1,8 +1,8 @@
 name = "AppleCore"
-filename = "AppleCore-3.3.13.jar"
+filename = "AppleCore-3.4.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/AppleCore/releases/download/3.3.13/AppleCore-3.3.13.jar"
+url = "https://github.com/GTNewHorizons/AppleCore/releases/download/3.4.0/AppleCore-3.4.0.jar"
 hash-format = "sha256"
-hash = "aedbe88524f75fe9ee1126e173999c2167c9dfe80bb26ff99be13fab403f372d"
+hash = "ff0ab0a8d3454b407ce6b1cb579dc68154664eec1f328b05e5fd3d12b7748c1a"
