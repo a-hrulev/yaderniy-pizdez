@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 — Fix: `/pregen gen …` said "Invalid subcommand 'gen'"
+
+- ServerUtilities' own simple `/pregen` (start/stop/progress) took over Chunk Pregenerator's command. Turned off in the
+  new shipped `serverutilities/serverutilities.cfg` (`pregen=false`); README command now centres on `0 0`.
+  / Упрощённый `/pregen` из ServerUtilities перехватывал команду Chunk Pregenerator — выключен
+  (`serverutilities/serverutilities.cfg`, `pregen=false`); команда в README теперь от `0 0`.
+
 ## 2026-12-06 — update
 
 - GTNHLib: `gtnhlib-0.11.58.jar` → `gtnhlib-0.12.15.jar`

@@ -423,3 +423,7 @@ metafile = true
 file = "resourcepacks/modernity.pw.toml"
 hash = "475a442d7ec609d3b260e42d83d972044680be2ad51f13ad4b58fe7705858af4"
 metafile = true
+
+[[files]]
+file = "serverutilities/serverutilities.cfg"
+hash = "4934ab3ce63541c21b75e95742238478795f1781b93e0f416d2342b317f1be8a"

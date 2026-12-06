@@ -127,7 +127,7 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 Generating RTG + HBM terrain while you explore is the main cause of server lag. Generate it in advance, once, right after
 the first start — from the panel **console** (no `/`; in game you need `op` and the `/`):
 ```
-pregen gen startradius square s s b2000     # everything within 2000 blocks of spawn (s s = spawn, b = blocks)
+pregen gen startradius square 0 0 b2000     # everything within 2000 blocks of 0,0 (spawn is always near it; b = blocks, without b = chunks)
 pregen stop          # pause      pregen continue   # resume (also after a restart)      pregen clear   # cancel the task
 pregen help startradius                         # all options
 ```
@@ -140,6 +140,9 @@ pregen help startradius                         # all options
 - **Nether** (optional, smaller): `pregen gen startradius square 0 0 b500 -1`.
 - **Backup** in *Backups* first; **restart** the server afterwards (frees memory). If it stops (free-plan renewal,
   crash), start the server and type `pregen continue`.
+- `Invalid subcommand 'gen'! Available subcommands: help, stop, start and progress` = ServerUtilities' own, simpler
+  `/pregen` took the command name. The pack turns it off (`serverutilities/serverutilities.cfg`, `pregen=false`), so
+  after updating, simply restart the server and run the command again.
 
 ### Server on your own PC / VPS — once
 ```bash
@@ -315,7 +318,7 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 Генерация RTG + HBM во время исследования — главная причина лагов сервера. Сгенерируйте мир заранее, один раз, сразу
 после первого запуска — в **консоли** панели (без `/`; в игре нужны `op` и `/`):
 ```
-pregen gen startradius square s s b2000     # всё в радиусе 2000 блоков от спавна (s s = спавн, b = блоки)
+pregen gen startradius square 0 0 b2000     # всё в радиусе 2000 блоков от 0,0 (спавн всегда рядом; b = блоки, без b = чанки)
 pregen stop          # пауза      pregen continue   # продолжить (и после перезапуска)      pregen clear   # отменить задачу
 pregen help startradius                         # все параметры
 ```
@@ -328,6 +331,9 @@ pregen help startradius                         # все параметры
 - **Незер** (по желанию, меньше): `pregen gen startradius square 0 0 b500 -1`.
 - Сначала **бэкап** во вкладке *Backups*; после — **перезапуск** сервера (освобождает память). Если сервер остановился
   (продление бесплатного тарифа, вылет) — запустите его и введите `pregen continue`.
+- `Invalid subcommand 'gen'! Available subcommands: help, stop, start and progress` — ответил упрощённый `/pregen` из
+  ServerUtilities, занявший имя команды. Пак его выключает (`serverutilities/serverutilities.cfg`, `pregen=false`):
+  после обновления просто перезапустите сервер и введите команду снова.
 
 ### Сервер на своём ПК / VPS — один раз
 ```bash

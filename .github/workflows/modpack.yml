@@ -189,6 +189,8 @@ jobs:
               grep -q "$u" whitelist.json || { echo "::error::whitelist.json: $n ($u) missing"; cat whitelist.json; exit 1; }
             done
             grep -q 'B:raiseMaxRenderDistance=true' config/archaicfix.cfg || { echo "::error::archaicfix raiseMaxRenderDistance not set"; exit 1; }
+            # ServerUtilities' /pregen must stay off, else it hides Chunk Pregenerator's /pregen
+            grep -q 'B:pregen=false' serverutilities/serverutilities.cfg || { echo "::error::serverutilities.cfg: pregen not false"; cat serverutilities/serverutilities.cfg; exit 1; }
           else
             kill $PID 2>/dev/null || true
             echo "::error::Server did not start"
