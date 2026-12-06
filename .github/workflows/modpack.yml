@@ -177,8 +177,14 @@ jobs:
             m=$(wc -l < server.log)
             echo "pregen stop" > console; sleep 8
             tail -n +$((m+1)) server.log | grep -q 'No Task to Stop' || { echo "::error::/pregen is not Chunk Pregenerator's"; tail -n 20 server.log; exit 1; }
+            # TEMP probe: HBM orphan tile entities
+            echo "pregen start gen radius YP1 SQUARE 300 300 6" > console; sleep 90
+            grep -c "isn't a logic block" server.log > /tmp/srv/d1.txt || true
+            grep "isn't a logic block" server.log | sed 's/.*block at: //' | sort | uniq -c | sort -rn | head -n 15 >> /tmp/srv/d1.txt || true
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
+            ( pip install -q nbtlib >/dev/null 2>&1; python3 "$GITHUB_WORKSPACE/.tmpprobe/te.py" server.log ) > /tmp/srv/d2.txt 2>&1 || true
+            for d in d1 d2; do echo "::notice title=probe $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | head -c 3800 | awk 'BEGIN{ORS="%0A"} {print}')"; done
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
             grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
