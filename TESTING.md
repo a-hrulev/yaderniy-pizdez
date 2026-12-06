@@ -8,7 +8,7 @@
 
 Use the **Test instance** (`YaderniyPizdez-Test-Prism.zip`, follows the `test` branch) after every `update`.
 CI already proved that every file downloads and that a dedicated server boots. This list covers what CI can't check:
-the client, the renderer and real worlds. About 15 minutes.
+the client, the renderer and real worlds.
 
 **Tools:** Prism Launcher · Java 25 · **F3** screen · **spark** (in the pack: `/spark tps`, `/spark profiler`) ·
 [mclo.gs](https://mclo.gs) to share logs. Prism → right-click the instance → *Folder* opens the files.
@@ -17,18 +17,37 @@ the client, the renderer and real worlds. About 15 minutes.
 - [ ] *Actions → Modpack* run is green and its summary lists the changes (or read [CHANGELOG.md](CHANGELOG.md) on the `test` branch).
 - [ ] Copy a **backup** of a real world into the Test instance's `.minecraft/saves/` (never test on the only copy).
 
-### 1. Client
-- [ ] Launch: the updater window finishes, the main menu appears, no crash.
-- [ ] *Mods* list: no red entries. `logs/fml-client-latest.log` has no `Critical injection failure` and no `Exception` from an updated mod.
-- [ ] *Options → Resource Packs*: Modernity active. *Video Settings* opens (Angelica pages). *Options → Language → Русский* works.
-- [ ] **New world** (creative, RTG terrain): fly ~500 blocks. No missing/flickering chunks, no pink-black textures, FPS sane.
-- [ ] **Your copied world** loads with **no "missing blocks/items" prompt** (if one appears: an update removed something — stop, don't promote).
-- [ ] Open one GUI each from HBM, AE2 (terminal), OpenComputers (case), Railcraft, NEI (`R`/`U` on an item), Pam's.
-      Middle-click in a chest sorts it (InventoryBogoSorter).
-- [ ] Mobs at night (survival, in a wooden hut): zombies dig in, creepers blow the wall. A pickaxe zombie can't dig HBM concrete; a creeper doesn't break it.
-- [ ] If HBM/Angelica/ArchaicFix changed: detonate a small nuke (e.g. Fat Man launcher) far from base. The mushroom cloud
-      stays visible while you turn around and look past it; blocks break within seconds; chunks re-render.
-- [ ] Optional, if shaders are used: enable one shader pack, look around for 30 s.
+### 1. Quick check
+About 20 minutes. Use it after any change, or when something feels wrong. Go from top to bottom.
+
+**Start**
+- [ ] The updater window finishes, the main menu appears, no crash. The *Mods* list has no red entries.
+- [ ] *Options → Resource Packs*: Modernity is active. *Options → Language → Русский* works.
+- [ ] **Your copied world** (if any) loads with **no "missing blocks/items" prompt**. If the prompt appears, an update removed something: stop.
+
+**Rendering and lighting** (new world, *Creative*; the world type should already be RTG)
+- [ ] Fly ~500 blocks in a straight line: terrain keeps loading, no holes or flickering chunks, no pink/black textures.
+- [ ] Daytime over an ocean and over land: **no black squares** (lighting). A torch lights its surroundings; placing
+      and breaking a block leaves no dark spot.
+- [ ] *F3*: FPS is reasonable for your PC; *Video Settings* opens (Angelica pages).
+- [ ] `/time set 14000`: night is properly dark (Darkerer); sky, stars, clouds and water look normal.
+- [ ] Optional, if you use shaders: enable one shader pack, look around for 30 s.
+
+**Mods**
+- [ ] NEI: `R` / `U` on an item shows recipes / uses. Middle-click in a chest sorts it.
+- [ ] Open one GUI each from HBM, AE2 (terminal), OpenComputers (case), Railcraft, Pam's.
+- [ ] HBM, far from anything you care about: detonate a small nuke (e.g. Fat Man launcher). The mushroom cloud stays
+      visible while you turn around; blocks break within seconds; chunks re-render.
+
+**Mobs** (same world, at night. Natural nights are weaker during the warm-up week, so use spawn eggs)
+- [ ] Build a small **wooden** hut with a glass window, a door and a torch inside. Stand inside. Place 3 zombie and
+      2 creeper spawn eggs ~10 blocks away, then `/gamemode 0`.
+- [ ] Zombies break the door and dig through wood/glass. A creeper that can't see you blows a hole in the wall, and the
+      explosion starts a fire.
+- [ ] Repeat with a **cobblestone** hut: zombies don't dig it bare-handed (throw them an iron pickaxe: they pick it up
+      and dig); creepers blow holes in it.
+- [ ] Repeat with an **HBM concrete** hut (no window, or HBM reinforced glass): nobody gets in, creeper explosions leave it intact.
+- [ ] Mobs further than 16 blocks don't come straight at you through walls; noise (mining, fighting) brings them.
 
 ### 2. Server (only if server-side mods changed)
 CI's boot test already started a real server. For a full check, run a **copy** of the server on the test channel:
@@ -50,7 +69,7 @@ CI's boot test already started a real server. For a full check, run a **copy** o
 
 После каждого `update` играйте в **тестовой сборке** (`YaderniyPizdez-Test-Prism.zip`, она берёт ветку `test`).
 CI уже проверил, что все файлы скачиваются и выделенный сервер запускается. Здесь то, что CI проверить не может:
-клиент, рендер и настоящие миры. Около 15 минут.
+клиент, рендер и настоящие миры.
 
 **Инструменты:** Prism Launcher · Java 25 · экран **F3** · **spark** (есть в сборке: `/spark tps`, `/spark profiler`) ·
 [mclo.gs](https://mclo.gs) для логов. Prism → правый клик по сборке → *Папка* (Folder) открывает файлы.
@@ -59,18 +78,36 @@ CI уже проверил, что все файлы скачиваются и �
 - [ ] Запуск *Actions → Modpack* зелёный, в его сводке перечислены изменения (или см. [CHANGELOG.md](CHANGELOG.md) в ветке `test`).
 - [ ] Скопируйте **резервную копию** настоящего мира в `.minecraft/saves/` тестовой сборки (никогда не проверяйте на единственной копии).
 
-### 1. Клиент
-- [ ] Запуск: окно обновления доходит до конца, появляется главное меню, без вылета.
-- [ ] Список *Моды*: нет красных строк. В `logs/fml-client-latest.log` нет `Critical injection failure` и `Exception` от обновлённого мода.
-- [ ] *Настройки → Пакеты ресурсов*: Modernity включён. *Настройки графики* открываются (страницы Angelica). *Настройки → Язык → Русский* работает.
-- [ ] **Новый мир** (творчество, рельеф RTG): пролетите ~500 блоков. Чанки не пропадают и не мерцают, нет розово-чёрных текстур, FPS нормальный.
-- [ ] **Ваш скопированный мир** загружается **без окна «missing blocks/items»** (если оно есть — обновление что-то удалило: стоп, не делайте promote).
-- [ ] Откройте по одному GUI из HBM, AE2 (терминал), OpenComputers (корпус), Railcraft, NEI (`R`/`U` на предмете), Pam's.
-      Средняя кнопка мыши в сундуке сортирует его (InventoryBogoSorter).
-- [ ] Мобы ночью (выживание, в деревянной хижине): зомби прокапываются, криперы взрывают стену. Зомби с киркой не копает бетон HBM, крипер его не пробивает.
-- [ ] Если обновились HBM/Angelica/ArchaicFix: взорвите маленькую ядерную бомбу (например, из ручного Fat Man) подальше от
-      базы. Гриб не пропадает, когда вы поворачиваетесь и смотрите мимо него; блоки ломаются за секунды; чанки перерисовываются.
+### 1. Быстрая проверка
+Около 20 минут. Подходит после любого изменения или когда что-то кажется не так. Проходите сверху вниз.
+
+**Запуск**
+- [ ] Окно обновления доходит до конца, появляется главное меню, без вылета. В списке *Моды* нет красных строк.
+- [ ] *Настройки → Пакеты ресурсов*: Modernity включён. *Настройки → Язык → Русский* работает.
+- [ ] **Ваш скопированный мир** (если есть) загружается **без окна «missing blocks/items»**. Если окно есть — обновление что-то удалило: стоп.
+
+**Рендер и освещение** (новый мир, *Творчество*; тип мира уже должен быть RTG)
+- [ ] Пролетите ~500 блоков по прямой: рельеф подгружается, нет дыр и мерцающих чанков, нет розово-чёрных текстур.
+- [ ] Днём над океаном и над сушей: **нет чёрных квадратов** (освещение). Факел освещает всё вокруг; поставленный и
+      сломанный блок не оставляет тёмного пятна.
+- [ ] *F3*: FPS нормальный для вашего ПК; *Настройки графики* открываются (страницы Angelica).
+- [ ] `/time set 14000`: ночь по-настоящему тёмная (Darkerer); небо, звёзды, облака и вода выглядят нормально.
 - [ ] По желанию, если пользуетесь шейдерами: включите один шейдерпак, осмотритесь 30 секунд.
+
+**Моды**
+- [ ] NEI: `R` / `U` на предмете показывает рецепты / применения. Средняя кнопка мыши в сундуке сортирует его.
+- [ ] Откройте по одному GUI из HBM, AE2 (терминал), OpenComputers (корпус), Railcraft, Pam's.
+- [ ] HBM, подальше от всего ценного: взорвите маленькую ядерную бомбу (например, из ручного Fat Man). Гриб не
+      пропадает, когда вы поворачиваетесь; блоки ломаются за секунды; чанки перерисовываются.
+
+**Мобы** (тот же мир, ночью. В первую неделю естественные ночи слабее, поэтому используйте яйца призыва)
+- [ ] Постройте маленькую **деревянную** хижину со стеклянным окном, дверью и факелом внутри. Встаньте внутри.
+      Поставьте 3 яйца зомби и 2 яйца крипера в ~10 блоках, затем `/gamemode 0`.
+- [ ] Зомби ломают дверь и прокапывают дерево/стекло. Крипер, который вас не видит, взрывает стену, взрыв поджигает.
+- [ ] То же с хижиной из **булыжника**: голыми руками зомби её не копают (бросьте им железную кирку — подберут и начнут
+      копать); криперы пробивают её взрывом.
+- [ ] То же с хижиной из **бетона HBM** (без окон или с укреплённым стеклом HBM): никто не проходит, взрывы криперов её не берут.
+- [ ] Мобы дальше 16 блоков не идут к вам сквозь стены напрямую; их приводит шум (копание, бой).
 
 ### 2. Сервер (только если изменились серверные моды)
 CI уже запускал настоящий сервер. Для полной проверки запустите **копию** сервера на тестовом канале:

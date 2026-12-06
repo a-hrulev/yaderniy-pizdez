@@ -21,6 +21,8 @@ Prism launch / server start pulls exactly what is in [`pack/`](pack) on `main`, 
 
 The game is fully translated: *Options → Language → Русский*.
 
+Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md#1-quick-check).
+
 ### Settings and configs
 | Kind | Files | What happens to your changes |
 |---|---|---|
@@ -42,8 +44,10 @@ The game is fully translated: *Options → Language → Русский*.
   fences, doors — wool, leaves, glass, dirt, sand); pickaxe zombies (~10%) also dig stone and cobblestone; ~9% of zombies
   light TNT next to you. Creepers blow a hole in the wall between you and them, and their explosions start fires. Idle
   zombies and creepers go for torches, doors, glass and beds. **HBM reinforced stone / concrete / ducrete holds**:
-  zombies never dig it, creeper explosions are too weak for it. ESM's warm-up week stays (fewer mobs during the first 7 days);
-  no charged creepers, no ESM "hard days", no extra Zombie Awareness spawns, no blazes / wither skeletons in the
+  zombies never dig it, creeper explosions are too weak for it. No limit on how many mobs hunt you at once.
+  **Why a night can still be easy:** ESM's warm-up week (night 1 gets ~8% of the mobs, night 2 ~22%, night 4 ~50%,
+  full from day 7); in a village torches stop spawns nearby, zombies also go for villagers and iron golems kill them;
+  mobs walk to the reachable spot closest to you, so they pile up on one side instead of surrounding you. No charged creepers, no ESM "hard days", no extra Zombie Awareness spawns, no blazes / wither skeletons in the
   Overworld, no ESM forts.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
   raw ores, shulkers, elytra, geodes, fossils — nothing that competes with HBM's ores. Only affects **new** chunks.
@@ -201,6 +205,8 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 
 Язык игры: *Настройки → Язык → Русский*.
 
+Что-то не так? Пройдите быстрый чек-лист в [TESTING.md](TESTING.md#1-быстрая-проверка).
+
 ### Настройки и конфиги
 | Тип | Файлы | Что будет с вашими изменениями |
 |---|---|---|
@@ -223,7 +229,11 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
   брёвна, заборы, двери — шерсть, листву, стекло, землю, песок); зомби с киркой (~10%) копают ещё камень и булыжник; ~9%
   зомби поджигают динамит рядом с вами. Криперы взрывают стену между вами, взрывы поджигают. Зомби и криперы без цели
   идут ломать факелы, двери, стекло и кровати. **Укреплённый камень / бетон / дюкрит HBM держит**: зомби его не копают,
-  взрыва крипера для него мало. Первая неделя мира по-прежнему спокойнее (ESM); нет заряженных криперов, «тяжёлых
+  взрыва крипера для него мало. Число мобов, одновременно охотящихся на вас, не ограничено.
+  **Почему ночь всё равно может быть лёгкой:** первая неделя мира (ESM): в 1-ю ночь ~8% мобов, во 2-ю ~22%, в 4-ю ~50%,
+  полная сила с 7-го дня; в деревне факелы не дают мобам спавниться рядом, зомби отвлекаются на жителей, а железные
+  големы их убивают; мобы идут к ближайшей к вам доступной точке, поэтому собираются с одной стороны, а не окружают
+  дом. Нет заряженных криперов, «тяжёлых
   ночей» ESM, дополнительного спавна Zombie Awareness, ифритов и скелетов-иссушителей в Обычном мире, фортов ESM.
 - **Et Futurum** (`etfuturum/`): нет меди, глубинного сланца/туфа, гранита/диорита/андезита, незерита, плачущего
   обсидиана, роз, рудных слитков-сырья, шалкеров, элитр, жеод, окаменелостей — ничего, что мешает рудам HBM.

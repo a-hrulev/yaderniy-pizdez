@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "163997250cc205e2acfa2b30befc596121349227e3e15287c6b6f98e2fb7eaa1"
+hash = "c6c856f53de2a588ff9b1193ad8d64379ed1908574ff20aa1713458d13bb92bd"
 
 [[files]]
 file = "config/SpecialAI.cfg"
