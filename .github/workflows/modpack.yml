@@ -175,10 +175,14 @@ jobs:
           if grep -q 'Done (' server.log; then
             # TEMP diagnostics: is Chunk Pregenerator's /pregen registered?
             echo "pregen help" > console; sleep 15
-            n=$(grep -n 'Loader.serverStarting' server.log | head -n1 | cut -d: -f1)
-            sed 's/^.*WrappedPrintStream:println:[0-9]*\]: //' server.log | sed -n "$((n-45)),$((n-20))p" | cut -c1-230 > /tmp/srv/d1.txt
-            sed 's/^.*WrappedPrintStream:println:[0-9]*\]: //' server.log | sed -n "$((n-20)),$((n))p" | cut -c1-230 > /tmp/srv/d2.txt
-            for d in d1 d2; do echo "::notice title=pregen $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | awk 'BEGIN{ORS="%0A"} {print}')"; done
+            ( set +e; mkdir -p /tmp/cp && cd /tmp/cp && unzip -qo /tmp/srv/mods/Chunk-Pregenerator*.jar
+              grep -rl 'FMLServerStartingEvent' --include=*.class . | head -n 5 > /tmp/srv/d1.txt
+              unzip -l /tmp/srv/mods/Chunk-Pregenerator*.jar | awk '{print $4}' | grep -v '^pregenerator/impl/client\|/args/\|^assets' | grep -i 'command\|Pregenerator\.class\|Mod\b\|ChunkPregen' | head -n 40 >> /tmp/srv/d1.txt
+              for c in $(grep -rl 'FMLServerStartingEvent' --include=*.class . | head -n 3); do "$JAVA_HOME_25_X64/bin/javap" -c -p -cp . "${c#./}" 2>&1 | grep -n 'FMLServerStartingEvent\|registerServerCommand\|invoke\|ifeq\|ifne\|getstatic\|ldc' | grep -A40 -i 'serverstart\|onServerStart\|FMLServerStartingEvent)' | head -n 60 | cut -c1-200; done > /tmp/srv/d2.txt
+              cat /tmp/srv/d2.txt | head -c 3500 > /tmp/srv/d2b.txt; mv /tmp/srv/d2b.txt /tmp/srv/d2.txt
+              ls config | grep -i 'pregen\|carbon' > /tmp/srv/d3.txt; ls config/* -d | head -0; find . -maxdepth 0; ls /tmp/srv/config/chunkpregenerator* /tmp/srv/config/*pregen* -R 2>/dev/null | head -n 20 >> /tmp/srv/d3.txt
+            ) || true
+            for d in d1 d2 d3; do echo "::notice title=pregen $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | awk 'BEGIN{ORS="%0A"} {print}')"; done
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
