@@ -173,6 +173,11 @@ jobs:
             sleep 5
           done
           if grep -q 'Done (' server.log; then
+            # /pregen must be Chunk Pregenerator's (ServerUtilities has a /pregen of its own; turned off in serverutilities.cfg)
+            m=$(wc -l < server.log)
+            echo "pregen stop" > console; sleep 8
+            tail -n +$((m+1)) server.log | grep -q 'No Task to Stop' || { echo "::error::/pregen is not Chunk Pregenerator's"; tail -n 20 server.log; exit 1; }
+            grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)

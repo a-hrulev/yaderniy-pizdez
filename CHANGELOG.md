@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-06 — Fix: pregen command in README
+
+- Chunk Pregenerator 4.x on 1.7.10 uses the new syntax: `pregen start gen radius world SQUARE 0 0 125` (chunks); the
+  old `pregen gen startradius …` answers "doesn't exist". README fixed, CI now checks that `/pregen` is Chunk
+  Pregenerator's. / В README исправлена команда предгенерации (новый синтаксис 4.x, радиус в чанках); CI проверяет `/pregen`.
+- Chunk Pregenerator config shipped (`config/pregen/base.cfg`): `time-per-tick` 40 → 250 (fastest), `player-limit`
+  -1 → 1 (pauses while anyone is online). README: why it uses one core, HBM "TE set incorrectly" warnings are harmless.
+  / Конфиг прегенератора: максимум скорости, пауза пока кто-то онлайн; README: почему одно ядро, предупреждения HBM безвредны.
+
 ## 2026-12-06 — Fix: `/pregen gen …` said "Invalid subcommand 'gen'"
 
 - ServerUtilities' own simple `/pregen` (start/stop/progress) took over Chunk Pregenerator's command. Turned off in the
