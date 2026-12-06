@@ -147,8 +147,14 @@ def run_packwiz(args: list[str], stdin: str = "", check: bool = True) -> subproc
     log(f"    $ packwiz {' '.join(args)}")
     p = subprocess.run([pw, *args], cwd=PACK, input=stdin, capture_output=True, text=True)
     out = (p.stdout + p.stderr).strip()
-    if out:
-        log("\n".join("      " + line for line in out.splitlines()))
+    # packwiz only knows CurseForge/Modrinth metafiles; GitHub mods (handled above by this tool) make it print
+    # "A supported update system for X cannot be found." once per mod. That is expected - summarise it.
+    skipped = [l for l in out.splitlines() if "supported update system" in l and "cannot be found" in l]
+    lines = [l for l in out.splitlines() if l not in skipped]
+    if skipped:
+        lines.insert(0, f"({len(skipped)} GitHub mods skipped by packwiz - they are checked by this tool, see above)")
+    if lines:
+        log("\n".join("      " + line for line in lines))
     if check and p.returncode != 0:
         die(f"packwiz {' '.join(args)} failed")
     return p
@@ -553,9 +559,12 @@ def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
     if only and not sel:
         die(f"no mods match {', '.join(only)} (use the id/name from mods.toml)")
     log("GitHub mods:")
-    for e in sel:
-        if e.source == "github":
-            apply_github(e, settings, bump, dry, changes)
+    n_before = len(changes)
+    gh_sel = [e for e in sel if e.source == "github"]
+    for e in gh_sel:
+        apply_github(e, settings, bump, dry, changes)
+    if bump and len(changes) == n_before:
+        log(f"  all {len(gh_sel)} up to date")
     log("CurseForge / Modrinth mods:")
     for e in sel:
         if e.source != "github":

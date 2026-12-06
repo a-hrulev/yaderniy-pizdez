@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 — Updates: newest versions for all mods / Обновления: новейшие версии всех модов
+- GTNH-org mods no longer wait for the stable GT:NH release (2.9.2): `gtnh_channel = "latest"`, like every other mod
+  (~30 of them, e.g. Angelica, Hodgepodge, NEI, AE2, Et Futurum, OpenComputers, Railcraft, had newer releases).
+  lwjgl3ify stays pinned at 3.1.0.
+- Update log: packwiz's "A supported update system … cannot be found" lines (GitHub mods, checked by our tool) are
+  summarised in one line; "all N up to date" when no GitHub mod changed.
+- / Моды GTNH теперь тоже обновляются до новейших версий; лог обновления понятнее.
+
 ## 2026-12-04 — Mob cap, quick checklist / Лимит мобов, быстрый чек-лист
 - ESM `Pathing Cap` 16 → unlimited (-1): every mob that senses you may hunt you, not just 16.
 - README: why a night can still be easy (warm-up week, villages, mobs approach from one side).
