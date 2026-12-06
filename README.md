@@ -127,17 +127,19 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 Generating RTG + HBM terrain while you explore is the main cause of server lag. Generate it in advance, once, right after
 the first start — from the panel **console** (no `/`; in game you need `op` and the `/`):
 ```
-pregen gen startradius square 0 0 b2000     # everything within 2000 blocks of 0,0 (spawn is always near it; b = blocks, without b = chunks)
+pregen start gen radius world SQUARE 0 0 125   # 125 chunks (= 2000 blocks) around 0,0; spawn is always near it
 pregen stop          # pause      pregen continue   # resume (also after a restart)      pregen clear   # cancel the task
-pregen help startradius                         # all options
 ```
+Form: `pregen start gen radius <task name> <SQUARE|CIRCLE> <x> <z> <radius> [dimension]`. **Everything is in chunks**
+(blocks ÷ 16), there is no `help`. This is the new syntax of Chunk Pregenerator 4.x; the old `pregen gen startradius …`
+from guides on the internet doesn't work (*"Command … doesn't exist"*).
 - **Nobody online** while it runs: it uses all CPU. The console shows progress; it finishes on its own.
-- **Size:** b2000 ≈ 63 000 chunks — roughly 1–2 h on the free plan and ~0.5–1 GB of disk (estimates; 10 GB total
-  with mods and backups). Start there and extend later (e.g. `b3000`); already generated chunks are not generated again.
+- **Size:** radius 125 ≈ 63 000 chunks — roughly 1–2 h on the free plan and ~0.5–1 GB of disk (estimates; 10 GB total
+  with mods and backups). Start there and extend later (e.g. radius `190` ≈ 3000 blocks); already generated chunks are not generated again.
   Bigger isn't better: a huge world only fills the disk and makes backups slow.
-- **Why b2000:** with `view-distance=24` each player loads 24 chunks (384 blocks) around them, so you can roam ~1600
+- **Why 2000 blocks:** with `view-distance=24` each player loads 24 chunks (384 blocks) around them, so you can roam ~1600
   blocks from spawn without the server generating anything.
-- **Nether** (optional, smaller): `pregen gen startradius square 0 0 b500 -1`.
+- **Nether** (optional, smaller): `pregen start gen radius nether SQUARE 0 0 32 -1` (≈ 500 blocks).
 - **Backup** in *Backups* first; **restart** the server afterwards (frees memory). If it stops (free-plan renewal,
   crash), start the server and type `pregen continue`.
 - `Invalid subcommand 'gen'! Available subcommands: help, stop, start and progress` = ServerUtilities' own, simpler
@@ -318,17 +320,19 @@ instance & server zips*, then re-import the Prism zip (copy `saves/` and `option
 Генерация RTG + HBM во время исследования — главная причина лагов сервера. Сгенерируйте мир заранее, один раз, сразу
 после первого запуска — в **консоли** панели (без `/`; в игре нужны `op` и `/`):
 ```
-pregen gen startradius square 0 0 b2000     # всё в радиусе 2000 блоков от 0,0 (спавн всегда рядом; b = блоки, без b = чанки)
+pregen start gen radius world SQUARE 0 0 125   # 125 чанков (= 2000 блоков) вокруг 0,0; спавн всегда рядом
 pregen stop          # пауза      pregen continue   # продолжить (и после перезапуска)      pregen clear   # отменить задачу
-pregen help startradius                         # все параметры
 ```
+Формат: `pregen start gen radius <имя задачи> <SQUARE|CIRCLE> <x> <z> <радиус> [измерение]`. **Всё в чанках**
+(блоки ÷ 16), `help` нет. Это новый синтаксис Chunk Pregenerator 4.x; старый `pregen gen startradius …` из гайдов в
+интернете не работает (*«Command … doesn't exist»*).
 - Пока идёт генерация, **никого на сервере**: она занимает весь процессор. Прогресс виден в консоли, закончит сама.
-- **Размер:** b2000 ≈ 63 000 чанков — примерно 1–2 ч на бесплатном тарифе и ~0,5–1 ГБ диска (оценка; всего 10 ГБ вместе
-  с модами и бэкапами). Начните с этого, потом можно расширить (например `b3000`); уже готовые чанки заново не генерируются.
+- **Размер:** радиус 125 ≈ 63 000 чанков — примерно 1–2 ч на бесплатном тарифе и ~0,5–1 ГБ диска (оценка; всего 10 ГБ вместе
+  с модами и бэкапами). Начните с этого, потом можно расширить (например радиус `190` ≈ 3000 блоков); уже готовые чанки заново не генерируются.
   Больше — не лучше: огромный мир только забивает диск и замедляет бэкапы.
-- **Почему b2000:** при `view-distance=24` вокруг игрока загружено 24 чанка (384 блока), значит можно отходить от спавна
+- **Почему 2000 блоков:** при `view-distance=24` вокруг игрока загружено 24 чанка (384 блока), значит можно отходить от спавна
   на ~1600 блоков, и сервер ничего не генерирует.
-- **Незер** (по желанию, меньше): `pregen gen startradius square 0 0 b500 -1`.
+- **Незер** (по желанию, меньше): `pregen start gen radius nether SQUARE 0 0 32 -1` (≈ 500 блоков).
 - Сначала **бэкап** во вкладке *Backups*; после — **перезапуск** сервера (освобождает память). Если сервер остановился
   (продление бесплатного тарифа, вылет) — запустите его и введите `pregen continue`.
 - `Invalid subcommand 'gen'! Available subcommands: help, stop, start and progress` — ответил упрощённый `/pregen` из
