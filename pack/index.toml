@@ -86,6 +86,10 @@ file = "config/lwjgl3ify.cfg"
 hash = "c809fa771919653dfa868d5b01b6ed3fb64288d053b7a0dd669b559a6a37f7c1"
 
 [[files]]
+file = "config/pregen/base.cfg"
+hash = "30e2e05f9c533e469f78fafeb1e225b62635af63ce4142b0a30296238f21f92b"
+
+[[files]]
 file = "java9args.txt"
 hash = "4323ca4203c84371d4fe1698dad306f81858be97bfe6da2606e7fd1b81749c9d"
 
