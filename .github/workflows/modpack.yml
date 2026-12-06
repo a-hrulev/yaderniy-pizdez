@@ -177,6 +177,14 @@ jobs:
             m=$(wc -l < server.log)
             echo "pregen stop" > console; sleep 8
             tail -n +$((m+1)) server.log | grep -q 'No Task to Stop' || { echo "::error::/pregen is not Chunk Pregenerator's"; tail -n 20 server.log; exit 1; }
+            # TEMP probe
+            m=$(wc -l < server.log)
+            for c in "pregen timePerTick" "pregen priority" "pregen start gen radius YP1 SQUARE 0 0 10"; do echo "$c" > console; sleep 8; done
+            sleep 60
+            tail -n +$((m+1)) server.log | grep -v 'STDOUT\|dsurround\|ServerThreadLongHashMap\|^\s*at \|Throwable' | cut -c1-200 | tail -n 40 > /tmp/srv/d1.txt
+            grep -v '^\s*#\|^\s*$' config/pregen/base.cfg | cut -c1-150 | head -n 80 > /tmp/srv/d2.txt
+            grep -B4 '^\s*[A-Z]:.*\(time\|Time\|thread\|Thread\|priority\|Priority\|chunk\|Chunk\)' config/pregen/base.cfg | cut -c1-200 | head -c 3800 > /tmp/srv/d3.txt
+            for d in d1 d2 d3; do echo "::notice title=probe $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | awk 'BEGIN{ORS="%0A"} {print}')"; done
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
