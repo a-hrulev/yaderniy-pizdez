@@ -179,8 +179,10 @@ lwjgl3ify server on Java 25 with the whole pack** → only then commits `pack/` 
 [`CHANGELOG.md`](CHANGELOG.md). If it fails, nothing reaches players. Client-only mods can't be boot-tested in CI —
 that's what the test instance is for.
 
-GTNH-org mods follow the newest **stable GT:NH release** (`gtnh_channel = "latest"` = bleeding edge); everything else
-takes the highest non-prerelease version. CurseForge dependencies are **not** auto-added — list them in `mods.toml`.
+Every mod takes its newest release (no pre-releases), GTNH-org mods included (`gtnh_channel = "latest"`; set
+`"gtnh-stable"` to hold them at the versions of the newest stable GT:NH release instead). Pinned mods (`version = …`,
+e.g. lwjgl3ify) stay put. In the log, packwiz's "A supported update system … cannot be found" only means "GitHub mod,
+not mine" — the tool checks those itself. CurseForge dependencies are **not** auto-added — list them in `mods.toml`.
 Local use (optional): `python tools/pack.py sync|update|check|list|lookup` (Python 3.11+, [packwiz](https://github.com/packwiz/packwiz) on PATH).
 
 **When lwjgl3ify changes version** (pinned: the Prism instance carries matching library patches): run *Actions → Build
@@ -363,6 +365,10 @@ echo eula=true > eula.txt
 сервер Forge + lwjgl3ify на Java 25 со всей сборкой** → только потом коммитит
 `pack/` и [`CHANGELOG.md`](CHANGELOG.md). При ошибке до игроков ничего не доходит. Клиентские моды в CI проверить
 нельзя — для этого тестовая сборка.
+
+Каждый мод берёт свою новейшую версию (без пре-релизов), включая моды GTNH (`gtnh_channel = "latest"`; `"gtnh-stable"` —
+держать их на версиях последнего стабильного GT:NH). Закреплённые моды (`version = …`, например lwjgl3ify) не меняются.
+Строки packwiz «A supported update system … cannot be found» в логе означают лишь «это мод с GitHub» — их проверяет сам скрипт.
 
 **Когда меняется версия lwjgl3ify** (она закреплена: сборка Prism содержит патчи библиотек под неё): *Actions → Build
 instance & server zips*, затем заново импортируйте zip в Prism (перенесите `saves/` и `options.txt`).

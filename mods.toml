@@ -22,11 +22,11 @@
 
 [settings]
 # How mods from the GTNewHorizons / GTNH-Museum GitHub orgs pick a version:
-#   "gtnh-stable" -> exact version shipped in the newest *stable* GT:NH release
-#                    (all GTNH mods tested together; recommended)
-#   "latest"      -> newest GitHub release (bleeding edge, may need newer GTNHLib etc.)
+#   "latest"      -> newest GitHub release, like every other mod (what we use: test it on the test channel first)
+#   "gtnh-stable" -> exact version shipped in the newest *stable* GT:NH release (all GTNH mods tested together,
+#                    but often months behind)
 # Everything else always uses "latest" (highest version number, never pre-releases).
-gtnh_channel = "gtnh-stable"
+gtnh_channel = "latest"
 
 # Pause switch. true = `update` (manual "update all" and the weekly scheduled run) does nothing;
 # `sync` (applying edits to this file) and updating named mods still work.
