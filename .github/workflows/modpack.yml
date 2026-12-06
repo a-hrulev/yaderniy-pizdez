@@ -173,6 +173,15 @@ jobs:
             sleep 5
           done
           if grep -q 'Done (' server.log; then
+            # TEMP diagnostics: is Chunk Pregenerator's /pregen registered?
+            echo "pregen help" > console; sleep 15
+            {
+              echo "== server.log after 'pregen help'"; grep -n -A8 'pregen' server.log | tail -n 25
+              echo "== fml log pregen/carbon"; grep -i -n 'pregen\|carbon' logs/fml-server-latest.log | grep -v 'Loading\|Found' | head -n 40
+              echo "== jars containing \"doesn't exist\""; for j in mods/*.jar; do unzip -p "$j" 2>/dev/null | grep -aq "doesn't exist" && echo "$j"; done
+              echo "== pregen jar classes"; unzip -l mods/Chunk-Pregenerator*.jar | grep -i 'command\|mcmod' | head -n 20
+            } > /tmp/srv/pregen.txt 2>&1 || true
+            echo "::notice title=pregen diag::$(sed 's/%/%25/g' /tmp/srv/pregen.txt | awk 'BEGIN{ORS="%0A"} {print}')"
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
