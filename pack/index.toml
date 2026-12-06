@@ -91,7 +91,11 @@ hash = "54255f3d4d2d2a0d764819e3d2bc721ebbbe29fd1073a0e442b96f19f802a62a"
 
 [[files]]
 file = "java9args.txt"
-hash = "4323ca4203c84371d4fe1698dad306f81858be97bfe6da2606e7fd1b81749c9d"
+hash = "54d9dadebc32bb2b78e2fb9a7c1d5d9596cb1cf9a36139c352e85e4f24c7cc33"
+
+[[files]]
+file = "log4j2-server.xml"
+hash = "ebd24e89108ba1f01c415d32db2af669e4cf5c57025f97f9cd476c63b2ddae3b"
 
 [[files]]
 file = "lwjgl3ify-forgepatches.pw.toml"

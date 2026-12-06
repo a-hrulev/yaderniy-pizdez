@@ -177,12 +177,16 @@ jobs:
             m=$(wc -l < server.log)
             echo "pregen stop" > console; sleep 8
             tail -n +$((m+1)) server.log | grep -q 'No Task to Stop' || { echo "::error::/pregen is not Chunk Pregenerator's"; tail -n 20 server.log; exit 1; }
-            # TEMP probe: log4j
-            ( find . -iname '*log4j*' | grep -v '^./world' | head -n 20; for j in forge-*-universal.jar lwjgl3ify-forgepatches*.jar *.jar; do unzip -l "$j" 2>/dev/null | grep -i 'log4j2.*\.xml\|log4j-provider\|Log4j-config' | sed "s#^#$j: #"; done | head -n 20 ) > /tmp/srv/d1.txt 2>&1 || true
-            ( unzip -p forge-*-universal.jar log4j2.xml; ) > /tmp/srv/d2.txt 2>&1 || true
+            # pregen a spot (seed 12345) with an HBM structure whose stale tile entities spam "isn't a logic block" every
+            # tick: log4j2-server.xml must filter that line while normal logging keeps working
+            m=$(wc -l < server.log)
+            echo "pregen start gen radius YPHbm SQUARE 300 300 6" > console
+            for i in $(seq 1 40); do tail -n +$((m+1)) server.log | grep -q 'All Tasks Completed' && break; sleep 5; done
+            sleep 10
+            tail -n +$((m+1)) server.log | grep -q 'Pregeneration Finished' || { echo "::error::pregen output missing from the console log"; exit 1; }
+            ! grep -q "isn't a logic block" server.log logs/latest.log logs/fml-server-latest.log || { echo "::error::HBM 'isn't a logic block' spam not filtered"; exit 1; }
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
-            for d in d1 d2; do echo "::notice title=probe $d::$(sed 's/%/%25/g' /tmp/srv/$d.txt | head -c 3800 | awk 'BEGIN{ORS="%0A"} {print}')"; done
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
             grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
