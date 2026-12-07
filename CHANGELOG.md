@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — update
+
+- Hodgepodge: `hodgepodge-2.8.20.jar` → `hodgepodge-2.8.21.jar`
+- Angelica: `angelica-2.2.50.jar` → `angelica-2.2.51.jar`
+- Carbon Config: `CarbonConfig-1.7.10-2.0.2.1.jar` → `CarbonConfig-1.7.10-2.0.3.jar`
+
 ## 2026-12-06 — Fix: pregen command in README
 
 - Chunk Pregenerator 4.x on 1.7.10 uses the new syntax: `pregen start gen radius world SQUARE 0 0 125` (chunks); the

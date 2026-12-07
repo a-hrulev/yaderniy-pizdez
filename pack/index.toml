@@ -110,7 +110,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "ebe0eecfca4a3599bbf7eb9f150394968dfa68d7b7e2e7f6f0d472d05806cd8d"
+hash = "7d5db53c53cab71e48f910bc2b07fac26ccf6ee0a30272c65d7404b021e15695"
 metafile = true
 
 [[files]]
@@ -155,7 +155,7 @@ metafile = true
 
 [[files]]
 file = "mods/carbon-config.pw.toml"
-hash = "2b28afd24eea563dde28e1d30aaaa3a06f1a3a4187f78743b372d766fa6e9730"
+hash = "59491fffb6f3797897d8e4f2cddc70b704f18a33c3048372b991640d81e32ec7"
 metafile = true
 
 [[files]]
@@ -260,7 +260,7 @@ metafile = true
 
 [[files]]
 file = "mods/hodgepodge.pw.toml"
-hash = "f219f088da37612d6fb344355386cc60fd29471b83db8c77802528b1540e0e2d"
+hash = "4fa409a308d0e3b3799751dd9082b7163df442235efbcfdb55c09b4357e6b5c1"
 metafile = true
 
 [[files]]

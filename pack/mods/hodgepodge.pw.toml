@@ -1,8 +1,8 @@
 name = "Hodgepodge"
-filename = "hodgepodge-2.8.20.jar"
+filename = "hodgepodge-2.8.21.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.20/hodgepodge-2.8.20.jar"
+url = "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.21/hodgepodge-2.8.21.jar"
 hash-format = "sha256"
-hash = "d62f6f8a22076cb7ef4ac0cc4665a32441615a2091a837e43f3b24c0330c77c5"
+hash = "ca9e13fa5a82bc6b7ee9bdc80a4bdfabc43fff9ecdb6f374ee838f1a1033dbc8"

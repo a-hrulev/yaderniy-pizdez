@@ -1,13 +1,13 @@
 name = "Carbon Config"
-filename = "CarbonConfig-1.7.10-2.0.2.1.jar"
+filename = "CarbonConfig-1.7.10-2.0.3.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "bbbe2f44e1eb6ff93b0be0d7beecb9ead814c046"
+hash = "493bad0c8f5a42a3933605f7921cc0ea281f77c7"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8411832
+file-id = 10065715
 project-id = 898104
