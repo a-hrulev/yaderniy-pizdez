@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 — sync
+
+- **added** AE2 Fluid Crafting Rework → `ae2fc-1.6.3-gtnh.jar`
+- **removed** ExtraCells 2 (`ExtraCells-2.5.35.jar`)
+
 ## 2026-12-11 — Pack 1.1.0: mob warm-up month, auto-pregen, auto-updates
 
 - **Mobs in two phases.** Days 1–31: easy warm-up, almost vanilla (vanilla spawns, mobs must see you, no TNT zombies or
