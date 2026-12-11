@@ -158,6 +158,9 @@ jobs:
           cp "$GITHUB_WORKSPACE/server/server-defaults.properties" "$GITHUB_WORKSPACE/server/whitelist.txt" /tmp/launcher/
           "$JAVA_HOME_25_X64/bin/jar" --create --file /tmp/server.jar --main-class yp.Launcher -C /tmp/launcher .
           mkdir -p /tmp/setup && (cd /tmp/setup && cp /tmp/server.jar . && "$JAVA_HOME_25_X64/bin/java" -jar server.jar --setup-only && ls forge-*-universal.jar minecraft_server.1.7.10.jar packwiz-installer-bootstrap.jar)
+          # new world without a seed of its own -> the pack's seed (the boot test below checks that an own seed is kept)
+          (cd /tmp/setup && "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare && grep -qx 'level-seed=4826673760895057785' server.properties) \
+            || { echo "::error::pack seed not applied to a new world"; cat /tmp/setup/server.properties; exit 1; }
           J8=$(cd /tmp/setup && "$JAVA_HOME_8_X64/bin/java" -jar server.jar 2>&1 || true)
           echo "$J8" | grep -q 'needs Java 21 or 25' || { echo "::error::launcher did not reject Java 8: $J8"; exit 1; }
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
@@ -166,7 +169,7 @@ jobs:
           # autoPregen: a tiny area instead of the real 125/32 chunks (the launcher sends it after "Done", new world only)
           printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\nautoPregen=pregen start gen radius YPAuto SQUARE 0 0 3\n' > launcher.properties
           echo "eula=true" > eula.txt
-          printf 'online-mode=true\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must apply server-defaults.properties
+          printf 'online-mode=true\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must apply server-defaults.properties, but keep this own seed
           mkfifo console; sleep infinity > console &
           # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
           "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &

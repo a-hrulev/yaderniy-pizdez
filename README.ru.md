@@ -116,7 +116,10 @@
 - **Настройки сервера сборки** ([server-defaults.properties](server/server-defaults.properties)) записываются в `server.properties`
   для **нового мира**: RTG, сложность hard (`difficulty=3`), полёт разрешён, 2 игрока, наш motd, `online-mode=false` (могут
   зайти друзья без лицензии), `white-list=true`, `view-distance=24` (больше ванильных 20: лаунчер включает на сервере
-  ArchaicFix `raiseMaxRenderDistance`). После первого запуска `server.properties` ваш (*Files*). `server-port` не меняйте.
+  ArchaicFix `raiseMaxRenderDistance`), сид `4826673760895057785`. После первого запуска `server.properties` ваш (*Files*).
+  `server-port` не меняйте. **Packwiz `server.properties` никогда не трогает.**
+- **Свой сид:** впишите `level-seed=<число>` в `server.properties` **до создания мира** — лаунчер оставляет непустой сид и
+  ставит сид сборки, только если поле пустое. Мир уже создан? Stop, удалите папку `world`, впишите сид, Start.
 - **Белый список:** [server/whitelist.txt](server/whitelist.txt) (ники точно как в игре, регистр важен) — лаунчер записывает его
   в `whitelist.json` при каждом запуске. Добавляйте игроков туда, а не через `whitelist add` (в offline-режиме он сохраняет не тот UUID).
 - **Необязательный `launcher.properties`** (*Files → New file*, рядом с `server.jar`), по одной настройке в строке:

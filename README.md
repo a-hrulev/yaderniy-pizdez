@@ -116,7 +116,10 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 - **Pack server settings** ([server-defaults.properties](server/server-defaults.properties)), written into `server.properties`
   for a **new world**: RTG, hard (`difficulty=3`), flight allowed, 2 players, our motd, `online-mode=false` (unlicensed
   friends can join), `white-list=true`, `view-distance=24` (above vanilla's 20: the launcher enables ArchaicFix
-  `raiseMaxRenderDistance` on the server). After the first start `server.properties` is yours (*Files*). Don't change `server-port`.
+  `raiseMaxRenderDistance` on the server), seed `4826673760895057785`. After the first start `server.properties` is yours
+  (*Files*). Don't change `server-port`. **Packwiz never touches `server.properties`.**
+- **Own seed:** put `level-seed=<number>` into `server.properties` **before the world is created** — the launcher keeps a
+  non-empty seed and uses the pack's only when it's empty. Already started? Stop, delete the `world` folder, set the seed, start.
 - **Whitelist:** [server/whitelist.txt](server/whitelist.txt) (exact names, case matters) — the launcher writes it into
   `whitelist.json` on every start. Add players there, not with `whitelist add` (in offline mode that stores the wrong UUID).
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:

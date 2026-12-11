@@ -13,7 +13,8 @@ import java.util.zip.ZipInputStream;
  * pick a jar file, not the start command. Started as `java -Xmx<plan memory> -jar server.jar`, it:
  *   1. first start only: downloads the server files (Forge 1.7.10 + lwjgl3ify bootstrap) from the GitHub release,
  *   2. every start: syncs mods/configs with the pack (packwiz, server side),
- *   3. new world only: the pack's server.properties settings (server-defaults.properties: RTG, difficulty, ...),
+ *   3. new world only: the pack's server.properties settings (server-defaults.properties: RTG, difficulty, seed...;
+ *      a level-seed already set in server.properties is kept),
  *   4. pack whitelist (whitelist.txt) with offline-mode uuids, ArchaicFix view-distance cap raised,
  *   5. mobs: easy warm-up configs until the world is 31 in-game days old, then the pack's hardcore/ configs,
  *   6. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through),
@@ -221,6 +222,11 @@ public final class Launcher {
             String key = d.substring(0, d.indexOf('=') + 1);
             int at = -1;
             for (int i = 0; i < lines.size(); i++) if (lines.get(i).startsWith(key)) at = i;
+            // the seed is only a default: a level-seed you already put into server.properties wins
+            if (key.equals("level-seed=") && at >= 0 && lines.get(at).trim().length() > key.length()) {
+                say("New world: using your seed / Новый мир: ваш сид: " + lines.get(at).trim().substring(key.length()));
+                continue;
+            }
             if (at < 0) lines.add(d); else lines.set(at, d);
         }
         writeLines(props, lines);

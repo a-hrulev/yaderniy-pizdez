@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — New worlds: pack seed
+
+- New server worlds use seed `4826673760895057785` (`server/server-defaults.properties`). A `level-seed` already set in
+  `server.properties` before the world exists is kept (packwiz never touches that file). / Новые миры сервера — сид
+  `4826673760895057785`; свой `level-seed`, вписанный до создания мира, сохраняется.
+
 ## 2026-12-11 — update (pack 1.1.1)
 
 - GTNHLib: `gtnhlib-0.12.15.jar` → `gtnhlib-0.12.18.jar`
