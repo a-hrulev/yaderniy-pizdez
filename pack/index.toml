@@ -2,19 +2,23 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "c6c856f53de2a588ff9b1193ad8d64379ed1908574ff20aa1713458d13bb92bd"
+hash = "569fd73794c6fc7955189ac594505bba15b1628bb39df06a6810a4a00333a56a"
+
+[[files]]
+file = "config/OpenComputers.cfg"
+hash = "77e773769198630e2d13e484b896ba790cec5bdaf41e18539fa533e3ef03f727"
 
 [[files]]
 file = "config/SpecialAI.cfg"
-hash = "61076998017fb842daa18997e0a1a405db04b95003ee0c42fdcdc6bd858b2bd2"
+hash = "c3f81247bb0cac260690363ebb58cf1673a21c8ae98df5555ab29e3787be71d6"
 
 [[files]]
 file = "config/ZombieAwareness/Features.cfg"
-hash = "f906b3975a3bf3810c7c05c0291055d58aa5ec619c353cf15f6d8311b3c07fde"
+hash = "d3d5d51df1a4a8bd9fe09c3808fd5fa342405a00086cfa18414a959d23d3c44d"
 
 [[files]]
 file = "config/ZombieAwareness/General.cfg"
-hash = "cc73dc24060e7f1cf713b2f4321fc98df5e9c3c4027101f7d534f85cc9b24ee9"
+hash = "47d267decaec95002362658570da36e64fca4c982da52621bbaed6606961de7b"
 
 [[files]]
 file = "config/ZombieAwareness/PlayerRulesAndLists.cfg"
@@ -74,6 +78,10 @@ file = "config/etfuturum/world.cfg"
 hash = "0a898f77a7bc24f80b94232c241c336c2aad6aabf535454d536831d0a8984066"
 
 [[files]]
+file = "config/falsepatternlib.cfg"
+hash = "e36fe425d30953c0c3b15db31598f5c28a0528a0c70351e5b6ca741181661e07"
+
+[[files]]
 file = "config/hbm.cfg"
 hash = "e8469148eaa63aeb79d0d55894ff5ebd4458886c7129e849cef8ee84d4266c21"
 
@@ -86,12 +94,36 @@ file = "config/lwjgl3ify.cfg"
 hash = "c809fa771919653dfa868d5b01b6ed3fb64288d053b7a0dd669b559a6a37f7c1"
 
 [[files]]
+file = "config/opencomputers/user.recipes"
+hash = "36654cb9ee0e35e9328dd1c65de76c97c0edbd6362b3aab9c5dbeb22567d1a1d"
+
+[[files]]
 file = "config/pregen/base.cfg"
 hash = "54255f3d4d2d2a0d764819e3d2bc721ebbbe29fd1073a0e442b96f19f802a62a"
 
 [[files]]
+file = "hardcore/config/ESM.cfg"
+hash = "2e130fc940bd1e4d563f8af4fbcb1679b9e68e202302cf745b8747a41709b6b9"
+
+[[files]]
+file = "hardcore/config/SpecialAI.cfg"
+hash = "73d03361efc00161092e53b803d018a5d7b9683514a7f35e51951128b13587c4"
+
+[[files]]
+file = "hardcore/config/ZombieAwareness/Features.cfg"
+hash = "7708b239932a36401d1bfece6eed740fd29a836fa65514c343aeef73348283d4"
+
+[[files]]
+file = "hardcore/config/ZombieAwareness/General.cfg"
+hash = "a2be4a18da9d83d933dd01adf78c87a86e230ac5802658aa0300a6896fdbddc0"
+
+[[files]]
 file = "java9args.txt"
-hash = "4323ca4203c84371d4fe1698dad306f81858be97bfe6da2606e7fd1b81749c9d"
+hash = "54d9dadebc32bb2b78e2fb9a7c1d5d9596cb1cf9a36139c352e85e4f24c7cc33"
+
+[[files]]
+file = "log4j2-server.xml"
+hash = "1f930993488cb1fece2339b54cceea569f74d1ac72f2150aa46f4766a76c9965"
 
 [[files]]
 file = "lwjgl3ify-forgepatches.pw.toml"
@@ -100,7 +132,12 @@ metafile = true
 
 [[files]]
 file = "mods/ae2.pw.toml"
-hash = "80e6c522f1abe19661c98e1909e1ca36f06257bf0e41053e8ad3e8af8c294e17"
+hash = "eb62c96261d2e8d5b289c6ecc84e07e841b43a5821c336190a94a424b779d054"
+metafile = true
+
+[[files]]
+file = "mods/ae2fc.pw.toml"
+hash = "dd3271a30445487c0de73f849f142b3a585af4a688b90167ec2fca0f13c4af33"
 metafile = true
 
 [[files]]
@@ -110,7 +147,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "ebe0eecfca4a3599bbf7eb9f150394968dfa68d7b7e2e7f6f0d472d05806cd8d"
+hash = "562802fd5a09c908b6f61494e70f1975fb3ad8d9e11f6d8c1eb2a68b514c6548"
 metafile = true
 
 [[files]]
@@ -155,7 +192,7 @@ metafile = true
 
 [[files]]
 file = "mods/carbon-config.pw.toml"
-hash = "2b28afd24eea563dde28e1d30aaaa3a06f1a3a4187f78743b372d766fa6e9730"
+hash = "59491fffb6f3797897d8e4f2cddc70b704f18a33c3048372b991640d81e32ec7"
 metafile = true
 
 [[files]]
@@ -225,12 +262,7 @@ metafile = true
 
 [[files]]
 file = "mods/etfuturum.pw.toml"
-hash = "906357b8e7fe05a404061b7e27d9c848937c3b8b3ec1f43c7524c8d843d4ce12"
-metafile = true
-
-[[files]]
-file = "mods/extracells2.pw.toml"
-hash = "855a3dfa596bf17d11ed0c48cc1174e2ff79d857877f3c1f18a91c6fa7941962"
+hash = "49256cb66d5ffa368c910df05a88e2800537b7691a56258f16dc4b3fa05c310f"
 metafile = true
 
 [[files]]
@@ -250,7 +282,7 @@ metafile = true
 
 [[files]]
 file = "mods/gtnhlib.pw.toml"
-hash = "62cbcbc07c8f72e35ba54159f4e7628ea9e6a9fcc77d7bba30bbb61f5c82cf9a"
+hash = "910e1fef8a958fa2f8f02cfdd7314c9d729f5b2cf95250b3551e22218aae1b4d"
 metafile = true
 
 [[files]]
@@ -260,7 +292,7 @@ metafile = true
 
 [[files]]
 file = "mods/hodgepodge.pw.toml"
-hash = "f219f088da37612d6fb344355386cc60fd29471b83db8c77802528b1540e0e2d"
+hash = "0930bd8b40e74500bdda4175111bde06f807393434d02543e049c9c04459cf49"
 metafile = true
 
 [[files]]
@@ -315,7 +347,7 @@ metafile = true
 
 [[files]]
 file = "mods/notenoughitems.pw.toml"
-hash = "9abbf8b5093f25c75afd1c3090e2a6b9ab9ab0e69d9b3a1d163b3ce0de627e65"
+hash = "b2c6ccb326080b50d7969722397f64e7e48730461d9584b622323e3bdaee3686"
 metafile = true
 
 [[files]]
@@ -325,7 +357,7 @@ metafile = true
 
 [[files]]
 file = "mods/opencomputers.pw.toml"
-hash = "0285aa94250db7675ce962c9ae9ea97144db0662647e2ee7c239d90cf5acb620"
+hash = "15efe1d85c6cf5a33fb75b0e7dd4654bf44ea9307d9aff657549ddd5a4e8e2a8"
 metafile = true
 
 [[files]]
@@ -365,7 +397,7 @@ metafile = true
 
 [[files]]
 file = "mods/serverutilities.pw.toml"
-hash = "59f09c7148a4c91c54a83b7cb1aa6ee789402e5373f78529097ab45e24fe42ca"
+hash = "e9243c9b2f4b136e02567e15d57ef46e7de772c2878694f6ff57ef61582c833c"
 metafile = true
 
 [[files]]
@@ -429,5 +461,9 @@ hash = "475a442d7ec609d3b260e42d83d972044680be2ad51f13ad4b58fe7705858af4"
 metafile = true
 
 [[files]]
+file = "scripts/yp-lang.zs"
+hash = "4fe948a068fe9762ec9f9ba2ddb695727478775f886b1d8004fbad5e96f718f1"
+
+[[files]]
 file = "serverutilities/serverutilities.cfg"
-hash = "4934ab3ce63541c21b75e95742238478795f1781b93e0f416d2342b317f1be8a"
+hash = "da042c4eb4fb6fb6d42a2ed0f4e175b729552da298656274d7e1e1e51d2ec660"

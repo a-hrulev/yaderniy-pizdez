@@ -101,7 +101,7 @@ jobs:
         run: |
           NOTES=$(printf '%s\n\n%s\n' \
             "**EN:** Prism: Add Instance → Import → YaderniyPizdez-Prism.zip, set the name to *Yaderniy Pizdez*, Java 25. Server: YaderniyPizdez-Server.zip (own PC/VPS) or server.jar (hosting panel, Java 25 image, see README). Mods auto-update on every launch from ${{ steps.v.outputs.pack_url }}. The Test zip follows the test branch (only for trying updates). lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}." \
-            "**RU:** Prism: Добавить экземпляр → Импорт → YaderniyPizdez-Prism.zip, название *Yaderniy Pizdez*, Java 25. Сервер: YaderniyPizdez-Server.zip (свой ПК/VPS) или server.jar (панель хостинга, образ Java 25, см. README). Моды обновляются при каждом запуске из ${{ steps.v.outputs.pack_url }}. Test-zip берёт ветку test (только для проверки обновлений). lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}.")
+            "**RU:** Prism: Добавить экземпляр → Импорт → YaderniyPizdez-Prism.zip, название *Yaderniy Pizdez*, Java 25. Сервер: YaderniyPizdez-Server.zip (свой ПК/VPS) или server.jar (панель хостинга, образ Java 25, см. README.ru.md). Моды обновляются при каждом запуске из ${{ steps.v.outputs.pack_url }}. Test-zip берёт ветку test (только для проверки обновлений). lwjgl3ify ${{ steps.v.outputs.lwjgl3ify }}.")
           if ! gh release view latest >/dev/null 2>&1; then
             gh release create latest --title "Install files" --notes "$NOTES" --target "$GITHUB_SHA"
           else

@@ -146,10 +146,10 @@ github = "GTNH-Museum/ae2stuff"
 note = "CHANGED from CurseForge original (built for official AE2) -> GTNH fork built against GTNH AE2"
 
 [[mod]]
-name = "ExtraCells 2"
-id = "extracells2"
-github = "GTNH-Museum/ExtraCells2"
-note = "archived Aug 2024 (GTNH replaced it with AE2FluidCraft-Rework) - watch for crashes with new AE2"
+name = "AE2 Fluid Crafting Rework"
+id = "ae2fc"
+github = "GTNewHorizons/AE2FluidCraft-Rework"
+note = "fluid storage/terminals/crafting for AE2 - GTNH's maintained replacement for the archived ExtraCells 2"
 
 [[mod]]
 name = "Wireless Crafting Terminal"

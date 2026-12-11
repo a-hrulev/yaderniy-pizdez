@@ -70,3 +70,4 @@ java.sql.rowset/javax.sql.rowset.serial=ALL-UNNAMED
 jdk.dynalink/jdk.dynalink.beans=ALL-UNNAMED
 --add-opens
 jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED,java.naming
+-Dlog4j.configurationFile=log4j2-server.xml

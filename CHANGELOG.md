@@ -1,5 +1,57 @@
 # Changelog
 
+## 2026-12-11 — New worlds: pack seed
+
+- New server worlds use seed `4826673760895057785` (`server/server-defaults.properties`). A `level-seed` already set in
+  `server.properties` before the world exists is kept (packwiz never touches that file). / Новые миры сервера — сид
+  `4826673760895057785`; свой `level-seed`, вписанный до создания мира, сохраняется.
+
+## 2026-12-11 — update (pack 1.1.1)
+
+- GTNHLib: `gtnhlib-0.12.15.jar` → `gtnhlib-0.12.18.jar`
+- Hodgepodge: `hodgepodge-2.8.20.jar` → `hodgepodge-2.8.24.jar`
+- Angelica: `angelica-2.2.50.jar` → `angelica-2.2.52.jar`
+- Applied Energistics 2 Unofficial: `appliedenergistics2-rv3-beta-1107-GTNH.jar` → `appliedenergistics2-rv3-beta-1108-GTNH.jar`
+- OpenComputers: `OpenComputers-1.13.3-GTNH.jar` → `OpenComputers-1.13.4-GTNH.jar`
+- Et Futurum Requiem: `etfuturum-2.7.8-GTNH.jar` → `etfuturum-2.7.9-GTNH.jar`
+- ServerUtilities: `ServerUtilities-2.5.10.jar` → `ServerUtilities-2.5.11.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.28-GTNH.jar` → `NotEnoughItems-2.9.29-GTNH.jar`
+- Carbon Config: `CarbonConfig-1.7.10-2.0.2.1.jar` → `CarbonConfig-1.7.10-2.0.3.jar`
+
+## 2026-12-11 — sync
+
+- **added** AE2 Fluid Crafting Rework → `ae2fc-1.6.3-gtnh.jar`
+- **removed** ExtraCells 2 (`ExtraCells-2.5.35.jar`)
+
+## 2026-12-11 — Pack 1.1.0: mob warm-up month, auto-pregen, auto-updates
+
+- **Mobs in two phases.** Days 1–31: easy warm-up, almost vanilla (vanilla spawns, mobs must see you, no TNT zombies or
+  fire, no light hunting/hordes; occasional digging/breaching). From day 32: the previous hardcore setup (now in
+  `pack/hardcore/config/`). The server launcher switches on a server start by the world's day counter (`mobMode`,
+  `hardcoreDay` in `launcher.properties`). / Мобы: дни 1–31 — лёгкая разминка, почти ванилла; с 32-го — прежний
+  хардкор. Переключает лаунчер сервера при запуске.
+- **Auto-pregen:** on a new world `server.jar` types the pregen commands itself (overworld 125 chunks, nether 32) once
+  the server is up; it pauses while anyone plays and resumes after restarts. / Новый мир предгенерируется сам.
+- **Updates go straight to main** every Monday if the downloads and the server boot test pass (test branch follows);
+  each update raises the pack version (`pack.toml`). / Обновления каждый понедельник сразу в main, если тест прошёл.
+- **ExtraCells 2 (archived) → AE2 Fluid Crafting Rework** (GTNH, maintained). / ExtraCells 2 заменён на AE2FluidCraft-Rework.
+- **Backups (ServerUtilities):** every 2 h instead of 30 min, 6 kept, `backups/` capped at 3 GB (free plan: 10 GB disk).
+  / Бэкапы: каждые 2 ч, 6 штук, не больше 3 ГБ.
+- **Quieter logs:** FalsePatternLib, OpenComputers (Internet Card banner, impossible IC2 recipe, ME upgrade warnings)
+  fixed via shipped configs; AE2 skipped-recipe and RTG crater-biome lines filtered on the server.
+  / Чище логи: безвредные предупреждения убраны конфигами или фильтром на сервере.
+- **README split:** `README.md` (English) and `README.ru.md` (Русский). HBM bug report template:
+  `docs/hbm-logic-block-issue.md`. / README разделён на два файла; шаблон отчёта для HBM.
+
+## 2026-12-07 — Server: HBM "isn't a logic block" log flood hidden
+
+- An HBM bug leaves a stale placeholder tile entity in its trap rooms, which logs `Somehow the block at … isn't a logic
+  block … cancelling!` every tick. The server now starts with `log4j2-server.xml` (Forge's log config + a filter for that
+  line, via `java9args.txt`); CI pregenerates an affected spot and checks. / Баг HBM спамил в лог каждый тик — строка
+  теперь отфильтрована на сервере (`log4j2-server.xml`); CI проверяет.
+- HBM's invisible trap block had no name (`tile.logic_block_invis.name`): `scripts/yp-lang.zs` (CraftTweaker) names it
+  *Dungeon Action Block (invisible)* / *Блок действия подземелья (невидимый)*.
+
 ## 2026-12-06 — Fix: pregen command in README
 
 - Chunk Pregenerator 4.x on 1.7.10 uses the new syntax: `pregen start gen radius world SQUARE 0 0 125` (chunks); the

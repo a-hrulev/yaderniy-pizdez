@@ -39,7 +39,8 @@ About 20 minutes. Use it after any change, or when something feels wrong. Go fro
 - [ ] HBM, far from anything you care about: detonate a small nuke (e.g. Fat Man launcher). The mushroom cloud stays
       visible while you turn around; blocks break within seconds; chunks re-render.
 
-**Mobs** (same world, at night. Natural nights are weaker during the warm-up week, so use spawn eggs)
+**Mobs** — hardcore mode (from day 32). Singleplayer always runs the easy warm-up, so test on a server **copy** with
+`mobMode=hard` in `launcher.properties` (see section 2), at night, with spawn eggs:
 - [ ] Build a small **wooden** hut with a glass window, a door and a torch inside. Stand inside. Place 3 zombie and
       2 creeper spawn eggs ~10 blocks away, then `/gamemode 0`.
 - [ ] Zombies break the door and dig through wood/glass. A creeper that can't see you blows a hole in the wall, and the
@@ -100,7 +101,8 @@ CI уже проверил, что все файлы скачиваются и �
 - [ ] HBM, подальше от всего ценного: взорвите маленькую ядерную бомбу (например, из ручного Fat Man). Гриб не
       пропадает, когда вы поворачиваетесь; блоки ломаются за секунды; чанки перерисовываются.
 
-**Мобы** (тот же мир, ночью. В первую неделю естественные ночи слабее, поэтому используйте яйца призыва)
+**Мобы** — режим хардкора (с 32-го дня). Одиночная игра всегда в лёгкой разминке, поэтому проверяйте на **копии**
+сервера с `mobMode=hard` в `launcher.properties` (см. раздел 2), ночью, с яйцами призыва:
 - [ ] Постройте маленькую **деревянную** хижину со стеклянным окном, дверью и факелом внутри. Встаньте внутри.
       Поставьте 3 яйца зомби и 2 яйца крипера в ~10 блоках, затем `/gamemode 0`.
 - [ ] Зомби ломают дверь и прокапывают дерево/стекло. Крипер, который вас не видит, взрывает стену, взрыв поджигает.

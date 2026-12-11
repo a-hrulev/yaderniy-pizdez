@@ -1,0 +1,12 @@
+# OpenComputers recipes - shipped by the pack (OC's default set, two items switched off to stop log errors).
+# To disable a recipe, assign false (hidden from NEI) or true (kept in NEI, not craftable).
+
+include file("default.recipes")
+
+# Needs IndustrialCraft 2's RTG pellet - IC2 isn't in the pack, so it could never be crafted (and logged an ERROR).
+ritegUpgrade = false
+
+# OC's AE2 upgrades have no recipe in OC's default set (GTNH adds them via GregTech). Kept visible in NEI.
+me_upgrade1 = true
+me_upgrade2 = true
+me_upgrade3 = true
