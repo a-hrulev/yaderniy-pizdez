@@ -5,8 +5,9 @@ name: Modpack
 #                                                        (target = main: straight to players instead)
 # Actions -> Modpack -> Run workflow -> promote       -> copy the tested `test` branch to main
 # Actions -> Modpack -> Run workflow -> check         -> only list available updates
-# Every Monday 04:00 UTC the same "update -> test" runs by itself, unless mods.toml has
-# [settings] frozen = true.
+# Every Monday 04:00 UTC "update" runs by itself and goes STRAIGHT TO MAIN (auto-promote) if every file
+# downloads and the server boot test passes; the test branch is then reset to the same commit.
+# Pause it with [settings] frozen = true in mods.toml. Each update raises the pack version (pack.toml, 1.1.0 -> 1.1.1).
 #
 # Nothing is committed unless every file downloads with a valid hash AND a real
 # Forge server boots with the new mod set. Players only ever see a tested pack.
@@ -51,7 +52,7 @@ concurrency:
 
 env:
   ACTION: ${{ inputs.action || (github.event_name == 'schedule' && 'update') || 'sync' }}
-  TARGET: ${{ inputs.target || 'test' }}
+  TARGET: ${{ inputs.target || (github.event_name == 'schedule' && 'main') || 'test' }}
   PACKWIZ_COMMIT: 170b22d785959dda5876b54b7f16e1b807a57fb6 # packwiz main, 2026-10-14
   FORGE: 1.7.10-10.13.4.1614-1.7.10
 
@@ -140,6 +141,8 @@ jobs:
           grep -qF "\"$RP\"" config/defaultoptions.txt || { echo "::error::config/defaultoptions.txt must name resourcepacks/$RP"; exit 1; }
           if ls mods | grep -qiE '^(beddium|falsetweaks|smoothfont|optifine|neodymium|fastcraft|entityculling)'; then echo "::error::a renderer/culler that conflicts with Angelica is in the pack"; exit 1; fi
           if ls mods | grep -qi '^inventorytweaks'; then echo "::error::Inventory Tweaks conflicts with InventoryBogoSorter"; exit 1; fi
+          if ls mods | grep -qi '^extracells'; then echo "::error::ExtraCells 2 was replaced by AE2FluidCraft-Rework (both add AE2 fluid storage)"; exit 1; fi
+          [ -f hardcore/config/ESM.cfg ] || { echo "::error::hardcore/ configs (mobs from day 32) not installed"; exit 1; }
           echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
           ( ls mods; ls resourcepacks; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
@@ -160,7 +163,8 @@ jobs:
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
           cp /tmp/bootstrap.jar packwiz-installer-bootstrap.jar
           cp /tmp/server.jar server.jar
-          printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\n' > launcher.properties
+          # autoPregen: a tiny area instead of the real 125/32 chunks (the launcher sends it after "Done", new world only)
+          printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\nautoPregen=pregen start gen radius YPAuto SQUARE 0 0 3\n' > launcher.properties
           echo "eula=true" > eula.txt
           printf 'online-mode=true\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must apply server-defaults.properties
           mkfifo console; sleep infinity > console &
@@ -173,6 +177,13 @@ jobs:
             sleep 5
           done
           if grep -q 'Done (' server.log; then
+            # new world: the launcher typed the autoPregen command; it must finish and clear the marker file
+            for i in $(seq 1 40); do grep -q 'Auto-pregen finished' server.log && break; sleep 3; done
+            grep -q '\[launcher\] > pregen start gen radius YPAuto' server.log && grep -q 'Auto-pregen finished' server.log && [ ! -f yp-pregen.todo ] \
+              || { echo "::error::automatic pregen of the new world did not run/finish"; grep -E 'launcher|pregen|Task' server.log | tail -n 30; exit 1; }
+            # mobs: a new world starts in the easy warm-up mode
+            grep -q 'Mobs: easy warm-up, world day 1 of 31' server.log && grep -q 'B:"Xray Mobs"=false' config/ESM.cfg && grep -q 'B:break_lights=false' config/SpecialAI.cfg \
+              || { echo "::error::new world is not in the easy mob warm-up"; grep 'Mobs:' server.log; exit 1; }
             # /pregen must be Chunk Pregenerator's (ServerUtilities has a /pregen of its own; turned off in serverutilities.cfg)
             m=$(wc -l < server.log)
             echo "pregen stop" > console; sleep 8
@@ -189,6 +200,22 @@ jobs:
             grep -q 'Setting localization for the key: tile.logic_block_invis.name' logs/minetweaker.log && ! grep -qi 'error' logs/minetweaker.log || { echo "::error::scripts/yp-lang.zs did not run cleanly"; cat logs/minetweaker.log; exit 1; }
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
+            # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
+            for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' 'Duplicate tweaker class' \
+                     'for enum configuration field' 'Internet Card address filtering' "recipe for 'ritegUpgrade'" "No recipe for 'me_upgrade"; do
+              ! grep -qF "$w" logs/fml-server-latest.log || { echo "::error::log still shows: $w"; grep -F "$w" logs/fml-server-latest.log | head -3; exit 1; }
+            done
+            grep -q 'ae2fc' logs/fml-server-latest.log || { echo "::error::AE2FluidCraft-Rework did not load"; exit 1; }
+            # mobs: from day 32 the launcher copies hardcore/ over config/ (simulated with hardcoreDay=0 on this day-1 world)
+            printf 'hardcoreDay=0\n' >> launcher.properties
+            "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare.log
+            grep -q 'Mobs: HARDCORE (world day 1,' prepare.log && grep -q 'B:"Xray Mobs"=true' config/ESM.cfg && grep -q 'B:break_lights=true' config/SpecialAI.cfg \
+              && grep -q 'B:wanderingHordes=true' config/ZombieAwareness/Features.cfg || { echo "::error::hardcore mob configs were not applied"; exit 1; }
+            sed -i '/^hardcoreDay=/d' launcher.properties
+            # ... and a world in the warm-up again (e.g. new world) gets the warm-up files back from the pack
+            "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare2.log
+            grep -q 'warm-up configs restored from the pack (4 files)' prepare2.log && grep -q 'B:"Xray Mobs"=false' config/ESM.cfg && [ ! -f yp-mobmode.txt ] \
+              || { echo "::error::warm-up mob configs were not restored"; cat prepare2.log; exit 1; }
             grep -E 'Done \(|Forge Mod Loader has successfully loaded' server.log >> "$GITHUB_STEP_SUMMARY" || true
             # shipped configs must survive the mods' own load+save (a parse error makes Forge reset the file)
             grep -qE 'B:"?X528_enable528ExplosiveEnergistics"?=false' config/hbm.cfg || { echo "::error::config/hbm.cfg was not applied by HBM"; exit 1; }
@@ -206,6 +233,8 @@ jobs:
             grep -q 'B:raiseMaxRenderDistance=true' config/archaicfix.cfg || { echo "::error::archaicfix raiseMaxRenderDistance not set"; exit 1; }
             # ServerUtilities' /pregen must stay off, else it hides Chunk Pregenerator's /pregen
             grep -q 'B:pregen=false' serverutilities/serverutilities.cfg || { echo "::error::serverutilities.cfg: pregen not false"; cat serverutilities/serverutilities.cfg; exit 1; }
+            grep -q 'S:backup_timer=2h' serverutilities/serverutilities.cfg && grep -q 'I:backups_to_keep=6' serverutilities/serverutilities.cfg && grep -q 'I:max_folder_size=3' serverutilities/serverutilities.cfg \
+              || { echo "::error::serverutilities.cfg: backup settings not applied"; grep -A30 '^backups' serverutilities/serverutilities.cfg; exit 1; }
           else
             kill $PID 2>/dev/null || true
             echo "::error::Server did not start"
@@ -255,3 +284,8 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "pack: ${ACTION}" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [ "$ACTION" = update ] && [ "$GITHUB_REF_NAME" = "${{ github.event.repository.default_branch }}" ]; then
+            # auto-promote / update straight to main: the test instance follows main again
+            git push -f origin HEAD:refs/heads/test
+            echo "Updated main (pack $(sed -n 's/^version = \"\(.*\)\"/\1/p' pack/pack.toml)); test branch reset to it." >> "$GITHUB_STEP_SUMMARY"
+          fi

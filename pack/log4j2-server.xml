@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Server logging = Forge 1.7.10's own log4j2.xml + one filter (loaded via -Dlog4j.configurationFile in java9args.txt).
-     The filter drops HBM's "Somehow the block at ... isn't a logic block ... cancelling!" warning: an HBM bug leaves a
-     stale structure tile entity behind that repeats it every tick, flooding the console and logs (it is otherwise harmless). -->
+<!-- Server logging = Forge 1.7.10's own log4j2.xml + filters for known, harmless lines (loaded via
+     -Dlog4j.configurationFile in java9args.txt). Each was checked; none hides anything you could act on:
+     - HBM "Somehow the block at ... isn't a logic block ... cancelling!": an HBM bug leaves a stale structure tile entity
+       behind that repeats this every tick (flooding the console and logs).
+     - AE2 "Unable to register a recipe: Unable to find item: appliedenergistics2:ItemMaterial.*": AE2 drops its own
+       silicon / iron nugget / dusts because HBM and Et Futurum provide them, so its recipes for those items are skipped.
+     - RTG "could not find a realistic version of ...": HBM's crater biomes and AE2's spatial storage biome have no RTG
+       version; they still generate normally.
+     - LaunchWrapper "Duplicate tweaker class ...MixinTweaker": several mods ask for the same mixin loader, loaded once. -->
 <Configuration status="WARN" packages="com.mojang.util">
-    <RegexFilter regex=".*isn't a logic block but we're doing a TE update.*" onMatch="DENY" onMismatch="NEUTRAL" />
+    <Filters>
+        <RegexFilter regex=".*isn't a logic block but we're doing a TE update.*" onMatch="DENY" onMismatch="NEUTRAL" />
+        <RegexFilter regex=".*Unable to find item: appliedenergistics2:ItemMaterial\..*" onMatch="DENY" onMismatch="NEUTRAL" />
+        <RegexFilter regex=".*RTG could not find a realistic version of .*" onMatch="DENY" onMismatch="NEUTRAL" />
+        <RegexFilter regex=".*Duplicate tweaker class org\.spongepowered\.asm\.launch\.MixinTweaker.*" onMatch="DENY" onMismatch="NEUTRAL" />
+    </Filters>
     <Appenders>
         <Console name="FmlSysOut" target="SYSTEM_OUT">
             <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level] [%logger]: %msg%n" />

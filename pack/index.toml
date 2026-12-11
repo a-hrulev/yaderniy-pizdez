@@ -2,19 +2,23 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "c6c856f53de2a588ff9b1193ad8d64379ed1908574ff20aa1713458d13bb92bd"
+hash = "569fd73794c6fc7955189ac594505bba15b1628bb39df06a6810a4a00333a56a"
+
+[[files]]
+file = "config/OpenComputers.cfg"
+hash = "77e773769198630e2d13e484b896ba790cec5bdaf41e18539fa533e3ef03f727"
 
 [[files]]
 file = "config/SpecialAI.cfg"
-hash = "61076998017fb842daa18997e0a1a405db04b95003ee0c42fdcdc6bd858b2bd2"
+hash = "c3f81247bb0cac260690363ebb58cf1673a21c8ae98df5555ab29e3787be71d6"
 
 [[files]]
 file = "config/ZombieAwareness/Features.cfg"
-hash = "f906b3975a3bf3810c7c05c0291055d58aa5ec619c353cf15f6d8311b3c07fde"
+hash = "d3d5d51df1a4a8bd9fe09c3808fd5fa342405a00086cfa18414a959d23d3c44d"
 
 [[files]]
 file = "config/ZombieAwareness/General.cfg"
-hash = "cc73dc24060e7f1cf713b2f4321fc98df5e9c3c4027101f7d534f85cc9b24ee9"
+hash = "47d267decaec95002362658570da36e64fca4c982da52621bbaed6606961de7b"
 
 [[files]]
 file = "config/ZombieAwareness/PlayerRulesAndLists.cfg"
@@ -74,6 +78,10 @@ file = "config/etfuturum/world.cfg"
 hash = "0a898f77a7bc24f80b94232c241c336c2aad6aabf535454d536831d0a8984066"
 
 [[files]]
+file = "config/falsepatternlib.cfg"
+hash = "e36fe425d30953c0c3b15db31598f5c28a0528a0c70351e5b6ca741181661e07"
+
+[[files]]
 file = "config/hbm.cfg"
 hash = "e8469148eaa63aeb79d0d55894ff5ebd4458886c7129e849cef8ee84d4266c21"
 
@@ -86,8 +94,28 @@ file = "config/lwjgl3ify.cfg"
 hash = "c809fa771919653dfa868d5b01b6ed3fb64288d053b7a0dd669b559a6a37f7c1"
 
 [[files]]
+file = "config/opencomputers/user.recipes"
+hash = "36654cb9ee0e35e9328dd1c65de76c97c0edbd6362b3aab9c5dbeb22567d1a1d"
+
+[[files]]
 file = "config/pregen/base.cfg"
 hash = "54255f3d4d2d2a0d764819e3d2bc721ebbbe29fd1073a0e442b96f19f802a62a"
+
+[[files]]
+file = "hardcore/config/ESM.cfg"
+hash = "2e130fc940bd1e4d563f8af4fbcb1679b9e68e202302cf745b8747a41709b6b9"
+
+[[files]]
+file = "hardcore/config/SpecialAI.cfg"
+hash = "73d03361efc00161092e53b803d018a5d7b9683514a7f35e51951128b13587c4"
+
+[[files]]
+file = "hardcore/config/ZombieAwareness/Features.cfg"
+hash = "7708b239932a36401d1bfece6eed740fd29a836fa65514c343aeef73348283d4"
+
+[[files]]
+file = "hardcore/config/ZombieAwareness/General.cfg"
+hash = "a2be4a18da9d83d933dd01adf78c87a86e230ac5802658aa0300a6896fdbddc0"
 
 [[files]]
 file = "java9args.txt"
@@ -95,7 +123,7 @@ hash = "54d9dadebc32bb2b78e2fb9a7c1d5d9596cb1cf9a36139c352e85e4f24c7cc33"
 
 [[files]]
 file = "log4j2-server.xml"
-hash = "ebd24e89108ba1f01c415d32db2af669e4cf5c57025f97f9cd476c63b2ddae3b"
+hash = "9c9fbeb4f1b0a22e30dba3e93b8a4e3112d4a3045053930abace209049ec9e89"
 
 [[files]]
 file = "lwjgl3ify-forgepatches.pw.toml"
@@ -438,4 +466,4 @@ hash = "4fe948a068fe9762ec9f9ba2ddb695727478775f886b1d8004fbad5e96f718f1"
 
 [[files]]
 file = "serverutilities/serverutilities.cfg"
-hash = "4934ab3ce63541c21b75e95742238478795f1781b93e0f416d2342b317f1be8a"
+hash = "da042c4eb4fb6fb6d42a2ed0f4e175b729552da298656274d7e1e1e51d2ec660"

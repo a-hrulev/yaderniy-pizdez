@@ -468,6 +468,23 @@ def apply_packwiz_source(e: Entry, dry: bool, changes: list) -> None:
     changes.append((e.name, old.get("filename"), new.get("filename"), cmd))
 
 
+# ───────────────────────────── version ──────────────────────────────
+def bump_pack_version() -> str:
+    """pack/pack.toml `version` +1 in the last number (1.1.0 -> 1.1.1). Called for every update that changes
+    mods, so each one that reaches main (auto-promote / promote) has its own version number."""
+    p = PACK / "pack.toml"
+    text = p.read_text(encoding="utf-8")
+    m = re.search(r'^version = "(\d+(?:\.\d+)*)"$', text, re.M)
+    if not m:
+        die('pack/pack.toml: no `version = "x.y.z"` line')
+    parts = m.group(1).split(".")
+    parts[-1] = str(int(parts[-1]) + 1)
+    new = ".".join(parts)
+    p.write_text(text[: m.start(1)] + new + text[m.end(1):], encoding="utf-8")
+    log(f"Pack version {m.group(1)} -> {new}")
+    return new
+
+
 # ───────────────────────────── index ────────────────────────────────
 def refresh_index(settings: dict) -> None:
     """Rebuild pack/index.toml. Done here instead of `packwiz refresh`, because packwiz never sets
@@ -592,8 +609,11 @@ def cmd_sync(bump: bool, only: set[str] | None, dry: bool) -> int:
     if dry:
         log(f"\n{len(changes)} change(s) available." if changes else "\nEverything is up to date.")
         return 0
+    title = "update" if bump else "sync"
+    if bump and changes:
+        title += f" (pack {bump_pack_version()})"
     refresh_index(settings)
-    write_changelog(changes, "update" if bump else "sync")
+    write_changelog(changes, title)
     log(f"\nDone: {len(changes)} change(s).")
     return 0
 

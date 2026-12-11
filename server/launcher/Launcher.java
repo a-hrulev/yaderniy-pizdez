@@ -15,18 +15,29 @@ import java.util.zip.ZipInputStream;
  *   2. every start: syncs mods/configs with the pack (packwiz, server side),
  *   3. new world only: the pack's server.properties settings (server-defaults.properties: RTG, difficulty, ...),
  *   4. pack whitelist (whitelist.txt) with offline-mode uuids, ArchaicFix view-distance cap raised,
- *   5. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through).
+ *   5. mobs: easy warm-up configs until the world is 31 in-game days old, then the pack's hardcore/ configs,
+ *   6. starts the real server: java @java9args.txt -jar lwjgl3ify-forgePatches.jar nogui (console is passed through),
+ *   7. new world only: once the server is up, types the pregen commands (autoPregen) into its console; until
+ *      Chunk Pregenerator reports "All Tasks Completed", later starts type "pregen continue".
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
+ *   mobMode=auto|easy|hard  hardcoreDay=31  autoPregen=<commands separated by ;>  (autoPregen= empty: off)
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
  */
 public final class Launcher {
     private static final String FORGE_PATCHES = "lwjgl3ify-forgePatches.jar";
     private static final String BOOTSTRAP = "packwiz-installer-bootstrap.jar";
+    /** Exists while the automatic pregeneration of a new world is unfinished (holds the commands for a fresh start). */
+    private static final File PREGEN_TODO = new File("yp-pregen.todo");
+    private static Properties props = new Properties();
+    /** New world: overworld 125 chunks (2000 blocks) around 0,0, then the nether 32 chunks (512 blocks). */
+    private static final String AUTO_PREGEN =
+            "pregen start gen radius world SQUARE 0 0 125; pregen start gen radius nether SQUARE 0 0 32 -1";
 
     public static void main(String[] args) throws Exception {
         Properties p = new Properties(load(Launcher.class.getResourceAsStream("/launcher-defaults.properties")));
         File local = new File("launcher.properties");
         if (local.isFile()) p.putAll(load(new FileInputStream(local)));
+        props = p;
         String java = System.getProperty("java.home") + File.separator + "bin" + File.separator + "java";
 
         int feature = javaFeature();
@@ -66,11 +77,135 @@ public final class Launcher {
         List<String> cmd = new ArrayList<String>(Arrays.asList(java, "-Xms" + mem, "-Xmx" + mem, "@java9args.txt"));
         for (String a : p.getProperty("jvmArgs", "").trim().split("\\s+")) if (!a.isEmpty()) cmd.add(a);
         cmd.addAll(Arrays.asList("-jar", FORGE_PATCHES, "nogui"));
+        boolean newWorld = !new File(levelName(), "level.dat").isFile();
         prepare();
+        List<String> console = new ArrayList<String>();
+        String auto = p.getProperty("autoPregen", AUTO_PREGEN).trim();
+        if (newWorld && !auto.isEmpty()) writeLines(PREGEN_TODO, Arrays.asList(auto.split("\\s*;\\s*")));
+        if (PREGEN_TODO.isFile()) {
+            if (newWorld) for (String c : readLines(new FileInputStream(PREGEN_TODO))) if (!c.trim().isEmpty()) console.add(c.trim());
+            else console.add("pregen continue");
+            say("Auto-pregen: once the server is up, sends / Автопредгенерация: после запуска отправлю: " + console
+                    + "\n  It pauses while anyone is online. Stop for good: pregen clear (and delete " + PREGEN_TODO
+                    + ") / Пауза, пока кто-то в игре. Отменить: pregen clear (и удалить " + PREGEN_TODO + ")");
+        }
         if (!new File("eula.txt").isFile())
             say("No eula.txt yet: accept the Minecraft EULA when the panel asks (or create eula.txt with eula=true).");
         say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
-        System.exit(run(cmd, true));
+        System.exit(console.isEmpty() ? run(cmd, true) : runWithConsole(cmd, console));
+    }
+
+    private static String levelName() throws IOException {
+        File props = new File("server.properties");
+        String level = "world";
+        for (String l : readLines(props.isFile() ? new FileInputStream(props) : null))
+            if (l.startsWith("level-name=") && l.trim().length() > 11) level = l.substring(11).trim();
+        return level;
+    }
+
+    /**
+     * Mobs: in-game days 1-31 of a world use the easy warm-up configs the pack ships in config/ (also what singleplayer
+     * uses); from day 32 (world day counter >= hardcoreDay) the pack's hardcore/config/ files are copied over them.
+     * Runs after every pack sync (the sync puts the easy files back), so the mode follows the world's age; it only
+     * changes on a server start. mobMode=easy|hard in launcher.properties forces one.
+     */
+    private static void mobMode() throws IOException {
+        String mode = props.getProperty("mobMode", "auto").trim().toLowerCase(Locale.ROOT);
+        int hardDay = Integer.parseInt(props.getProperty("hardcoreDay", "31").trim());
+        long day = worldDay(new File(levelName(), "level.dat"));
+        boolean hard = mode.equals("hard") || (!mode.equals("easy") && day >= hardDay);
+        File src = new File("hardcore");
+        File marker = new File("yp-mobmode.txt");  // "hard" = config/ holds the hardcore copies
+        if (hard && src.isDirectory()) {
+            int n = copyTree(src, new File("."));
+            writeLines(marker, Collections.singletonList("hard"));
+            say("Mobs: HARDCORE (world day " + (day + 1) + ", " + n + " config files from hardcore/)"
+                    + " / Мобы: ХАРДКОР (день мира " + (day + 1) + ")");
+        } else if (hard) {
+            say("WARNING: hardcore/ folder missing - mobs stay in warm-up mode / нет папки hardcore/");
+        } else {
+            if (marker.isFile() && src.isDirectory()) {
+                // back to the warm-up (e.g. a new world after a hardcore one): the pack sync only replaces files whose
+                // pack version changed, so fetch the warm-up versions of the swapped files from the pack itself
+                String packUrl = System.getenv("PACK_URL") != null ? System.getenv("PACK_URL") : props.getProperty("packUrl", "");
+                String base = packUrl.substring(0, packUrl.lastIndexOf('/') + 1);
+                try {
+                    List<String> rel = new ArrayList<String>();
+                    listTree(src, "", rel);
+                    for (String r : rel) download(base + r, new File(r));
+                    marker.delete();
+                    say("Mobs: warm-up configs restored from the pack (" + rel.size() + " files)");
+                } catch (IOException e) {
+                    say("WARNING: could not restore the warm-up mob configs (" + e + "), mobs stay hardcore this time"
+                            + " / не удалось вернуть конфиги разминки, пока хардкор");
+                }
+            }
+            say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + "; hardcore from day "
+                    + (hardDay + 1) + " (applied on a server start)"
+                    + " / Мобы: лёгкая разминка, день " + (day < 0 ? 1 : day + 1) + " из " + hardDay
+                    + "; хардкор с " + (hardDay + 1) + "-го дня (включается при запуске сервера)");
+        }
+    }
+
+    /** Day counter of a world (level.dat "DayTime" / 24000, sleeping included), -1 without a world. */
+    static long worldDay(File levelDat) {
+        if (!levelDat.isFile()) return -1;
+        try {
+            DataInputStream in = new DataInputStream(new BufferedInputStream(
+                    new java.util.zip.GZIPInputStream(new FileInputStream(levelDat))));
+            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+            try { byte[] b = new byte[8192]; for (int n; (n = in.read(b)) > 0; ) buf.write(b, 0, n); } finally { in.close(); }
+            byte[] d = buf.toByteArray();
+            byte[] tag = {4, 0, 7, 'D', 'a', 'y', 'T', 'i', 'm', 'e'};  // TAG_Long named "DayTime"
+            outer:
+            for (int i = 0; i + tag.length + 8 <= d.length; i++) {
+                for (int j = 0; j < tag.length; j++) if (d[i + j] != tag[j]) continue outer;
+                long v = 0;
+                for (int j = 0; j < 8; j++) v = (v << 8) | (d[i + tag.length + j] & 0xff);
+                return Math.max(0, v / 24000L);
+            }
+        } catch (IOException e) {
+            say("WARNING: could not read " + levelDat + ": " + e);
+        }
+        return 0;
+    }
+
+    private static void listTree(File dir, String prefix, List<String> out) {
+        File[] files = dir.listFiles();
+        if (files == null) return;
+        for (File f : files) {
+            if (f.isDirectory()) listTree(f, prefix + f.getName() + "/", out);
+            else out.add(prefix + f.getName());
+        }
+    }
+
+    private static void download(String url, File to) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setRequestProperty("User-Agent", "yaderniy-pizdez-launcher");
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(30000);
+        if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode() + " " + url);
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        InputStream in = c.getInputStream();
+        try { byte[] b = new byte[8192]; for (int n; (n = in.read(b)) > 0; ) buf.write(b, 0, n); } finally { in.close(); }
+        if (to.getParentFile() != null) to.getParentFile().mkdirs();
+        OutputStream out = new FileOutputStream(to);
+        try { buf.writeTo(out); } finally { out.close(); }
+    }
+
+    private static int copyTree(File from, File to) throws IOException {
+        int n = 0;
+        File[] files = from.listFiles();
+        if (files == null) return 0;
+        for (File f : files) {
+            File t = new File(to, f.getName());
+            if (f.isDirectory()) { t.mkdirs(); n += copyTree(f, t); continue; }
+            InputStream in = new FileInputStream(f);
+            OutputStream out = new FileOutputStream(t);
+            try { byte[] b = new byte[8192]; for (int k; (k = in.read(b)) > 0; ) out.write(b, 0, k); } finally { in.close(); out.close(); }
+            n++;
+        }
+        return n;
     }
 
     /**
@@ -80,9 +215,7 @@ public final class Launcher {
     private static void newWorldDefaults() throws IOException {
         File props = new File("server.properties");
         List<String> lines = readLines(props.isFile() ? new FileInputStream(props) : null);
-        String level = "world";
-        for (String l : lines) if (l.startsWith("level-name=") && l.trim().length() > 11) level = l.substring(11).trim();
-        if (new File(level, "level.dat").isFile()) return;
+        if (new File(levelName(), "level.dat").isFile()) return;
         for (String d : readLines(Launcher.class.getResourceAsStream("/server-defaults.properties"))) {
             if (d.startsWith("#") || d.indexOf('=') < 1) continue;
             String key = d.substring(0, d.indexOf('=') + 1);
@@ -99,6 +232,7 @@ public final class Launcher {
         newWorldDefaults();
         raiseViewDistanceCap();
         whitelist();
+        mobMode();
     }
 
     /**
@@ -180,6 +314,55 @@ public final class Launcher {
         int rc = proc.waitFor();
         if (hook != null) try { Runtime.getRuntime().removeShutdownHook(hook); } catch (IllegalStateException ignored) { }
         return rc;
+    }
+
+    /**
+     * Like run(), but the server's console is piped through this launcher: the panel's input is passed on, the output
+     * is copied to ours and watched. After "Done (" the given commands are typed in; "All Tasks Completed" (Chunk
+     * Pregenerator) removes yp-pregen.todo.
+     */
+    private static int runWithConsole(List<String> cmd, final List<String> commands) throws Exception {
+        final Process proc = new ProcessBuilder(cmd).redirectError(ProcessBuilder.Redirect.INHERIT).start();
+        final OutputStream toServer = proc.getOutputStream();
+        Thread input = new Thread(new Runnable() {
+            public void run() {
+                try {
+                    byte[] b = new byte[4096];
+                    for (int n; (n = System.in.read(b)) > 0; ) synchronized (toServer) { toServer.write(b, 0, n); toServer.flush(); }
+                } catch (IOException ignored) { }
+            }
+        }, "launcher-console-in");
+        input.setDaemon(true);
+        input.start();
+        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+            public void run() {
+                proc.destroy();
+                try { proc.waitFor(); } catch (InterruptedException ignored) { }
+            }
+        }));
+        InputStream fromServer = proc.getInputStream();
+        StringBuilder line = new StringBuilder();
+        boolean sent = false;
+        byte[] b = new byte[8192];
+        for (int n; (n = fromServer.read(b)) > 0; ) {
+            System.out.write(b, 0, n);
+            System.out.flush();
+            for (int i = 0; i < n; i++) {
+                if (b[i] != '\n') { if (line.length() < 4096) line.append((char) (b[i] & 0xff)); continue; }
+                String l = line.toString();
+                line.setLength(0);
+                if (!sent && l.contains("Done (") && l.contains("For help")) {
+                    sent = true;
+                    for (String c : commands) {
+                        say("> " + c);
+                        synchronized (toServer) { toServer.write((c + "\n").getBytes(StandardCharsets.UTF_8)); toServer.flush(); }
+                    }
+                } else if (sent && l.contains("All Tasks Completed") && PREGEN_TODO.delete()) {
+                    say("Auto-pregen finished / Автопредгенерация завершена");
+                }
+            }
+        }
+        return proc.waitFor();
     }
 
     private static boolean forgeInstalled() {
