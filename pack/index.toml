@@ -123,7 +123,7 @@ hash = "54d9dadebc32bb2b78e2fb9a7c1d5d9596cb1cf9a36139c352e85e4f24c7cc33"
 
 [[files]]
 file = "log4j2-server.xml"
-hash = "9c9fbeb4f1b0a22e30dba3e93b8a4e3112d4a3045053930abace209049ec9e89"
+hash = "1f930993488cb1fece2339b54cceea569f74d1ac72f2150aa46f4766a76c9965"
 
 [[files]]
 file = "lwjgl3ify-forgepatches.pw.toml"

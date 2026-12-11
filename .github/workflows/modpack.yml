@@ -201,7 +201,7 @@ jobs:
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
-            for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' 'Duplicate tweaker class' \
+            for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \
                      'for enum configuration field' 'Internet Card address filtering' "recipe for 'ritegUpgrade'" "No recipe for 'me_upgrade"; do
               ! grep -qF "$w" logs/fml-server-latest.log || { echo "::error::log still shows: $w"; grep -F "$w" logs/fml-server-latest.log | head -3; exit 1; }
             done

@@ -15,7 +15,7 @@
 - **Backups (ServerUtilities):** every 2 h instead of 30 min, 6 kept, `backups/` capped at 3 GB (free plan: 10 GB disk).
   / Бэкапы: каждые 2 ч, 6 штук, не больше 3 ГБ.
 - **Quieter logs:** FalsePatternLib, OpenComputers (Internet Card banner, impossible IC2 recipe, ME upgrade warnings)
-  fixed via shipped configs; AE2 skipped-recipe, RTG crater-biome and duplicate-tweaker lines filtered on the server.
+  fixed via shipped configs; AE2 skipped-recipe and RTG crater-biome lines filtered on the server.
   / Чище логи: безвредные предупреждения убраны конфигами или фильтром на сервере.
 - **README split:** `README.md` (English) and `README.ru.md` (Русский). HBM bug report template:
   `docs/hbm-logic-block-issue.md`. / README разделён на два файла; шаблон отчёта для HBM.
