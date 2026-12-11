@@ -1,8 +1,8 @@
 name = "NotEnoughItems"
-filename = "NotEnoughItems-2.9.28-GTNH.jar"
+filename = "NotEnoughItems-2.9.29-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.28-GTNH/NotEnoughItems-2.9.28-GTNH.jar"
+url = "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.29-GTNH/NotEnoughItems-2.9.29-GTNH.jar"
 hash-format = "sha256"
-hash = "9365cfed2caf8970cbb92bca3405e17cf47f7c36c89a573200d0f85c9fb8a82d"
+hash = "a584cc9b96f328f4819281ef16c0088ba270a70a9b82ed5eddb2cc48b683990e"

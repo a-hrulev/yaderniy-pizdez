@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11 — update (pack 1.1.1)
+
+- GTNHLib: `gtnhlib-0.12.15.jar` → `gtnhlib-0.12.18.jar`
+- Hodgepodge: `hodgepodge-2.8.20.jar` → `hodgepodge-2.8.24.jar`
+- Angelica: `angelica-2.2.50.jar` → `angelica-2.2.52.jar`
+- Applied Energistics 2 Unofficial: `appliedenergistics2-rv3-beta-1107-GTNH.jar` → `appliedenergistics2-rv3-beta-1108-GTNH.jar`
+- OpenComputers: `OpenComputers-1.13.3-GTNH.jar` → `OpenComputers-1.13.4-GTNH.jar`
+- Et Futurum Requiem: `etfuturum-2.7.8-GTNH.jar` → `etfuturum-2.7.9-GTNH.jar`
+- ServerUtilities: `ServerUtilities-2.5.10.jar` → `ServerUtilities-2.5.11.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.28-GTNH.jar` → `NotEnoughItems-2.9.29-GTNH.jar`
+- Carbon Config: `CarbonConfig-1.7.10-2.0.2.1.jar` → `CarbonConfig-1.7.10-2.0.3.jar`
+
 ## 2026-12-11 — sync
 
 - **added** AE2 Fluid Crafting Rework → `ae2fc-1.6.3-gtnh.jar`

@@ -1,8 +1,8 @@
 name = "Applied Energistics 2 Unofficial"
-filename = "appliedenergistics2-rv3-beta-1107-GTNH.jar"
+filename = "appliedenergistics2-rv3-beta-1108-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1107-GTNH/appliedenergistics2-rv3-beta-1107-GTNH.jar"
+url = "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1108-GTNH/appliedenergistics2-rv3-beta-1108-GTNH.jar"
 hash-format = "sha256"
-hash = "b2f2e35fed6699321b4c89d8e001069496e5ee5812544cf32afa49906214c1aa"
+hash = "e6c0b0b66794ca81215386befa3b3ff0e9454bdec314230408d77c6fab26aa8e"

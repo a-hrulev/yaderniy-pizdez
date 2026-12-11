@@ -1,8 +1,8 @@
 name = "Et Futurum Requiem"
-filename = "etfuturum-2.7.8-GTNH.jar"
+filename = "etfuturum-2.7.9-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.8-GTNH/etfuturum-2.7.8-GTNH.jar"
+url = "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.9-GTNH/etfuturum-2.7.9-GTNH.jar"
 hash-format = "sha256"
-hash = "ef8658e32c2bdb0d79c9a905287a903ad2fe3612bd0b3957888c1d3ca47a8740"
+hash = "f279a11b834b0369cd96024b0f042d42ae7dcdba49ef96d756f877054f614638"

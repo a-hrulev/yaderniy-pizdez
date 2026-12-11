@@ -1,8 +1,8 @@
 name = "ServerUtilities"
-filename = "ServerUtilities-2.5.10.jar"
+filename = "ServerUtilities-2.5.11.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.10/ServerUtilities-2.5.10.jar"
+url = "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.11/ServerUtilities-2.5.11.jar"
 hash-format = "sha256"
-hash = "ada4716983195c8d3e0ee12db2c3e736025f5992a79c049016665797d9f22fb8"
+hash = "fa88b74ef91722c5e65108c73d34855fbdd7614366088c94d03de68def05dab9"
