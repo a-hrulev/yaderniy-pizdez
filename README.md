@@ -109,6 +109,8 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 3. *Startup*: **Docker image → Java 25** (or Java 21). If there is a **Server Jar File** field, it must say `server.jar`.
    Leave the memory and the start command alone.
 4. **Start.** The first start downloads all mods (a few hundred MB) and takes a few minutes. When the panel asks about the **EULA**, accept.
+   Panel doesn't ask (e.g. MineStrator) and the server stops after `You need to agree to the EULA`: *Files* → `eula.txt` →
+   change to `eula=true`, save, **Start** again.
    Ready when the console shows `Done (…)! For help, type "help"`.
 5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: join once, then `op <name>` in the console
    (offline mode: before the first join it would store the wrong UUID).

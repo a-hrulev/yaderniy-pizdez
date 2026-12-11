@@ -90,10 +90,19 @@ public final class Launcher {
                     + "\n  It pauses while anyone is online. Stop for good: pregen clear (and delete " + PREGEN_TODO
                     + ") / Пауза, пока кто-то в игре. Отменить: pregen clear (и удалить " + PREGEN_TODO + ")");
         }
-        if (!new File("eula.txt").isFile())
-            say("No eula.txt yet: accept the Minecraft EULA when the panel asks (or create eula.txt with eula=true).");
+        if (!eulaAccepted())
+            say("EULA not accepted yet: Minecraft will stop right after loading. Accept it in the panel if it asks; otherwise"
+                    + " Files -> eula.txt -> eula=true (https://aka.ms/MinecraftEULA), save, start again."
+                    + "\n  EULA не принята: Minecraft остановится сразу после загрузки. Примите её в панели, если она спросит;"
+                    + " иначе Files -> eula.txt -> eula=true, сохраните и запустите снова.");
         say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
         System.exit(console.isEmpty() ? run(cmd, true) : runWithConsole(cmd, console));
+    }
+
+    private static boolean eulaAccepted() throws IOException {
+        File f = new File("eula.txt");
+        if (f.isFile()) for (String l : readLines(new FileInputStream(f))) if (l.trim().equalsIgnoreCase("eula=true")) return true;
+        return false;
     }
 
     private static String levelName() throws IOException {
