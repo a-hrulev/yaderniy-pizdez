@@ -202,6 +202,13 @@ jobs:
             # pack CraftTweaker scripts ran without errors
             grep -q 'Setting localization for the key: tile.logic_block_invis.name' logs/minetweaker.log && ! grep -qi 'error' logs/minetweaker.log || { echo "::error::scripts/yp-lang.zs did not run cleanly"; cat logs/minetweaker.log; exit 1; }
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
+            # free-host chat ads typed into the console (MineStrator: tellraw @a ...) are dropped, other chat goes through
+            m=$(wc -l < server.log)
+            echo 'tellraw @a {"text":"Free server by MineStrator.com - MyBoxFree"}' > console
+            echo 'say YP ad test MineStrator' > console
+            echo 'say YP chat ok' > console; sleep 5
+            tail -n +$((m+1)) server.log | grep -c 'Hidden host ad' | grep -qx 2 && tail -n +$((m+1)) server.log | grep -q '\[Server\] YP chat ok' \
+              && ! tail -n +$((m+1)) server.log | grep -q '\[Server\] YP ad test' || { echo "::error::host ad filter"; tail -n +$((m+1)) server.log; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
             for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \

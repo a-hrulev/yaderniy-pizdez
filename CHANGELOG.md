@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Server launcher: host ad filter, EULA hint
+
+- `server.jar` drops chat commands typed in by a free host's panel that mention `minestrator, mybox, flexcore, smartbackup`
+  (MineStrator MyBoxFree chat ads; `hostAdFilter=` in `launcher.properties` changes/turns off). Clear EN/RU message when
+  `eula.txt` isn't `eula=true`. / `server.jar` скрывает рекламу бесплатного хостинга в чате; понятная подсказка про EULA.
+
 ## 2026-12-11 — New worlds: pack seed
 
 - New server worlds use seed `4826673760895057785` (`server/server-defaults.properties`). A `level-seed` already set in

@@ -127,7 +127,11 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
   `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed) ·
-  `mobMode=easy|hard` (see *Mobs* above) · `autoPregen=` (empty: no automatic pregen for the next new world).
+  `mobMode=easy|hard` (see *Mobs* above) · `autoPregen=` (empty: no automatic pregen for the next new world) ·
+  `hostAdFilter=` (empty: turns off the free-host chat ad filter, see below).
+- **Free-host chat ads** (MineStrator MyBoxFree): the panel types them into the console (`tellraw @a …`); the launcher drops
+  chat commands mentioning `minestrator, mybox, flexcore, smartbackup` (console shows `Hidden host ad`). Other words:
+  `hostAdFilter=word1,word2`.
 - **Already started once?** The settings above (not the whitelist) are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start.
 - **Backups:** ServerUtilities makes one every **2 h** while someone plays (`backups/`, 6 kept, never more than 3 GB;
