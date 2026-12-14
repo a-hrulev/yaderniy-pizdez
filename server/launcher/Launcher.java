@@ -22,6 +22,7 @@ import java.util.zip.ZipInputStream;
  *      Chunk Pregenerator reports "All Tasks Completed", later starts type "pregen continue".
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
  *   mobMode=auto|easy|hard  hardcoreDay=31  autoPregen=<commands separated by ;>  (autoPregen= empty: off)
+ *   hostAdFilter=<words separated by ,>  (chat commands from the panel console mentioning them are dropped; empty: off)
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
  */
 public final class Launcher {
@@ -30,6 +31,11 @@ public final class Launcher {
     /** Exists while the automatic pregeneration of a new world is unfinished (holds the commands for a fresh start). */
     private static final File PREGEN_TODO = new File("yp-pregen.todo");
     private static Properties props = new Properties();
+    /** Free hosting plans (MineStrator MyBoxFree) type promo messages into the server console (tellraw @a ...). */
+    private static final String HOST_AD_WORDS = "minestrator,mybox,flexcore,smartbackup";
+    private static final List<String> adWords = new ArrayList<String>();
+    private static final Set<String> CHAT_COMMANDS = new HashSet<String>(Arrays.asList(
+            "tellraw", "say", "title", "tell", "msg", "w", "me", "broadcast", "bc"));
     /** New world: overworld 125 chunks (2000 blocks) around 0,0, then the nether 32 chunks (512 blocks). */
     private static final String AUTO_PREGEN =
             "pregen start gen radius world SQUARE 0 0 125; pregen start gen radius nether SQUARE 0 0 32 -1";
@@ -90,10 +96,24 @@ public final class Launcher {
                     + "\n  It pauses while anyone is online. Stop for good: pregen clear (and delete " + PREGEN_TODO
                     + ") / Пауза, пока кто-то в игре. Отменить: pregen clear (и удалить " + PREGEN_TODO + ")");
         }
-        if (!new File("eula.txt").isFile())
-            say("No eula.txt yet: accept the Minecraft EULA when the panel asks (or create eula.txt with eula=true).");
+        if (!eulaAccepted())
+            say("EULA not accepted yet: Minecraft will stop right after loading. Accept it in the panel if it asks; otherwise"
+                    + " Files -> eula.txt -> eula=true (https://aka.ms/MinecraftEULA), save, start again."
+                    + "\n  EULA не принята: Minecraft остановится сразу после загрузки. Примите её в панели, если она спросит;"
+                    + " иначе Files -> eula.txt -> eula=true, сохраните и запустите снова.");
         say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
-        System.exit(console.isEmpty() ? run(cmd, true) : runWithConsole(cmd, console));
+        String ads = p.getProperty("hostAdFilter", HOST_AD_WORDS).trim().toLowerCase(Locale.ROOT);
+        for (String w : ads.split("\\s*,\\s*")) if (!w.isEmpty()) adWords.add(w);
+        if (!adWords.isEmpty())
+            say("Host ad filter: chat messages sent from the panel console that mention " + adWords + " are dropped"
+                    + " (hostAdFilter= in launcher.properties: off) / Фильтр рекламы хостинга включён");
+        System.exit(runWithConsole(cmd, console));
+    }
+
+    private static boolean eulaAccepted() throws IOException {
+        File f = new File("eula.txt");
+        if (f.isFile()) for (String l : readLines(new FileInputStream(f))) if (l.trim().equalsIgnoreCase("eula=true")) return true;
+        return false;
     }
 
     private static String levelName() throws IOException {
@@ -332,9 +352,22 @@ public final class Launcher {
         final OutputStream toServer = proc.getOutputStream();
         Thread input = new Thread(new Runnable() {
             public void run() {
-                try {
+                try {  // line by line, so the host's promo messages can be dropped before they reach the server
+                    ByteArrayOutputStream line = new ByteArrayOutputStream();
                     byte[] b = new byte[4096];
-                    for (int n; (n = System.in.read(b)) > 0; ) synchronized (toServer) { toServer.write(b, 0, n); toServer.flush(); }
+                    for (int n; (n = System.in.read(b)) > 0; ) {
+                        for (int i = 0; i < n; i++) {
+                            line.write(b[i]);
+                            if (b[i] != '\n') continue;
+                            String l = new String(line.toByteArray(), StandardCharsets.UTF_8);
+                            if (isHostAd(l)) {
+                                say("Hidden host ad / Скрыта реклама хостинга: " + (l.trim().length() > 120 ? l.trim().substring(0, 120) + "..." : l.trim()));
+                            } else synchronized (toServer) { line.writeTo(toServer); toServer.flush(); }
+                            line.reset();
+                        }
+                    }
+                    if (line.size() > 0 && !isHostAd(new String(line.toByteArray(), StandardCharsets.UTF_8)))
+                        synchronized (toServer) { line.writeTo(toServer); toServer.flush(); }
                 } catch (IOException ignored) { }
             }
         }, "launcher-console-in");
@@ -369,6 +402,16 @@ public final class Launcher {
             }
         }
         return proc.waitFor();
+    }
+
+    /** A chat command (tellraw @a ..., say ...) that mentions the hosting company: the free plan's chat ads. */
+    static boolean isHostAd(String line) {
+        String l = line.trim().toLowerCase(Locale.ROOT);
+        if (l.startsWith("/")) l = l.substring(1);
+        int sp = l.indexOf(' ');
+        if (sp < 0 || !CHAT_COMMANDS.contains(l.substring(0, sp))) return false;
+        for (String w : adWords) if (l.contains(w)) return true;
+        return false;
     }
 
     private static boolean forgeInstalled() {

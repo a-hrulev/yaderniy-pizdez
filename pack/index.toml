@@ -102,6 +102,10 @@ file = "config/pregen/base.cfg"
 hash = "54255f3d4d2d2a0d764819e3d2bc721ebbbe29fd1073a0e442b96f19f802a62a"
 
 [[files]]
+file = "config/railcraft/items.cfg"
+hash = "2b9d8739b45ef06384643a19f2d7ad6d717d2a27e4b0cf7373bfeaa443b46bd3"
+
+[[files]]
 file = "hardcore/config/ESM.cfg"
 hash = "2e130fc940bd1e4d563f8af4fbcb1679b9e68e202302cf745b8747a41709b6b9"
 
@@ -449,6 +453,10 @@ metafile = true
 file = "mods/wirelesscraftingterminal.pw.toml"
 hash = "e9356835850f5ca701917e36f0b03555677d34cd417a8c44ed7197e2024ed5b3"
 metafile = true
+
+[[files]]
+file = "mods/yp-fixes.jar"
+hash = "742ce2c73512a89e92b4fe03c9f661c45209c8f8c5383d606243730e18962964"
 
 [[files]]
 file = "mods/zombie-awareness.pw.toml"

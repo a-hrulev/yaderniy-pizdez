@@ -52,6 +52,11 @@ Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md
     counts) — after day 31 simply restart the server once; its console says `Mobs: HARDCORE`. Force a mode:
     `mobMode=easy` / `mobMode=hard` in `launcher.properties`, change the day with `hardcoreDay=31`. **Singleplayer** always
     uses the warm-up settings.
+- **Skeletons shoot again:** Epic Siege Mod left naturally spawned skeletons with a melee AI next to the bow, so they
+  mostly walked up and punched. The pack's own small mod (`mods/yp-fixes.jar`, source in [`fixes/`](fixes)) removes it.
+- **Steel tools / armor are HBM's:** Railcraft's (same recipes, they won for the sword, shovel, axe and hoe) are off
+  (`railcraft/items.cfg`). Railcraft recipes that HBM's hid: turbine blade = **3 steel plates** in a column, golden
+  ticket = paper + **2** gold nuggets (also `yp-fixes.jar`). CI fails if an HBM item can't be crafted.
 - **Death** (GraveStone): your items go into a grave at the death spot (plus a death note with the coordinates). XP is
   not kept — this 1.7.10 grave mod has no option for it; vanilla XP orbs still drop.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
@@ -96,7 +101,7 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 | Chunks update late after explosions | *Video Settings → Performance → Always Defer Chunk Updates → off* (costs FPS). |
 | Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt`). It comes back with defaults; pack configs come back from the pack on the next launch. |
 | Mod settings I changed got reset | That file is a pack rule (table above) and the pack updated it. Change it in the repo. |
-| "Missing blocks/items" prompt on world load | The pack removed a mod. Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
+| "Missing blocks/items" prompt on world load | The pack removed a mod or items (e.g. Railcraft's steel tools). Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Crash | Send `crash-reports/…txt` and `logs/fml-client-latest.log` via [mclo.gs](https://mclo.gs). |
 
 ## Server on a hosting panel (Acore Hosting and other Pterodactyl-style panels) — once
@@ -109,6 +114,8 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 3. *Startup*: **Docker image → Java 25** (or Java 21). If there is a **Server Jar File** field, it must say `server.jar`.
    Leave the memory and the start command alone.
 4. **Start.** The first start downloads all mods (a few hundred MB) and takes a few minutes. When the panel asks about the **EULA**, accept.
+   Panel doesn't ask (e.g. MineStrator) and the server stops after `You need to agree to the EULA`: *Files* → `eula.txt` →
+   change to `eula=true`, save, **Start** again.
    Ready when the console shows `Done (…)! For help, type "help"`.
 5. Join with the address and port from the panel's *Console/Network* page. Make yourself admin: join once, then `op <name>` in the console
    (offline mode: before the first join it would store the wrong UUID).
@@ -125,7 +132,11 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
 - **Optional `launcher.properties`** (*Files → New file*, next to `server.jar`), one setting per line:
   `packUrl=https://raw.githubusercontent.com/a-hrulev/yaderniy-pizdez/test/pack/pack.toml` (test channel; delete the line to go back) ·
   `memory=4G` (server heap; default 85 % of the plan) · `jvmArgs=-Dfml.queryResult=confirm` (once, after a mod was removed) ·
-  `mobMode=easy|hard` (see *Mobs* above) · `autoPregen=` (empty: no automatic pregen for the next new world).
+  `mobMode=easy|hard` (see *Mobs* above) · `autoPregen=` (empty: no automatic pregen for the next new world) ·
+  `hostAdFilter=` (empty: turns off the free-host chat ad filter, see below).
+- **Free-host chat ads** (MineStrator MyBoxFree): the panel types them into the console (`tellraw @a …`); the launcher drops
+  chat commands mentioning `minestrator, mybox, flexcore, smartbackup` (console shows `Hidden host ad`). Other words:
+  `hostAdFilter=word1,word2`.
 - **Already started once?** The settings above (not the whitelist) are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start.
 - **Backups:** ServerUtilities makes one every **2 h** while someone plays (`backups/`, 6 kept, never more than 3 GB;

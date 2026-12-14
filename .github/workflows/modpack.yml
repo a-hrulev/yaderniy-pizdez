@@ -97,6 +97,18 @@ jobs:
           go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
+      - uses: actions/setup-java@v6
+        if: (env.ACTION == 'sync' || env.ACTION == 'update')
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            25
+
+      - name: Build the pack's fixes mod (fixes/ -> pack/mods/yp-fixes.jar)
+        if: (env.ACTION == 'sync' || env.ACTION == 'update')
+        run: bash fixes/build.sh
+
       - name: Run tool (${{ env.ACTION }})
         if: env.ACTION != 'promote'
         env:
@@ -114,14 +126,6 @@ jobs:
             echo '### Pending changes' >> "$GITHUB_STEP_SUMMARY"
             git status --short >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - uses: actions/setup-java@v6
-        if: (env.ACTION == 'sync' || env.ACTION == 'update')
-        with:
-          distribution: temurin
-          java-version: |
-            8
-            25
 
       - name: Verify every file downloads (client + server)
         if: (env.ACTION == 'sync' || env.ACTION == 'update')
@@ -143,6 +147,7 @@ jobs:
           if ls mods | grep -qi '^inventorytweaks'; then echo "::error::Inventory Tweaks conflicts with InventoryBogoSorter"; exit 1; fi
           if ls mods | grep -qi '^extracells'; then echo "::error::ExtraCells 2 was replaced by AE2FluidCraft-Rework (both add AE2 fluid storage)"; exit 1; fi
           [ -f hardcore/config/ESM.cfg ] || { echo "::error::hardcore/ configs (mobs from day 32) not installed"; exit 1; }
+          [ -f mods/yp-fixes.jar ] || { echo "::error::mods/yp-fixes.jar (skeleton fix) not installed"; exit 1; }
           echo "### Installed files" >> "$GITHUB_STEP_SUMMARY"
           ( ls mods; ls resourcepacks; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
@@ -170,6 +175,9 @@ jobs:
           printf 'packUrl=http://localhost:8000/pack/pack.toml\nmemory=4G\nautoPregen=pregen start gen radius YPAuto SQUARE 0 0 3\n' > launcher.properties
           echo "eula=true" > eula.txt
           printf 'online-mode=true\nview-distance=4\nlevel-seed=12345\n' > server.properties   # the launcher must apply server-defaults.properties, but keep this own seed
+          # CI-only test mod (tools/ci/YPTest.java): dumps all crafting recipes + checks skeleton AI once the server is up
+          mkdir -p mods /tmp/yptest && "$JAVA_HOME_25_X64/bin/javac" --release 8 -nowarn -cp "$(ls forge-*-universal.jar)" -d /tmp/yptest "$GITHUB_WORKSPACE/tools/ci/YPTest.java"
+          "$JAVA_HOME_25_X64/bin/jar" --create --file mods/yptest.jar -C /tmp/yptest .
           mkfifo console; sleep infinity > console &
           # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
           "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &
@@ -200,8 +208,27 @@ jobs:
             tail -n +$((m+1)) server.log | grep -q 'Pregeneration Finished' || { echo "::error::pregen output missing from the console log"; exit 1; }
             ! grep -q "isn't a logic block" server.log logs/latest.log logs/fml-server-latest.log || { echo "::error::HBM 'isn't a logic block' spam not filtered"; exit 1; }
             # pack CraftTweaker scripts ran without errors
-            grep -q 'Setting localization for the key: tile.logic_block_invis.name' logs/minetweaker.log && ! grep -qi 'error' logs/minetweaker.log || { echo "::error::scripts/yp-lang.zs did not run cleanly"; cat logs/minetweaker.log; exit 1; }
+            grep -q 'Setting localization for the key: tile.logic_block_invis.name' logs/minetweaker.log && ! grep -qi 'error' logs/minetweaker.log || { echo "::error title=pack scripts (scripts/*.zs) did not run cleanly::$(grep -v '^INFO: Adding \|^INFO: Registering' logs/minetweaker.log | head -c 3500 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')"; exit 1; }
             grep -q 'I:time-per-tick=250' config/pregen/base.cfg && grep -q 'I:player-limit=1' config/pregen/base.cfg || { echo "::error::config/pregen/base.cfg was not applied"; exit 1; }
+            # free-host chat ads typed into the console (MineStrator: tellraw @a ...) are dropped, other chat goes through
+            m=$(wc -l < server.log)
+            echo 'tellraw @a {"text":"Free server by MineStrator.com - MyBoxFree"}' > console
+            echo 'say YP ad test MineStrator' > console
+            echo 'say YP chat ok' > console; sleep 5
+            tail -n +$((m+1)) server.log | grep -c 'Hidden host ad' | grep -qx 2 && tail -n +$((m+1)) server.log | grep -q '\[Server\] YP chat ok' \
+              && ! tail -n +$((m+1)) server.log | grep -q '\[Server\] YP ad test' || { echo "::error::host ad filter"; tail -n +$((m+1)) server.log; exit 1; }
+            # skeletons (natural-spawn order, Epic Siege Mod AI): exactly one attack AI, the bow (fixes/ -> yp-fixes.jar)
+            grep -q 'YPTEST recipes dumped' server.log || { echo "::error::CI test mod did not run"; grep -A15 'YPTEST failed' server.log; exit 1; }
+            [ "$(grep -c 'YPTEST skeleton .*: melee=0 bow=1 ' server.log)" = 5 ] || { echo "::error::skeletons still have a melee AI next to the bow"; grep 'YPTEST skeleton' server.log; exit 1; }
+            # crafting: no HBM item hidden by another recipe; Railcraft's steel tools/armor are gone, its blade/ticket recipes moved
+            rc=0; python3 "$GITHUB_WORKSPACE/tools/recipe_conflicts.py" yp-recipes.tsv yp-ores.tsv \
+              --protect '^hbm:|^Railcraft:(part\.turbine\.blade|routing\.ticket\.gold):' > conflicts.txt || rc=$?
+            { echo "### Crafting conflicts"; echo '```'; head -n 1 conflicts.txt; grep -E 'hbm:|Railcraft:' conflicts.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            [ $rc = 0 ] || { echo "::error::$(tail -n 1 conflicts.txt)"; exit 1; }
+            ! grep -qE 'Railcraft:(tool|armor)\.steel' yp-recipes.tsv || { echo "::error::Railcraft steel tools/armor still craftable (config/railcraft/items.cfg)"; exit 1; }
+            grep -qP '\tRailcraft:part\.turbine\.blade:0\tshaped\t1\t3\t1\tore:plateSteel\tore:plateSteel\tore:plateSteel$' yp-recipes.tsv \
+              && grep -qP '\tRailcraft:routing\.ticket\.gold:0\tshapeless\t\t\t\tminecraft:paper:0\tore:nuggetGold\tore:nuggetGold$' yp-recipes.tsv \
+              || { echo "::error::fixes/ (yp-fixes.jar): new Railcraft blade/ticket recipes missing"; grep -E 'turbine\.blade|ticket\.gold' yp-recipes.tsv; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
             for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \
