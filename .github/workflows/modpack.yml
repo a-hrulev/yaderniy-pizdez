@@ -228,7 +228,7 @@ jobs:
             ! grep -qE 'Railcraft:(tool|armor)\.steel' yp-recipes.tsv || { echo "::error::Railcraft steel tools/armor still craftable (config/railcraft/items.cfg)"; exit 1; }
             grep -qP '\tRailcraft:part\.turbine\.blade:0\tshaped\t1\t3\t1\tore:plateSteel\tore:plateSteel\tore:plateSteel$' yp-recipes.tsv \
               && grep -qP '\tRailcraft:routing\.ticket\.gold:0\tshapeless\t\t\t\tminecraft:paper:0\tore:nuggetGold\tore:nuggetGold$' yp-recipes.tsv \
-              || { echo "::error::scripts/yp-recipes.zs: new Railcraft blade/ticket recipes missing"; grep -E 'turbine\.blade|ticket\.gold' yp-recipes.tsv; exit 1; }
+              || { echo "::error::fixes/ (yp-fixes.jar): new Railcraft blade/ticket recipes missing"; grep -E 'turbine\.blade|ticket\.gold' yp-recipes.tsv; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
             for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \

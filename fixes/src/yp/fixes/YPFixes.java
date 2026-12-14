@@ -2,6 +2,7 @@ package yp.fixes;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -9,6 +10,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -21,6 +23,13 @@ import java.util.List;
  * task: the skeleton ends up with melee AND bow AI at the same priority, and the melee task (earlier in the list)
  * wins most of the time. Two ticks after a skeleton appears (ESM redoes its AI on tick 1) every melee/bow attack task
  * is removed and setCombatTask() adds back the one that matches what it holds.
+ *
+ * Crafting recipes that collided with HBM (Minecraft uses the first matching recipe, so of two identical recipes only
+ * one can ever be made; checked by CI with tools/recipe_conflicts.py). Railcraft's steel tools and armor, which hid
+ * HBM's, are switched off in config/railcraft/items.cfg. Done here rather than in a CraftTweaker script: CraftTweaker
+ * 3.5.0's <item>/<ore:> brackets don't resolve on this pack's server.
+ *   - Railcraft turbine blade: 3 steel ingots in a column = HBM's steel beam (the beam won). Now 3 steel plates.
+ *   - Railcraft golden ticket: paper + gold nugget = HBM's Tem flakes (the flakes won). Now paper + 2 gold nuggets.
  */
 @Mod(modid = "ypfixes", name = "Yaderniy Pizdez fixes", version = "1.0", acceptableRemoteVersions = "*")
 public class YPFixes {
@@ -49,6 +58,47 @@ public class YPFixes {
             MinecraftForge.EVENT_BUS.register(this);
         } catch (Exception ex) {
             System.out.println("[ypfixes] skeleton fix disabled: " + ex);
+        }
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(FMLLoadCompleteEvent e) {
+        try {
+            Class<?> gr = Class.forName("cpw.mods.fml.common.registry.GameRegistry");
+            Class<?> itemCls = Class.forName("net.minecraft.item.Item");
+            Class<?> stackCls = Class.forName("net.minecraft.item.ItemStack");
+            Class<?> recipeCls = Class.forName("net.minecraft.item.crafting.IRecipe");
+            Method findItem = gr.getMethod("findItem", String.class, String.class);
+            Object blade = findItem.invoke(null, "Railcraft", "part.turbine.blade");
+            Object ticket = findItem.invoke(null, "Railcraft", "routing.ticket.gold");
+            Object paper = findItem.invoke(null, "minecraft", "paper");
+            if (blade == null || ticket == null || paper == null) {
+                System.out.println("[ypfixes] Railcraft recipes left alone: blade=" + blade + " ticket=" + ticket);
+                return;
+            }
+            Class<?> cm = Class.forName("net.minecraft.item.crafting.CraftingManager");
+            List<?> recipes = (List<?>) cm.getMethod("func_77592_b").invoke(cm.getMethod("func_77594_a").invoke(null));
+            Method output = recipeCls.getMethod("func_77571_b"), getItem = stackCls.getMethod("func_77973_b");
+            int removed = 0;
+            for (Iterator<?> it = recipes.iterator(); it.hasNext(); ) {
+                Object out = output.invoke(it.next());
+                if (out == null) continue;
+                Object item = getItem.invoke(out);
+                if (item == blade || item == ticket) { it.remove(); removed++; }
+            }
+            java.lang.reflect.Constructor<?> stack = stackCls.getConstructor(itemCls, int.class, int.class);
+            Object[] shaped = {"P", "P", "P", 'P', "plateSteel"};
+            Object[] shapeless = {stack.newInstance(paper, 1, 0), "nuggetGold", "nuggetGold"};
+            Object r1 = Class.forName("net.minecraftforge.oredict.ShapedOreRecipe")
+                    .getConstructor(stackCls, Object[].class).newInstance(stack.newInstance(blade, 1, 0), shaped);
+            Object r2 = Class.forName("net.minecraftforge.oredict.ShapelessOreRecipe")
+                    .getConstructor(stackCls, Object[].class).newInstance(stack.newInstance(ticket, 1, 0), shapeless);
+            Method add = gr.getMethod("addRecipe", recipeCls);
+            add.invoke(null, r1);
+            add.invoke(null, r2);
+            System.out.println("[ypfixes] Railcraft blade/ticket recipes replaced (" + removed + " removed)");
+        } catch (Exception ex) {
+            System.out.println("[ypfixes] Railcraft recipes left alone: " + ex);
         }
     }
 

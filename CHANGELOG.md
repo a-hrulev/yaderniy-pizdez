@@ -8,7 +8,7 @@
 - **Railcraft steel tools and armor removed** (`config/railcraft/items.cfg`): same recipes as HBM's, and Railcraft's
   sword/shovel/axe/hoe won, so HBM's couldn't be crafted. Machines that used the steel shovel take an iron one.
   / Стальные инструменты и броня Railcraft удалены.
-- `scripts/yp-recipes.zs`: Railcraft turbine blade = 3 steel plates (3 steel ingots made HBM's steel beam), golden
+- `yp-fixes.jar` also changes recipes: Railcraft turbine blade = 3 steel plates (3 steel ingots made HBM's steel beam), golden
   ticket = paper + 2 gold nuggets (paper + 1 made HBM's Tem flakes). / Новые рецепты лопатки турбины и золотого билета.
 - CI: a test mod dumps every crafting recipe and fails if an HBM item is hidden by another recipe
   (`tools/recipe_conflicts.py`), and checks naturally spawned skeletons end up with only the bow AI.

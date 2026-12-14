@@ -56,7 +56,7 @@ Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md
   mostly walked up and punched. The pack's own small mod (`mods/yp-fixes.jar`, source in [`fixes/`](fixes)) removes it.
 - **Steel tools / armor are HBM's:** Railcraft's (same recipes, they won for the sword, shovel, axe and hoe) are off
   (`railcraft/items.cfg`). Railcraft recipes that HBM's hid: turbine blade = **3 steel plates** in a column, golden
-  ticket = paper + **2** gold nuggets (`scripts/yp-recipes.zs`). CI fails if an HBM item can't be crafted.
+  ticket = paper + **2** gold nuggets (also `yp-fixes.jar`). CI fails if an HBM item can't be crafted.
 - **Death** (GraveStone): your items go into a grave at the death spot (plus a death note with the coordinates). XP is
   not kept — this 1.7.10 grave mod has no option for it; vanilla XP orbs still drop.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
