@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — update (pack 1.1.2)
+
+- Angelica: `angelica-2.2.52.jar` → `angelica-2.2.54.jar`
+- ServerUtilities: `ServerUtilities-2.5.11.jar` → `ServerUtilities-2.5.12.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.29-GTNH.jar` → `NotEnoughItems-2.9.31-GTNH.jar`
+- ModularUI2: `modularui2-2.4.6-1.7.10.jar` → `modularui2-2.4.7-1.7.10.jar`
+- Controlling: `controlling-2.2.2.jar` → `controlling-2.2.3.jar`
+
 ## 2026-12-14 — Skeletons shoot, HBM steel tools craftable
 
 - **Skeletons** use their bows again: Epic Siege Mod gave naturally spawned skeletons a melee AI next to the bow (it

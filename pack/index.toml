@@ -151,7 +151,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "562802fd5a09c908b6f61494e70f1975fb3ad8d9e11f6d8c1eb2a68b514c6548"
+hash = "13192e95809f2febeda929e84e95fcfa2be46bfae6b633ffe016ef29e96288d1"
 metafile = true
 
 [[files]]
@@ -221,7 +221,7 @@ metafile = true
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "f53829ed5812b4dc8baf95c15b10c342ff5dcc25d4a1dbf95a900b46e53547de"
+hash = "ec617d16feb240ec17e2628f13b2742da9efb4202a1fff249bade2807e68c425"
 metafile = true
 
 [[files]]
@@ -326,7 +326,7 @@ metafile = true
 
 [[files]]
 file = "mods/modularui2.pw.toml"
-hash = "9686138849301380cd2abf18e994406ad936bd769e20853d7857f8e40ccbf830"
+hash = "04d2e84d4c1d028329734eb66160550f417923dbf098a7d94f735eaa5926e430"
 metafile = true
 
 [[files]]
@@ -351,7 +351,7 @@ metafile = true
 
 [[files]]
 file = "mods/notenoughitems.pw.toml"
-hash = "b2c6ccb326080b50d7969722397f64e7e48730461d9584b622323e3bdaee3686"
+hash = "27d01fb268fc4bd54a68c0fc7d1b669060d9a0f3e47e487e6018ca6cf36c2ec0"
 metafile = true
 
 [[files]]
@@ -401,7 +401,7 @@ metafile = true
 
 [[files]]
 file = "mods/serverutilities.pw.toml"
-hash = "e9243c9b2f4b136e02567e15d57ef46e7de772c2878694f6ff57ef61582c833c"
+hash = "9ee2a07490725992d33d771ff263f6ef92ee28c4367c4b3f6e8b6d202b1230da"
 metafile = true
 
 [[files]]
