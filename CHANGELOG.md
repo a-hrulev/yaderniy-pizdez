@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-14 — Skeletons shoot, HBM steel tools craftable
+
+- **Skeletons** use their bows again: Epic Siege Mod gave naturally spawned skeletons a melee AI next to the bow (it
+  swaps the melee AI before the bow is handed out; "Animals Retaliate" adds another). New pack mod `yp-fixes.jar`
+  (source `fixes/`, built by CI) leaves only the AI that matches the held item. / Скелеты снова стреляют из лука.
+- **Railcraft steel tools and armor removed** (`config/railcraft/items.cfg`): same recipes as HBM's, and Railcraft's
+  sword/shovel/axe/hoe won, so HBM's couldn't be crafted. Machines that used the steel shovel take an iron one.
+  / Стальные инструменты и броня Railcraft удалены.
+- `scripts/yp-recipes.zs`: Railcraft turbine blade = 3 steel plates (3 steel ingots made HBM's steel beam), golden
+  ticket = paper + 2 gold nuggets (paper + 1 made HBM's Tem flakes). / Новые рецепты лопатки турбины и золотого билета.
+- CI: a test mod dumps every crafting recipe and fails if an HBM item is hidden by another recipe
+  (`tools/recipe_conflicts.py`), and checks naturally spawned skeletons end up with only the bow AI.
+- Existing worlds: loading asks once about the removed Railcraft items (server: `jvmArgs=-Dfml.queryResult=confirm`
+  in `launcher.properties` for one start). / Существующий мир один раз спросит про удалённые предметы.
+
 ## 2026-12-12 — Server launcher: host ad filter, EULA hint
 
 - `server.jar` drops chat commands typed in by a free host's panel that mention `minestrator, mybox, flexcore, smartbackup`

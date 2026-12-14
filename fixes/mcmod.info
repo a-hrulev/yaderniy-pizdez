@@ -1,0 +1,9 @@
+[{
+  "modid": "ypfixes",
+  "name": "Yaderniy Pizdez fixes",
+  "description": "Small fixes for the Yaderniy Pizdez pack: skeletons shoot their bows again (Epic Siege Mod left them with a melee AI too).",
+  "version": "1.0",
+  "mcversion": "1.7.10",
+  "url": "https://github.com/a-hrulev/yaderniy-pizdez",
+  "authorList": ["Yaderniy Pizdez"]
+}]
