@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — update (pack 1.1.3)
+
+- Angelica: `angelica-2.2.54.jar` → `angelica-2.2.55.jar`
+- OpenComputers: `OpenComputers-1.13.4-GTNH.jar` → `OpenComputers-1.13.5-GTNH.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.31-GTNH.jar` → `NotEnoughItems-2.9.32-GTNH.jar`
+
 ## 2026-12-14 — update (pack 1.1.2)
 
 - Angelica: `angelica-2.2.52.jar` → `angelica-2.2.54.jar`

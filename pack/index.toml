@@ -151,7 +151,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "13192e95809f2febeda929e84e95fcfa2be46bfae6b633ffe016ef29e96288d1"
+hash = "7db89f929c4f46adc0b798a75616923cfa168782e28cf4b609a1f9e9f39c01f1"
 metafile = true
 
 [[files]]
@@ -351,7 +351,7 @@ metafile = true
 
 [[files]]
 file = "mods/notenoughitems.pw.toml"
-hash = "27d01fb268fc4bd54a68c0fc7d1b669060d9a0f3e47e487e6018ca6cf36c2ec0"
+hash = "57e10521dc9def3b58b9c1a4118c483de86dee7ebe4989a6bd1c7a164e7ff398"
 metafile = true
 
 [[files]]
@@ -361,7 +361,7 @@ metafile = true
 
 [[files]]
 file = "mods/opencomputers.pw.toml"
-hash = "15efe1d85c6cf5a33fb75b0e7dd4654bf44ea9307d9aff657549ddd5a4e8e2a8"
+hash = "fed03f1df7e6d04c4d9aff51d1b76d24d0f866a3ae1f45738e62a9a0c63dd460"
 metafile = true
 
 [[files]]
