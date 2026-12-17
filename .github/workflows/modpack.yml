@@ -237,7 +237,7 @@ jobs:
             # Railcraft copper/lead/steel stairs+slabs take any metal block (Railcraft's own blocks lose "9 ingots" to HBM's)
             [ "$(grep -cP '\tRailcraft:(stair|slab):(40|42|43)\tshaped\t.*\tore:block(Copper|Lead|Steel)(\t|$)' yp-recipes.tsv)" = 6 ] \
               && ! grep -qP '\tRailcraft:(stair|slab):(40|42|43)\tshaped\t.*\tRailcraft:cube:' yp-recipes.tsv \
-              || { echo "::error::fixes/ (yp-fixes.jar): Railcraft metal stairs/slabs still need Railcraft's uncraftable blocks"; grep -P 'Railcraft:(stair|slab):(40|42|43)\t' yp-recipes.tsv; exit 1; }
+              || { echo "::error::fixes/ (yp-fixes.jar): Railcraft metal stairs/slabs still need Railcraft's uncraftable blocks"; grep -a ypfixes server.log logs/fml-server-latest.log 2>/dev/null | head; grep -P 'Railcraft:(stair|slab):(40|42|43)\t' yp-recipes.tsv; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
             for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \
