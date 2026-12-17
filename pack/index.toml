@@ -456,7 +456,7 @@ metafile = true
 
 [[files]]
 file = "mods/yp-fixes.jar"
-hash = "7ebe8af8c893dd0cd89677640dabd25f6d72af2d3dce7dc74d9758aa585bce03"
+hash = "78a0c73594487e892da30150a2c89807ab922f8c22eaaab30c85b3a907eecc19"
 
 [[files]]
 file = "mods/zombie-awareness.pw.toml"
