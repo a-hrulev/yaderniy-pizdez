@@ -76,4 +76,6 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - packwiz-installer 403 is a flake → rerun after ~60 s. "Duplicate tweaker class MixinTweaker" and spark
   `ThreadDumper` NPE in logs are pre-existing.
 - Index refresh: `python3 -c "import sys; sys.path.insert(0,'tools'); import pack; s,_=pack.load_entries(); pack.refresh_index(s)"`.
+- Recipe-list reflection: match the output item before calling `getItemDamage()` — some recipes have null-item
+  outputs and it throws. Push paths that trigger CI: mods.toml, pack/, tools/, server/, fixes/, the workflow.
 - Temporary probes: add a TEMP step that commits CI output, read it, then remove the step and the files.
