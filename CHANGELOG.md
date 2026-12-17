@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 — update (pack 1.1.4)
+
+- GTNHLib: `gtnhlib-0.12.18.jar` → `gtnhlib-0.12.19.jar`
+- Hodgepodge: `hodgepodge-2.8.24.jar` → `hodgepodge-2.8.26.jar`
+- Hbm's Nuclear Tech Mod: `HBM-NTM-.1.0.27_X5896.jar` → `HBM-NTM-.1.0.27_X5911.jar`
+- Et Futurum Requiem: `etfuturum-2.7.9-GTNH.jar` → `etfuturum-2.7.10-GTNH.jar`
+- Controlling: `controlling-2.2.3.jar` → `controlling-2.2.4.jar`
+
 ## 2026-12-16 — `update-now`, config review
 
 - **Workflow:** new *Run workflow → `update-now`*: updates the mods and commits straight to main (version bump +

@@ -1,8 +1,8 @@
 name = "GTNHLib"
-filename = "gtnhlib-0.12.18.jar"
+filename = "gtnhlib-0.12.19.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.18/gtnhlib-0.12.18.jar"
+url = "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.19/gtnhlib-0.12.19.jar"
 hash-format = "sha256"
-hash = "95cb6f4818001f1cbeac1fc44de754f0f5a148efa4cb184dc4ac11d30f32a6a3"
+hash = "c56186b940b71171c6e307032fc99a06063df9eb93b16e3ffd2b19d103ec7e72"
