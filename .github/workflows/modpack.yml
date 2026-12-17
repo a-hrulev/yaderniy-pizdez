@@ -172,6 +172,10 @@ jobs:
           # new world without a seed of its own -> the pack's seed (the boot test below checks that an own seed is kept)
           (cd /tmp/setup && "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare && grep -qx 'level-seed=4826673760895057785' server.properties) \
             || { echo "::error::pack seed not applied to a new world"; cat /tmp/setup/server.properties; exit 1; }
+          # FML's missing-blocks prompt wants "/fml confirm"; hosting panels drop the "/" -> the launcher adds it back
+          printf 'public class T { public static void main(String[] a) { for (String s : new String[]{"fml confirm\\n", "FML  Confirm\\r\\n", "/fml cancel\\n", "//fml confirm\\n"}) System.out.print(yp.Launcher.fmlAnswer(s)); System.out.print(yp.Launcher.fmlAnswer("say fml confirm\\n")); } }' > /tmp/T.java
+          FA=$("$JAVA_HOME_25_X64/bin/java" -cp /tmp/launcher /tmp/T.java)
+          [ "$FA" = "$(printf '/fml confirm\n/fml confirm\n/fml cancel\n/fml confirm\nnull')" ] || { echo "::error::launcher fmlAnswer() wrong: $FA"; exit 1; }
           J8=$(cd /tmp/setup && "$JAVA_HOME_8_X64/bin/java" -jar server.jar 2>&1 || true)
           echo "$J8" | grep -q 'needs Java 21 or 25' || { echo "::error::launcher did not reject Java 8: $J8"; exit 1; }
           bash "$GITHUB_WORKSPACE/server/install-forge.sh" "$JAVA_HOME_8_X64/bin/java"
@@ -186,7 +190,7 @@ jobs:
           "$JAVA_HOME_25_X64/bin/jar" --create --file mods/yptest.jar -C /tmp/yptest .
           mkfifo console; sleep infinity > console &
           # started like a hosting panel does: java -Xmx<plan> -jar server.jar (it syncs the pack, then starts lwjgl3ify)
-          "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -jar server.jar < console > server.log 2>&1 &
+          "$JAVA_HOME_25_X64/bin/java" -Xms128M -Xmx5G -Dfml.queryResult=confirm -jar server.jar -Dyp.ciArg=1 < console > server.log 2>&1 &
           PID=$!
           for i in $(seq 1 180); do
             if grep -q 'Done (' server.log; then echo "Server started"; break; fi
@@ -194,6 +198,8 @@ jobs:
             sleep 5
           done
           if grep -q 'Done (' server.log; then
+            # -D flags given to server.jar (before or after -jar, as panels do) must reach Forge
+            grep -q 'Extra JVM arguments.*-Dyp.ciArg=1, -Dfml.queryResult=confirm' server.log || { echo "::error::launcher did not pass -Dfml.queryResult on to Forge"; grep -a launcher server.log | head; exit 1; }
             # new world: the launcher typed the autoPregen command; it must finish and clear the marker file
             for i in $(seq 1 40); do grep -q 'Auto-pregen finished' server.log && break; sleep 3; done
             grep -q '\[launcher\] > pregen start gen radius YPAuto' server.log && grep -q 'Auto-pregen finished' server.log && [ ! -f yp-pregen.todo ] \
@@ -223,6 +229,13 @@ jobs:
             echo 'say YP chat ok' > console; sleep 5
             tail -n +$((m+1)) server.log | grep -c 'Hidden host ad' | grep -qx 2 && tail -n +$((m+1)) server.log | grep -q '\[Server\] YP chat ok' \
               && ! tail -n +$((m+1)) server.log | grep -q '\[Server\] YP ad test' || { echo "::error::host ad filter"; tail -n +$((m+1)) server.log; exit 1; }
+            # /warmup (yp-fixes): shows the world day; console/ops change this world's extra warm-up days (world/yp-warmup.properties)
+            m=$(wc -l < server.log)
+            echo 'warmup add 15' > console; sleep 2; echo 'warmup remove 5' > console; sleep 2; echo 'warmup' > console; sleep 4
+            tail -n +$((m+1)) server.log | grep -q 'World day 1\. Warm-up: 46 days (31 + 15), hardcore mobs from day 47 (in 46 days)\. Mobs now: warm-up\.' \
+              && tail -n +$((m+1)) server.log | grep -q 'World day 1\. Warm-up: 41 days (31 + 10), hardcore mobs from day 42 (in 41 days)\.' \
+              && grep -qx 'extraDays=10' world/yp-warmup.properties \
+              || { echo "::error::/warmup command (fixes/WarmupCommand.java)"; tail -n +$((m+1)) server.log | tail -n 20; cat world/yp-warmup.properties; exit 1; }
             # skeletons (natural-spawn order, Epic Siege Mod AI): exactly one attack AI, the bow (fixes/ -> yp-fixes.jar)
             grep -q 'YPTEST recipes dumped' server.log || { echo "::error::CI test mod did not run"; grep -A15 'YPTEST failed' server.log; exit 1; }
             [ "$(grep -c 'YPTEST skeleton .*: melee=0 bow=1 ' server.log)" = 5 ] || { echo "::error::skeletons still have a melee AI next to the bow"; grep 'YPTEST skeleton' server.log; exit 1; }
@@ -246,6 +259,12 @@ jobs:
               ! grep -qF "$w" logs/fml-server-latest.log || { echo "::error::log still shows: $w"; grep -F "$w" logs/fml-server-latest.log | head -3; exit 1; }
             done
             grep -q 'ae2fc' logs/fml-server-latest.log || { echo "::error::AE2FluidCraft-Rework did not load"; exit 1; }
+            # the launcher adds the world's /warmup extra days to hardcoreDay (hardcoreDay=0 + 10 -> still warm-up on day 1)
+            printf 'hardcoreDay=0\n' >> launcher.properties
+            "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare0.log
+            grep -q 'Mobs: easy warm-up, world day 1 of 10 (0 + 10 days, /warmup); hardcore from day 11' prepare0.log \
+              || { echo "::error::launcher ignored world/yp-warmup.properties"; cat prepare0.log; exit 1; }
+            rm world/yp-warmup.properties
             # mobs: from day 32 the launcher copies hardcore/ over config/ (simulated with hardcoreDay=0 on this day-1 world)
             printf 'hardcoreDay=0\n' >> launcher.properties
             "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare.log
@@ -273,7 +292,7 @@ jobs:
             grep -q 'B:raiseMaxRenderDistance=true' config/archaicfix.cfg || { echo "::error::archaicfix raiseMaxRenderDistance not set"; exit 1; }
             # ServerUtilities' /pregen must stay off, else it hides Chunk Pregenerator's /pregen
             grep -q 'B:pregen=false' serverutilities/serverutilities.cfg || { echo "::error::serverutilities.cfg: pregen not false"; cat serverutilities/serverutilities.cfg; exit 1; }
-            grep -q 'S:backup_timer=2h' serverutilities/serverutilities.cfg && grep -q 'I:backups_to_keep=6' serverutilities/serverutilities.cfg && grep -q 'I:max_folder_size=3' serverutilities/serverutilities.cfg \
+            grep -q 'S:backup_timer=15m' serverutilities/serverutilities.cfg && grep -q 'I:backups_to_keep=3' serverutilities/serverutilities.cfg && grep -q 'I:max_folder_size=0' serverutilities/serverutilities.cfg \
               || { echo "::error::serverutilities.cfg: backup settings not applied"; grep -A30 '^backups' serverutilities/serverutilities.cfg; exit 1; }
           else
             kill $PID 2>/dev/null || true

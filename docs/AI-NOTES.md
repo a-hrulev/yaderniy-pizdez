@@ -18,6 +18,10 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
   defaults, whitelist, seed only while no `world/level.dat`, ad filter for MineStrator `tellraw`, mob phase switch,
   ArchaicFix `raiseMaxRenderDistance=true` server-only). Settings in `launcher.properties`: `mobMode`
   (auto/easy/hard), `hardcoreDay=31`, `autoPregen`, `hostAdFilter`, `packUrl`, `memory`, `jvmArgs`.
+- `/warmup` (yp-fixes `WarmupCommand`, dedicated server only, ICommand via java.lang.reflect.Proxy): shows world day
+  (DayTime/24000, `/time set` resets it) + hardcore start; ops `add|remove|set N` write `<world>/yp-warmup.properties`
+  `extraDays=N`, which the launcher adds to `hardcoreDay` on the next start (per world). Owner asked for +15 days on the
+  current world (they run `/warmup add 15` themselves after uploading the new server.jar + pack update).
 - Mob phases: `pack/config` = easy (days 0–31, near vanilla, occasional block breaking), `pack/hardcore/config` =
   hard (ESM, SpecialAI, ZombieAwareness), applied by the launcher after `hardcoreDay`.
 - `fixes/` → `pack/mods/yp-fixes.jar` (built by CI): skeleton melee-AI fix; Railcraft recipes HBM hid (turbine blade =
@@ -40,7 +44,7 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Server: `allow-flight=true`, `difficulty=hard`, `max-players=2`, `online-mode=false`, `view-distance=24`,
   motd "Ядерный Пиздец, или история о том как мы обдолбались Ураном-235", whitelist the two players, seed
   `4826673760895057785` for new worlds (a custom seed must survive). Never auto-accept the EULA.
-  Backups (ServerUtilities): every 2 h, keep 6, max 3 GB; its `/pregen` off (Chunk Pregenerator's wins).
+  Backups (ServerUtilities): every 15 min, keep 3, no size limit (owner's choice 2026-12); its `/pregen` off (Chunk Pregenerator's wins).
 - Mobs (hard): no x-ray beyond 16, no charged creepers, napalm kept, spotting ranges unchanged, no extra spawns,
   villager targeting kept, ESM pathing cap unlimited, concrete holds, bare-handed zombies dig below cobblestone.
   Rejected: x-ray 64, charged creepers, higher ZA ranges, extra hard-phase spawns, ignoring villagers.
@@ -59,11 +63,12 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Shared ore names (copper/lead/steel/sulfur/saltpeter) between Railcraft and HBM: crafting 9 ingots gives HBM's
   block; Railcraft's own blocks are uncraftable (stairs/slabs fixed).
 - HBM render-distance clamp is skipped with Angelica loaded — not an issue.
-- Questionnaire: `docs/config-questionnaire.md` (27 questions). Awaiting answers.
+- Questionnaire: `docs/config-questionnaire.md` (27 questions), answered in chat: **keep everything as is** (all
+  (a)). Q1: owner would only drop Railcraft ores if existing ones turned into HBM ores — they don't (disabled ore
+  blocks become air in generated chunks), so Railcraft ores stay. Don't re-ask these.
 
 ## Open items
 
-- Owner's answers to the config questionnaire.
 - Transport mods (request 24, report only): recommended Flan's Mod Ultimate Stuff Edition + one car pack + one plane
   pack; owner hasn't chosen.
 - HBM logic-block bug: only a report template (`docs/hbm-logic-block-issue.md`); don't file upstream.
@@ -78,4 +83,7 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Index refresh: `python3 -c "import sys; sys.path.insert(0,'tools'); import pack; s,_=pack.load_entries(); pack.refresh_index(s)"`.
 - Recipe-list reflection: match the output item before calling `getItemDamage()` — some recipes have null-item
   outputs and it throws. Push paths that trigger CI: mods.toml, pack/, tools/, server/, fixes/, the workflow.
+- FML 1.7.10 "missing blocks/items" prompt only matches exactly `/fml confirm`; MineStrator's console drops the `/`.
+  The launcher rewrites `fml confirm/cancel` and forwards `-D` flags given to server.jar (JVM flags or after `-jar`).
+  Launcher changes reach the server only after a merge to main (release.yml) and re-uploading `server.jar`.
 - Temporary probes: add a TEMP step that commits CI output, read it, then remove the step and the files.

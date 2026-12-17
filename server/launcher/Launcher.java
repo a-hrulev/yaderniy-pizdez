@@ -22,6 +22,7 @@ import java.util.zip.ZipInputStream;
  *      Chunk Pregenerator reports "All Tasks Completed", later starts type "pregen continue".
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
  *   mobMode=auto|easy|hard  hardcoreDay=31  autoPregen=<commands separated by ;>  (autoPregen= empty: off)
+ *   (per world: <world>/yp-warmup.properties extraDays=N adds N warm-up days; in game: /warmup [add|remove|set N])
  *   hostAdFilter=<words separated by ,>  (chat commands from the panel console mentioning them are dropped; empty: off)
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
  */
@@ -82,7 +83,14 @@ public final class Launcher {
             mem = Math.max(1024, mb * 85 / 100) + "M";
         }
         List<String> cmd = new ArrayList<String>(Arrays.asList(java, "-Xms" + mem, "-Xmx" + mem, "@java9args.txt"));
-        for (String a : p.getProperty("jvmArgs", "").trim().split("\\s+")) if (!a.isEmpty()) cmd.add(a);
+        List<String> extra = new ArrayList<String>();
+        for (String a : p.getProperty("jvmArgs", "").trim().split("\\s+")) if (!a.isEmpty()) extra.add(a);
+        // -Dfml.queryResult=... typed into the panel's own startup/JVM flags lands on THIS jvm: pass it on to Forge
+        for (String a : args) if (a.startsWith("-D") && !extra.contains(a)) extra.add(a);  // panels that append flags after the jar
+        String query = System.getProperty("fml.queryResult");
+        if (query != null && !extra.toString().contains("-Dfml.queryResult=")) extra.add("-Dfml.queryResult=" + query);
+        if (!extra.isEmpty()) say("Extra JVM arguments / Доп. аргументы JVM: " + extra);
+        cmd.addAll(extra);
         cmd.addAll(Arrays.asList("-jar", FORGE_PATCHES, "nogui"));
         boolean newWorld = !new File(levelName(), "level.dat").isFile();
         prepare();
@@ -132,7 +140,10 @@ public final class Launcher {
      */
     private static void mobMode() throws IOException {
         String mode = props.getProperty("mobMode", "auto").trim().toLowerCase(Locale.ROOT);
-        int hardDay = Integer.parseInt(props.getProperty("hardcoreDay", "31").trim());
+        int baseDay = Integer.parseInt(props.getProperty("hardcoreDay", "31").trim());
+        int extra = warmupExtraDays(new File(levelName()));
+        int hardDay = Math.max(0, baseDay + extra);
+        String extraNote = extra == 0 ? "" : " (" + baseDay + (extra > 0 ? " + " : " - ") + Math.abs(extra) + " days, /warmup)";
         long day = worldDay(new File(levelName(), "level.dat"));
         boolean hard = mode.equals("hard") || (!mode.equals("easy") && day >= hardDay);
         File src = new File("hardcore");
@@ -161,12 +172,30 @@ public final class Launcher {
                             + " / не удалось вернуть конфиги разминки, пока хардкор");
                 }
             }
-            say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + "; hardcore from day "
+            say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + extraNote + "; hardcore from day "
                     + (hardDay + 1) + " (applied on a server start)"
                     + " / Мобы: лёгкая разминка, день " + (day < 0 ? 1 : day + 1) + " из " + hardDay
                     + "; хардкор с " + (hardDay + 1) + "-го дня (включается при запуске сервера)");
         }
     }
+
+    /**
+     * Extra warm-up days of one world: extraDays= in <world>/yp-warmup.properties (written by the pack's /warmup command,
+     * can be edited by hand; negative = shorter). Lives in the world folder, so a new world starts at hardcoreDay again.
+     */
+    public static int warmupExtraDays(File worldDir) {
+        File f = new File(worldDir, WARMUP_FILE);
+        if (!f.isFile()) return 0;
+        try {
+            String v = load(new FileInputStream(f)).getProperty("extraDays", "0").trim();
+            return v.isEmpty() ? 0 : Integer.parseInt(v);
+        } catch (Exception e) {
+            say("WARNING: " + f + " unreadable (" + e + "), no extra warm-up days / файл не читается");
+            return 0;
+        }
+    }
+
+    static final String WARMUP_FILE = "yp-warmup.properties";
 
     /** Day counter of a world (level.dat "DayTime" / 24000, sleeping included), -1 without a world. */
     static long worldDay(File levelDat) {
@@ -360,6 +389,11 @@ public final class Launcher {
                             line.write(b[i]);
                             if (b[i] != '\n') continue;
                             String l = new String(line.toByteArray(), StandardCharsets.UTF_8);
+                            String fml = fmlAnswer(l);
+                            if (fml != null) {  // FML's missing-blocks prompt only accepts "/fml confirm", panels drop the "/"
+                                line.reset();
+                                line.write(fml.getBytes(StandardCharsets.UTF_8));
+                            }
                             if (isHostAd(l)) {
                                 say("Hidden host ad / Скрыта реклама хостинга: " + (l.trim().length() > 120 ? l.trim().substring(0, 120) + "..." : l.trim()));
                             } else synchronized (toServer) { line.writeTo(toServer); toServer.flush(); }
@@ -402,6 +436,13 @@ public final class Launcher {
             }
         }
         return proc.waitFor();
+    }
+
+    /** "fml confirm" / "fml cancel" typed without the slash (or with extra slashes/spaces) -> "/fml confirm\n", else null. */
+    public static String fmlAnswer(String line) {
+        String l = line.trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
+        while (l.startsWith("/")) l = l.substring(1);
+        return l.equals("fml confirm") || l.equals("fml cancel") ? "/" + l + "\n" : null;
     }
 
     /** A chat command (tellraw @a ..., say ...) that mentions the hosting company: the free plan's chat ads. */

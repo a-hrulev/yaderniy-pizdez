@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-17 — server backups every 15 minutes
+
+- ServerUtilities: a backup every **15 min** while someone plays, the newest **3** kept, no folder size limit (was every
+  2 h, 6 kept, max 3 GB). / Бэкапы каждые 15 минут, хранятся 3 последних, без лимита размера.
+
+## 2026-12-17 — `/warmup`: day count and warm-up length (server)
+
+- New server command `/warmup` (in `yp-fixes.jar`): shows the world day, when hardcore mobs start and the current mode.
+  Ops / console: `/warmup add|remove|set <days>` changes this world's warm-up (stored in `world/yp-warmup.properties`,
+  `extraDays=`; also editable by hand). The launcher adds it to `hardcoreDay` on the next start. CI tests both.
+  / Новая команда `/warmup`: день мира, начало хардкора; операторы добавляют/убирают дни разминки.
+
+## 2026-12-17 — server "missing blocks/items" prompt
+
+- **Fixed** (`server.jar`): FML only accepts `/fml confirm` with the slash, and the panel console drops it, so the
+  server waited forever. The launcher now turns `fml confirm` / `fml cancel` into the right command, and passes
+  `-Dfml.queryResult=...` from the panel's JVM flags on to Forge. Re-upload `server.jar` from the release.
+  / Запрос «missing blocks/items» на сервере: теперь работает `fml confirm` из консоли панели; загрузите новый `server.jar`.
+
 ## 2026-12-17 — update (pack 1.1.4)
 
 - GTNHLib: `gtnhlib-0.12.18.jar` → `gtnhlib-0.12.19.jar`

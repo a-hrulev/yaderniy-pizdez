@@ -52,6 +52,11 @@ Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md
     counts) — after day 31 simply restart the server once; its console says `Mobs: HARDCORE`. Force a mode:
     `mobMode=easy` / `mobMode=hard` in `launcher.properties`, change the day with `hardcoreDay=31`. **Singleplayer** always
     uses the warm-up settings.
+  - **Day count / longer or shorter warm-up (server):** `/warmup` shows the world day, when hardcore starts and the mode
+    now (anyone can use it). Ops / the console: `/warmup add 15`, `/warmup remove 5`, `/warmup set 0` (extra warm-up days
+    for this world; negative = shorter). Stored in `world/yp-warmup.properties` (`extraDays=15`, editable while the server
+    is stopped); a new world starts from 31 again. Applies on the next server restart. Don't use `/time set` — it resets
+    the day counter (`/time add` is fine, it moves it forward).
 - **Skeletons shoot again:** Epic Siege Mod left naturally spawned skeletons with a melee AI next to the bow, so they
   mostly walked up and punched. The pack's own small mod (`mods/yp-fixes.jar`, source in [`fixes/`](fixes)) removes it.
 - **Steel tools / armor are HBM's:** Railcraft's (same recipes, they won for the sword, shovel, axe and hoe) are off
@@ -102,7 +107,7 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 | Chunks update late after explosions | *Video Settings → Performance → Always Defer Chunk Updates → off* (costs FPS). |
 | Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt`). It comes back with defaults; pack configs come back from the pack on the next launch. |
 | Mod settings I changed got reset | That file is a pack rule (table above) and the pack updated it. Change it in the repo. |
-| "Missing blocks/items" prompt on world load | The pack removed a mod or items (e.g. Railcraft's steel tools). Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
+| "Missing blocks/items" prompt on world load | The pack removed a mod or items (e.g. Railcraft's steel tools). Back up the world, then confirm. Server (`server.jar`): type `fml confirm` in the console (with or without `/`), or put `jvmArgs=-Dfml.queryResult=confirm` in `launcher.properties` for one start (the panel's JVM flags work too). `start.sh`: `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Crash | Send `crash-reports/…txt` and `logs/fml-client-latest.log` via [mclo.gs](https://mclo.gs). |
 
 ## Server on a hosting panel (Acore Hosting and other Pterodactyl-style panels) — once
@@ -140,7 +145,7 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
   `hostAdFilter=word1,word2`.
 - **Already started once?** The settings above (not the whitelist) are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start.
-- **Backups:** ServerUtilities makes one every **2 h** while someone plays (`backups/`, 6 kept, never more than 3 GB;
+- **Backups:** ServerUtilities makes one every **15 min** while someone plays (`backups/`, newest 3 kept, no size limit;
   `/backup start` = now). Before big changes also use the panel's *Backups* tab (that copy is off the server's disk).
 - **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
   `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"
