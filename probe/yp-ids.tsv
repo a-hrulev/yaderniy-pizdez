@@ -1,0 +1,420 @@
+potion	1	net.minecraft.potion.Potion	potion.moveSpeed
+potion	2	net.minecraft.potion.Potion	potion.moveSlowdown
+potion	3	net.minecraft.potion.Potion	potion.digSpeed
+potion	4	net.minecraft.potion.Potion	potion.digSlowDown
+potion	5	net.minecraft.potion.PotionAttackDamage	potion.damageBoost
+potion	6	net.minecraft.potion.PotionHealth	potion.heal
+potion	7	net.minecraft.potion.PotionHealth	potion.harm
+potion	8	net.minecraft.potion.Potion	potion.jump
+potion	9	net.minecraft.potion.Potion	potion.confusion
+potion	10	net.minecraft.potion.Potion	potion.regeneration
+potion	11	net.minecraft.potion.Potion	potion.resistance
+potion	12	net.minecraft.potion.Potion	potion.fireResistance
+potion	13	net.minecraft.potion.Potion	potion.waterBreathing
+potion	14	net.minecraft.potion.Potion	potion.invisibility
+potion	15	net.minecraft.potion.Potion	potion.blindness
+potion	16	net.minecraft.potion.Potion	potion.nightVision
+potion	17	net.minecraft.potion.Potion	potion.hunger
+potion	18	net.minecraft.potion.PotionAttackDamage	potion.weakness
+potion	19	net.minecraft.potion.Potion	potion.poison
+potion	20	net.minecraft.potion.Potion	potion.wither
+potion	21	net.minecraft.potion.PotionHealthBoost	potion.healthBoost
+potion	22	net.minecraft.potion.PotionAbsoption	potion.absorption
+potion	23	net.minecraft.potion.PotionHealth	potion.saturation
+potion	24	iguanaman.hungeroverhaul.potion.PotionWellFed	potion.wellfedPotion
+potion	62	com.hbm.potion.HbmPotion	potion.hbm_taint
+potion	63	com.hbm.potion.HbmPotion	potion.hbm_radiation
+potion	64	com.hbm.potion.HbmPotion	potion.hbm_bang
+potion	65	com.hbm.potion.HbmPotion	potion.hbm_mutation
+potion	66	com.hbm.potion.HbmPotion	potion.hbm_radx
+potion	67	com.hbm.potion.HbmPotion	potion.hbm_lead
+potion	68	com.hbm.potion.HbmPotion	potion.hbm_radaway
+potion	69	com.hbm.potion.HbmPotion	potion.hbm_estradiol
+potion	70	com.hbm.potion.HbmPotion	potion.hbm_phosphorus
+potion	71	com.hbm.potion.HbmPotion	potion.hbm_stability
+potion	72	com.hbm.potion.HbmPotion	potion.hbm_potionsickness
+potion	73	com.hbm.potion.HbmPotion	potion.hbm_death
+enchantment	0	net.minecraft.enchantment.EnchantmentProtection	null
+enchantment	1	net.minecraft.enchantment.EnchantmentProtection	null
+enchantment	2	net.minecraft.enchantment.EnchantmentProtection	null
+enchantment	3	net.minecraft.enchantment.EnchantmentProtection	null
+enchantment	4	net.minecraft.enchantment.EnchantmentProtection	null
+enchantment	5	net.minecraft.enchantment.EnchantmentOxygen	oxygen
+enchantment	6	net.minecraft.enchantment.EnchantmentWaterWorker	waterWorker
+enchantment	7	net.minecraft.enchantment.EnchantmentThorns	thorns
+enchantment	16	net.minecraft.enchantment.EnchantmentDamage	null
+enchantment	17	net.minecraft.enchantment.EnchantmentDamage	null
+enchantment	18	net.minecraft.enchantment.EnchantmentDamage	null
+enchantment	19	net.minecraft.enchantment.EnchantmentKnockback	knockback
+enchantment	20	net.minecraft.enchantment.EnchantmentFireAspect	fire
+enchantment	21	net.minecraft.enchantment.EnchantmentLootBonus	lootBonus
+enchantment	32	net.minecraft.enchantment.EnchantmentDigging	digging
+enchantment	33	net.minecraft.enchantment.EnchantmentUntouching	untouching
+enchantment	34	net.minecraft.enchantment.EnchantmentDurability	durability
+enchantment	35	net.minecraft.enchantment.EnchantmentLootBonus	lootBonusDigger
+enchantment	48	net.minecraft.enchantment.EnchantmentArrowDamage	arrowDamage
+enchantment	49	net.minecraft.enchantment.EnchantmentArrowKnockback	arrowKnockback
+enchantment	50	net.minecraft.enchantment.EnchantmentArrowFire	arrowFire
+enchantment	51	net.minecraft.enchantment.EnchantmentArrowInfinite	arrowInfinite
+enchantment	61	net.minecraft.enchantment.EnchantmentLootBonus	lootBonusFishing
+enchantment	62	net.minecraft.enchantment.EnchantmentFishingSpeed	fishingSpeed
+enchantment	190	mods.railcraft.common.items.enchantment.EnchantmentDamageRailcraft	railcraft.crowbar.wrecking
+enchantment	191	mods.railcraft.common.items.enchantment.EnchantmentDamageRailcraft	railcraft.crowbar.implosion
+enchantment	192	mods.railcraft.common.items.enchantment.EnchantmentDestruction	railcraft.crowbar.destruction
+enchantment	200	ganymedes01.etfuturum.enchantment.FrostWalker	frost_walker
+enchantment	201	ganymedes01.etfuturum.enchantment.Mending	mending
+enchantment	202	ganymedes01.etfuturum.enchantment.SwiftSneak	swift_sneak
+biome	0	net.minecraft.world.biome.BiomeGenOcean	Ocean
+biome	1	net.minecraft.world.biome.BiomeGenPlains	Plains
+biome	2	net.minecraft.world.biome.BiomeGenDesert	Desert
+biome	3	net.minecraft.world.biome.BiomeGenHills	Extreme Hills
+biome	4	net.minecraft.world.biome.BiomeGenForest	Forest
+biome	5	net.minecraft.world.biome.BiomeGenTaiga	Taiga
+biome	6	net.minecraft.world.biome.BiomeGenSwamp	Swampland
+biome	7	net.minecraft.world.biome.BiomeGenRiver	River
+biome	8	net.minecraft.world.biome.BiomeGenHell	Hell
+biome	9	net.minecraft.world.biome.BiomeGenEnd	Sky
+biome	10	net.minecraft.world.biome.BiomeGenOcean	FrozenOcean
+biome	11	net.minecraft.world.biome.BiomeGenRiver	FrozenRiver
+biome	12	net.minecraft.world.biome.BiomeGenSnow	Ice Plains
+biome	13	net.minecraft.world.biome.BiomeGenSnow	Ice Mountains
+biome	14	net.minecraft.world.biome.BiomeGenMushroomIsland	MushroomIsland
+biome	15	net.minecraft.world.biome.BiomeGenMushroomIsland	MushroomIslandShore
+biome	16	net.minecraft.world.biome.BiomeGenBeach	Beach
+biome	17	net.minecraft.world.biome.BiomeGenDesert	DesertHills
+biome	18	net.minecraft.world.biome.BiomeGenForest	ForestHills
+biome	19	net.minecraft.world.biome.BiomeGenTaiga	TaigaHills
+biome	20	net.minecraft.world.biome.BiomeGenHills	Extreme Hills Edge
+biome	21	net.minecraft.world.biome.BiomeGenJungle	Jungle
+biome	22	net.minecraft.world.biome.BiomeGenJungle	JungleHills
+biome	23	net.minecraft.world.biome.BiomeGenJungle	JungleEdge
+biome	24	net.minecraft.world.biome.BiomeGenOcean	Deep Ocean
+biome	25	net.minecraft.world.biome.BiomeGenStoneBeach	Stone Beach
+biome	26	net.minecraft.world.biome.BiomeGenBeach	Cold Beach
+biome	27	net.minecraft.world.biome.BiomeGenForest	Birch Forest
+biome	28	net.minecraft.world.biome.BiomeGenForest	Birch Forest Hills
+biome	29	net.minecraft.world.biome.BiomeGenForest	Roofed Forest
+biome	30	net.minecraft.world.biome.BiomeGenTaiga	Cold Taiga
+biome	31	net.minecraft.world.biome.BiomeGenTaiga	Cold Taiga Hills
+biome	32	net.minecraft.world.biome.BiomeGenTaiga	Mega Taiga
+biome	33	net.minecraft.world.biome.BiomeGenTaiga	Mega Taiga Hills
+biome	34	net.minecraft.world.biome.BiomeGenHills	Extreme Hills+
+biome	35	net.minecraft.world.biome.BiomeGenSavanna	Savanna
+biome	36	net.minecraft.world.biome.BiomeGenSavanna	Savanna Plateau
+biome	37	net.minecraft.world.biome.BiomeGenMesa	Mesa
+biome	38	net.minecraft.world.biome.BiomeGenMesa	Mesa Plateau F
+biome	39	net.minecraft.world.biome.BiomeGenMesa	Mesa Plateau
+biome	40	appeng.spatial.BiomeGenStorage	Storage Cell
+biome	80	com.hbm.world.biome.BiomeGenCraterBase$BiomeGenCrater	Crater
+biome	81	com.hbm.world.biome.BiomeGenCraterBase$BiomeGenCraterInner	Inner Crater
+biome	82	com.hbm.world.biome.BiomeGenCraterBase$BiomeGenCraterOuter	Outer Crater
+biome	129	net.minecraft.world.biome.BiomeGenPlains	Sunflower Plains
+biome	130	net.minecraft.world.biome.BiomeGenMutated	Desert M
+biome	131	net.minecraft.world.biome.BiomeGenHills	Extreme Hills M
+biome	132	net.minecraft.world.biome.BiomeGenForest	Flower Forest
+biome	133	net.minecraft.world.biome.BiomeGenMutated	Taiga M
+biome	134	net.minecraft.world.biome.BiomeGenMutated	Swampland M
+biome	140	net.minecraft.world.biome.BiomeGenSnow	Ice Plains Spikes
+biome	149	net.minecraft.world.biome.BiomeGenMutated	Jungle M
+biome	151	net.minecraft.world.biome.BiomeGenMutated	JungleEdge M
+biome	155	net.minecraft.world.biome.BiomeGenForest$2	Birch Forest M
+biome	156	net.minecraft.world.biome.BiomeGenForest$2	Birch Forest Hills M
+biome	157	net.minecraft.world.biome.BiomeGenForest$1	Roofed Forest M
+biome	158	net.minecraft.world.biome.BiomeGenMutated	Cold Taiga M
+biome	160	net.minecraft.world.biome.BiomeGenTaiga	Mega Spruce Taiga
+biome	161	net.minecraft.world.biome.BiomeGenTaiga	Mega Spruce Taiga
+biome	162	net.minecraft.world.biome.BiomeGenHills	Extreme Hills+ M
+biome	163	net.minecraft.world.biome.BiomeGenSavanna$Mutated	Savanna M
+biome	164	net.minecraft.world.biome.BiomeGenSavanna$Mutated	Savanna Plateau M
+biome	165	net.minecraft.world.biome.BiomeGenMesa	Mesa (Bryce)
+biome	166	net.minecraft.world.biome.BiomeGenMesa	Mesa Plateau F M
+biome	167	net.minecraft.world.biome.BiomeGenMesa	Mesa Plateau M
+smelt	hbm:tile.ore_titanium:32767	hbm:item.ingot_titanium:0
+smelt	hbm:item.crystal_beryllium:32767	hbm:item.ingot_beryllium:0
+smelt	harvestcraft:snailrawItem:32767	harvestcraft:snailcookedItem:0
+smelt	Railcraft:cube:6	Railcraft:brick.abyssal:2
+smelt	Railcraft:cube:7	Railcraft:brick.quarried:2
+smelt	harvestcraft:tealeafItem:32767	harvestcraft:teaItem:0
+smelt	hbm:tile.ore_lead:32767	hbm:item.ingot_lead:0
+smelt	harvestcraft:tunarawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.powder_niobium:32767	hbm:item.ingot_niobium:0
+smelt	hbm:item.glyphid_meat:32767	hbm:item.glyphid_meat_grilled:0
+smelt	Railcraft:brick.frostbound:5	Railcraft:brick.frostbound:2
+smelt	hbm:item.crystal_lithium:32767	hbm:item.lithium:0
+smelt	hbm:tile.sand_mix:0	hbm:tile.glass_boron:0
+smelt	hbm:tile.sand_mix:1	hbm:tile.glass_lead:0
+smelt	hbm:tile.sand_mix:2	hbm:tile.glass_uranium:0
+smelt	hbm:tile.sand_mix:3	hbm:tile.glass_polonium:0
+smelt	etfuturum:wood_stripped:0	minecraft:coal:1
+smelt	etfuturum:wood_stripped:1	minecraft:coal:1
+smelt	etfuturum:wood_stripped:2	minecraft:coal:1
+smelt	etfuturum:wood_stripped:3	minecraft:coal:1
+smelt	harvestcraft:charrrawItem:32767	minecraft:cooked_fished:0
+smelt	harvestcraft:chestnutItem:32767	harvestcraft:roastedchestnutItem:0
+smelt	harvestcraft:crabrawItem:32767	harvestcraft:crabcookedItem:0
+smelt	harvestcraft:eelrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.crystal_uranium:32767	hbm:item.ingot_uranium:0
+smelt	etfuturum:bark:0	minecraft:coal:1
+smelt	etfuturum:bark:1	minecraft:coal:1
+smelt	etfuturum:bark:2	minecraft:coal:1
+smelt	etfuturum:bark:3	minecraft:coal:1
+smelt	hbm:item.crystal_phosphorus:32767	hbm:item.powder_fire:0
+smelt	hbm:item.powder_cobalt:32767	hbm:item.ingot_cobalt:0
+smelt	hbm:tile.ore_gneiss_copper:32767	hbm:item.ingot_copper:0
+smelt	minecraft:stonebrick:0	minecraft:stonebrick:2
+smelt	harvestcraft:riceItem:32767	harvestcraft:ricecakeItem:0
+smelt	Railcraft:brick.quarried:5	Railcraft:brick.quarried:2
+smelt	minecraft:quartz_ore:32767	minecraft:quartz:0
+smelt	minecraft:gold_ore:32767	minecraft:gold_ingot:0
+smelt	hbm:item.powder_dineutronium:32767	hbm:item.ingot_dineutronium:0
+smelt	hbm:item.rag_piss:32767	hbm:item.rag:0
+smelt	minecraft:redstone_ore:32767	minecraft:redstone:0
+smelt	minecraft:coal_ore:32767	minecraft:coal:0
+smelt	harvestcraft:whitemushroomItem:32767	harvestcraft:grilledmushroomItem:0
+smelt	minecraft:sand:32767	minecraft:glass:0
+smelt	hbm:tile.ore_thorium:32767	hbm:item.ingot_th232:0
+smelt	hbm:item.crystal_schraranium:32767	hbm:item.nugget_schrabidium:0
+smelt	hbm:item.powder_boron:32767	hbm:item.ingot_boron:0
+smelt	hbm:item.powder_neptunium:32767	hbm:item.ingot_neptunium:0
+smelt	hbm:tile.ore_uranium:32767	hbm:item.ingot_uranium:0
+smelt	hbm:tile.ore_uranium_scorched:32767	hbm:item.ingot_uranium:0
+smelt	harvestcraft:grouperrawItem:32767	minecraft:cooked_fished:0
+smelt	harvestcraft:cornItem:32767	harvestcraft:popcornItem:0
+smelt	etfuturum:basalt:0	etfuturum:smooth_basalt:0
+smelt	minecraft:stained_hardened_clay:0	etfuturum:white_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:1	etfuturum:orange_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:2	etfuturum:magenta_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:3	etfuturum:light_blue_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:4	etfuturum:yellow_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:5	etfuturum:lime_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:6	etfuturum:pink_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:7	etfuturum:gray_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:8	etfuturum:light_gray_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:9	etfuturum:cyan_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:10	etfuturum:purple_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:11	etfuturum:blue_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:12	etfuturum:brown_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:13	etfuturum:green_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:14	etfuturum:red_glazed_terracotta:0
+smelt	minecraft:stained_hardened_clay:15	etfuturum:black_glazed_terracotta:0
+smelt	hbm:item.crystal_schrabidium:32767	hbm:item.ingot_schrabidium:0
+smelt	minecraft:diamond_ore:32767	minecraft:diamond:0
+smelt	hbm:tile.ore_gneiss_schrabidium:32767	hbm:item.ingot_schrabidium:0
+smelt	minecraft:cactus:32767	minecraft:dye:2
+smelt	hbm:tile.gravel_diamond:0	minecraft:diamond:0
+smelt	harvestcraft:frograwItem:32767	harvestcraft:frogcookedItem:0
+smelt	harvestcraft:herringrawItem:32767	minecraft:cooked_fished:0
+smelt	harvestcraft:doughItem:32767	minecraft:bread:0
+smelt	hbm:item.crystal_osmiridium:32767	hbm:item.ingot_osmiridium:0
+smelt	harvestcraft:troutrawItem:32767	minecraft:cooked_fished:0
+smelt	etfuturum:sponge:1	minecraft:sponge:0
+smelt	Railcraft:brick.infernal:5	Railcraft:brick.infernal:2
+smelt	minecraft:netherrack:32767	minecraft:netherbrick:0
+smelt	harvestcraft:catfishrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.crystal_redstone:32767	minecraft:redstone:0
+smelt	appliedenergistics2:tile.BlockSkyStone:0	appliedenergistics2:tile.BlockSkyStone:1
+smelt	hbm:item.powder_lead:32767	hbm:item.ingot_lead:0
+smelt	hbm:tile.ore_gneiss_gold:32767	minecraft:gold_ingot:0
+smelt	hbm:item.powder_bakelite:32767	hbm:item.ingot_bakelite:0
+smelt	hbm:item.powder_asbestos:32767	hbm:item.ingot_asbestos:0
+smelt	hbm:tile.waste_trinitite_red:0	hbm:tile.glass_trinitite:0
+smelt	hbm:item.crystal_diamond:32767	minecraft:diamond:0
+smelt	Railcraft:brick.abyssal:5	Railcraft:brick.abyssal:2
+smelt	Railcraft:ore:7	Railcraft:nugget:0
+smelt	Railcraft:ore:8	minecraft:gold_nugget:0
+smelt	Railcraft:ore:9	Railcraft:nugget:2
+smelt	Railcraft:ore:10	Railcraft:nugget:3
+smelt	Railcraft:ore:11	Railcraft:nugget:4
+smelt	hbm:tile.ore_meteor:0	minecraft:iron_ingot:0
+smelt	hbm:tile.ore_meteor:1	hbm:item.ingot_copper:0
+smelt	hbm:tile.ore_meteor:2	hbm:item.chunk_ore:2
+smelt	hbm:tile.ore_meteor:3	hbm:item.chunk_ore:0
+smelt	hbm:tile.ore_meteor:4	hbm:item.ingot_cobalt:0
+smelt	harvestcraft:turtlerawItem:32767	harvestcraft:turtlecookedItem:0
+smelt	minecraft:log2:32767	minecraft:coal:1
+smelt	hbm:item.ball_fireclay:32767	hbm:item.ingot_firebrick:0
+smelt	hbm:item.crystal_sulfur:32767	hbm:item.sulfur:0
+smelt	OpenComputers:item:30	OpenComputers:item:32
+smelt	minecraft:emerald_ore:32767	minecraft:emerald:0
+smelt	harvestcraft:octopusrawItem:32767	harvestcraft:octopuscookedItem:0
+smelt	hbm:item.crystal_iron:32767	minecraft:iron_ingot:0
+smelt	hbm:item.powder_calcium:32767	hbm:item.ingot_calcium:0
+smelt	etfuturum:mutton_raw:32767	etfuturum:mutton_cooked:0
+smelt	hbm:item.powder_tcalloy:32767	hbm:item.ingot_tcalloy:0
+smelt	hbm:item.crystal_niter:32767	hbm:item.niter:0
+smelt	harvestcraft:clamrawItem:32767	harvestcraft:clamcookedItem:0
+smelt	hbm:item.powder_dura_steel:32767	hbm:item.ingot_dura_steel:0
+smelt	hbm:item.powder_polonium:32767	hbm:item.ingot_polonium:0
+smelt	hbm:item.powder_tantalium:32767	hbm:item.ingot_tantalium:0
+smelt	hbm:tile.ore_beryllium:32767	hbm:item.ingot_beryllium:0
+smelt	hbm:item.powder_bismuth:32767	hbm:item.ingot_bismuth:0
+smelt	hbm:tile.ore_nether_tungsten:32767	hbm:item.ingot_tungsten:0
+smelt	hbm:tile.ore_gneiss_lithium:32767	hbm:item.lithium:0
+smelt	hbm:item.arc_electrode_burnt:0	hbm:item.ingot_graphite:0
+smelt	hbm:item.arc_electrode_burnt:1	hbm:item.ingot_lanthanium:0
+smelt	hbm:item.arc_electrode_burnt:2	hbm:item.ingot_desh:0
+smelt	hbm:item.arc_electrode_burnt:3	hbm:item.ingot_saturnite:0
+smelt	hbm:tile.ore_nether_plutonium:32767	hbm:item.ingot_plutonium:0
+smelt	hbm:item.ball_resin:32767	hbm:item.ingot_biorubber:0
+smelt	hbm:tile.ore_schrabidium:32767	hbm:item.ingot_schrabidium:0
+smelt	hbm:item.powder_desh:32767	hbm:item.ingot_desh:0
+smelt	hbm:item.powder_lanthanium:32767	hbm:item.ingot_lanthanium:0
+smelt	minecraft:log:32767	minecraft:coal:1
+smelt	hbm:item.powder_polymer:32767	hbm:item.ingot_polymer:0
+smelt	minecraft:clay:32767	minecraft:hardened_clay:0
+smelt	hbm:item.ingot_chainsteel:32767	hbm:item.ingot_chainsteel:0
+smelt	hbm:item.crystal_thorium:32767	hbm:item.ingot_th232:0
+smelt	hbm:item.crystal_cobalt:32767	hbm:item.ingot_cobalt:0
+smelt	hbm:tile.waste_trinitite:0	hbm:tile.glass_trinitite:0
+smelt	hbm:item.powder_cadmium:32767	hbm:item.ingot_cadmium:0
+smelt	hbm:item.ingot_schraranium:32767	hbm:item.nugget_schrabidium:0
+smelt	hbm:item.powder_lithium:32767	hbm:item.lithium:0
+smelt	minecraft:sandstone:32767	minecraft:glass:0
+smelt	minecraft:sandstone:0	etfuturum:smooth_sandstone:0
+smelt	hbm:item.combine_scrap:32767	hbm:item.ingot_combine_steel:0
+smelt	minecraft:lapis_ore:32767	minecraft:dye:4
+smelt	hbm:tile.ash_digamma:0	hbm:tile.glass_ash:0
+smelt	hbm:item.powder_aluminium:32767	hbm:item.ingot_aluminium:0
+smelt	appliedenergistics2:item.ItemMultiMaterial:4	minecraft:bread:0
+smelt	hbm:item.powder_sr90:32767	hbm:item.ingot_sr90:0
+smelt	harvestcraft:scalloprawItem:32767	harvestcraft:scallopcookedItem:0
+smelt	hbm:tile.ore_nether_uranium_scorched:32767	hbm:item.ingot_uranium:0
+smelt	hbm:tile.gravel_obsidian:0	minecraft:obsidian:0
+smelt	minecraft:cobblestone:32767	minecraft:stone:0
+smelt	harvestcraft:vanillabeanItem:32767	harvestcraft:vanillaItem:0
+smelt	hbm:item.ingot_meteorite:32767	hbm:item.ingot_meteorite:0
+smelt	minecraft:rotten_flesh:32767	minecraft:leather:0
+smelt	minecraft:chicken:32767	minecraft:cooked_chicken:0
+smelt	harvestcraft:muttonrawItem:32767	harvestcraft:muttoncookedItem:0
+smelt	etfuturum:rabbit_raw:32767	etfuturum:rabbit_cooked:0
+smelt	hbm:tile.ore_tungsten:32767	hbm:item.ingot_tungsten:0
+smelt	hbm:item.powder_au198:32767	hbm:item.ingot_au198:0
+smelt	harvestcraft:eggplantItem:32767	harvestcraft:grilledeggplantItem:0
+smelt	hbm:tile.ore_nether_schrabidium:32767	hbm:item.ingot_schrabidium:0
+smelt	hbm:item.powder_combine_steel:32767	hbm:item.ingot_combine_steel:0
+smelt	hbm:item.powder_plutonium:32767	hbm:item.ingot_plutonium:0
+smelt	hbm:tile.ore_copper:32767	hbm:item.ingot_copper:0
+smelt	minecraft:porkchop:32767	minecraft:cooked_porkchop:0
+smelt	hbm:item.powder_actinium:32767	hbm:item.ingot_actinium:0
+smelt	etfuturum:chorus_fruit:0	etfuturum:chorus_fruit_popped:0
+smelt	hbm:item.crystal_plutonium:32767	hbm:item.ingot_plutonium:0
+smelt	etfuturum:bark2:0	minecraft:coal:1
+smelt	etfuturum:bark2:1	minecraft:coal:1
+smelt	etfuturum:bark2:2	minecraft:coal:1
+smelt	etfuturum:bark2:3	minecraft:coal:1
+smelt	hbm:item.powder_euphemium:32767	hbm:item.ingot_euphemium:0
+smelt	hbm:item.lodestone:32767	hbm:item.crystal_iron:0
+smelt	Railcraft:brick.bleachedbone:5	Railcraft:brick.bleachedbone:2
+smelt	hbm:item.briquette:0	hbm:item.coke:0
+smelt	hbm:item.briquette:1	hbm:item.coke:1
+smelt	hbm:item.briquette:2	minecraft:coal:1
+smelt	hbm:item.powder_tungsten:32767	hbm:item.ingot_tungsten:0
+smelt	harvestcraft:coconutItem:32767	harvestcraft:toastedcoconutItem:0
+smelt	hbm:tile.ore_gneiss_iron:32767	minecraft:iron_ingot:0
+smelt	harvestcraft:tilapiarawItem:32767	minecraft:cooked_fished:0
+smelt	harvestcraft:bassrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.powder_thorium:32767	hbm:item.ingot_th232:0
+smelt	hbm:tile.ore_nether_uranium:32767	hbm:item.ingot_uranium:0
+smelt	minecraft:bread:32767	harvestcraft:toastItem:0
+smelt	hbm:tile.ore_cobalt:32767	hbm:item.ingot_cobalt:0
+smelt	etfuturum:cherry_log:0	minecraft:coal:1
+smelt	etfuturum:cherry_log:1	minecraft:coal:1
+smelt	etfuturum:cherry_log:2	minecraft:coal:1
+smelt	etfuturum:cherry_log:3	minecraft:coal:1
+smelt	harvestcraft:crayfishrawItem:32767	harvestcraft:crayfishcookedItem:0
+smelt	harvestcraft:perchrawItem:32767	minecraft:cooked_fished:0
+smelt	etfuturum:blackstone:2	etfuturum:blackstone:3
+smelt	hbm:item.scrap_plastic:32767	hbm:item.ingot_polymer:0
+smelt	harvestcraft:snapperrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.crystal_gold:32767	minecraft:gold_ingot:0
+smelt	harvestcraft:walleyerawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.powder_steel:32767	hbm:item.ingot_steel:0
+smelt	hbm:item.crystal_aluminium:32767	hbm:item.ingot_aluminium:0
+smelt	harvestcraft:sweetpotatoItem:32767	harvestcraft:bakedsweetpotatoItem:0
+smelt	hbm:item.crystal_lead:32767	hbm:item.ingot_lead:0
+smelt	hbm:tile.ore_nether_cobalt:32767	hbm:item.ingot_cobalt:0
+smelt	Railcraft:brick.sandy:5	Railcraft:brick.sandy:2
+smelt	hbm:item.crystal_copper:32767	hbm:item.ingot_copper:0
+smelt	minecraft:quartz_block:0	etfuturum:smooth_quartz:0
+smelt	minecraft:pumpkin_seeds:32767	harvestcraft:roastedpumpkinseedsItem:0
+smelt	hbm:item.meteorite_sword:32767	hbm:item.meteorite_sword_seared:0
+smelt	hbm:item.powder_titanium:32767	hbm:item.ingot_titanium:0
+smelt	minecraft:gravel:0	minecraft:cobblestone:0
+smelt	etfuturum:log_stripped:0	minecraft:coal:1
+smelt	etfuturum:log_stripped:1	minecraft:coal:1
+smelt	etfuturum:log_stripped:2	minecraft:coal:1
+smelt	etfuturum:log_stripped:3	minecraft:coal:1
+smelt	etfuturum:nether_gold_ore:0	minecraft:gold_ingot:0
+smelt	minecraft:fish:0	minecraft:cooked_fished:0
+smelt	minecraft:fish:1	minecraft:cooked_fished:1
+smelt	hbm:item.powder_red_copper:32767	hbm:item.ingot_red_copper:0
+smelt	hbm:item.powder_ra226:32767	hbm:item.ingot_ra226:0
+smelt	harvestcraft:calamarirawItem:32767	harvestcraft:calamaricookedItem:0
+smelt	hbm:item.powder_australium:32767	hbm:item.ingot_australium:0
+smelt	minecraft:potato:32767	minecraft:baked_potato:0
+smelt	minecraft:stone:0	etfuturum:smooth_stone:0
+smelt	Railcraft:brick.bloodstained:5	Railcraft:brick.bloodstained:2
+smelt	hbm:tile.ore_aluminium:32767	hbm:item.chunk_ore:2
+smelt	hbm:item.crystal_fluorite:32767	hbm:item.fluorite:0
+smelt	hbm:item.powder_magnetized_tungsten:32767	hbm:item.ingot_magnetized_tungsten:0
+smelt	hbm:tile.ore_gneiss_uranium:32767	hbm:item.ingot_uranium:0
+smelt	hbm:item.powder_copper:32767	hbm:item.ingot_copper:0
+smelt	harvestcraft:asparagusItem:32767	harvestcraft:grilledasparagusItem:0
+smelt	minecraft:brown_mushroom:32767	harvestcraft:grilledmushroomItem:0
+smelt	hbm:item.crystal_titanium:32767	hbm:item.ingot_titanium:0
+smelt	hbm:item.crystal_starmetal:32767	hbm:item.ingot_starmetal:0
+smelt	harvestcraft:grapeItem:32767	harvestcraft:raisinsItem:0
+smelt	etfuturum:log2_stripped:0	minecraft:coal:1
+smelt	etfuturum:log2_stripped:1	minecraft:coal:1
+smelt	etfuturum:log2_stripped:2	minecraft:coal:1
+smelt	etfuturum:log2_stripped:3	minecraft:coal:1
+smelt	hbm:tile.ore_gneiss_uranium_scorched:32767	hbm:item.ingot_uranium:0
+smelt	hbm:tile.ore_australium:32767	hbm:item.nugget_australium:0
+smelt	harvestcraft:shrimprawItem:32767	harvestcraft:shrimpcookedItem:0
+smelt	harvestcraft:coffeebeanItem:32767	harvestcraft:coffeeItem:0
+smelt	minecraft:red_mushroom:32767	harvestcraft:grilledmushroomItem:0
+smelt	hbm:item.ingot_steel_dusted:0	hbm:item.ingot_steel_dusted:0
+smelt	hbm:item.ingot_steel_dusted:1	hbm:item.ingot_steel_dusted:1
+smelt	hbm:item.ingot_steel_dusted:2	hbm:item.ingot_steel_dusted:2
+smelt	hbm:item.ingot_steel_dusted:3	hbm:item.ingot_steel_dusted:3
+smelt	hbm:item.ingot_steel_dusted:4	hbm:item.ingot_steel_dusted:4
+smelt	hbm:item.ingot_steel_dusted:5	hbm:item.ingot_steel_dusted:5
+smelt	hbm:item.ingot_steel_dusted:6	hbm:item.ingot_steel_dusted:6
+smelt	hbm:item.ingot_steel_dusted:7	hbm:item.ingot_steel_dusted:7
+smelt	hbm:item.ingot_steel_dusted:8	hbm:item.ingot_steel_dusted:8
+smelt	hbm:item.ingot_steel_dusted:9	hbm:item.ingot_steel_dusted:9
+smelt	hbm:item.powder_schrabidium:32767	hbm:item.ingot_schrabidium:0
+smelt	Railcraft:brick.nether:5	Railcraft:brick.nether:2
+smelt	hbm:tile.basalt:0	hbm:tile.basalt_smooth:0
+smelt	hbm:item.crystal_cinnebar:32767	hbm:item.cinnebar:0
+smelt	etfuturum:red_sandstone:0	etfuturum:smooth_red_sandstone:0
+smelt	harvestcraft:anchovyrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.blade_meteorite:32767	hbm:item.blade_meteorite:0
+smelt	hbm:item.rag_damp:32767	hbm:item.rag:0
+smelt	hbm:item.powder_uranium:32767	hbm:item.ingot_uranium:0
+smelt	Railcraft:part.bleached.clay:0	Railcraft:brick.bleachedbone:2
+smelt	hbm:item.powder_gold:32767	minecraft:gold_ingot:0
+smelt	hbm:item.powder_schrabidate:32767	hbm:item.ingot_schrabidate:0
+smelt	hbm:item.powder_zirconium:32767	hbm:item.ingot_zirconium:0
+smelt	minecraft:beef:32767	minecraft:cooked_beef:0
+smelt	harvestcraft:sesameseedsItem:32767	harvestcraft:toastedsesameseedsItem:0
+smelt	hbm:item.ingot_meteorite_forged:32767	hbm:item.ingot_meteorite_forged:0
+smelt	hbm:tile.plant_flower:1	hbm:item.plant_item:0
+smelt	hbm:item.crystal_rare:32767	hbm:item.powder_desh_mix:0
+smelt	minecraft:iron_ore:32767	minecraft:iron_ingot:0
+smelt	harvestcraft:mudfishrawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.crystal_tungsten:32767	hbm:item.ingot_tungsten:0
+smelt	hbm:item.powder_beryllium:32767	hbm:item.ingot_beryllium:0
+smelt	etfuturum:wood2_stripped:0	minecraft:coal:1
+smelt	etfuturum:wood2_stripped:1	minecraft:coal:1
+smelt	etfuturum:wood2_stripped:2	minecraft:coal:1
+smelt	etfuturum:wood2_stripped:3	minecraft:coal:1
+smelt	minecraft:clay_ball:32767	minecraft:brick:0
+smelt	minecraft:nether_brick:0	Railcraft:brick.nether:2
+smelt	minecraft:nether_brick:1	etfuturum:red_netherbrick:0
+smelt	harvestcraft:carprawItem:32767	minecraft:cooked_fished:0
+smelt	hbm:item.powder_iron:32767	minecraft:iron_ingot:0
+smelt	hbm:item.crystal_trixite:32767	hbm:item.ingot_plutonium:0
+dimension	1	1
+dimension	-1	-1
+dimension	0	0

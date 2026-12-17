@@ -1,0 +1,4702 @@
+logWood	minecraft:log:32767,minecraft:log2:32767,hbm:tile.pink_log:0,harvestcraft:pamMaple:0,harvestcraft:pamPaperbark:0,harvestcraft:pamCinnamon:0,etfuturum:log_stripped:0,etfuturum:log2_stripped:0,etfuturum:wood_stripped:0,etfuturum:wood2_stripped:0,etfuturum:bark:0,etfuturum:bark2:0,etfuturum:cherry_log:0,etfuturum:log_stripped:1,etfuturum:log2_stripped:1,etfuturum:wood_stripped:1,etfuturum:wood2_stripped:1,etfuturum:bark:1,etfuturum:bark2:1,etfuturum:cherry_log:1,etfuturum:log_stripped:2,etfuturum:log2_stripped:2,etfuturum:wood_stripped:2,etfuturum:wood2_stripped:2,etfuturum:bark:2,etfuturum:bark2:2,etfuturum:cherry_log:2,etfuturum:log_stripped:3,etfuturum:log2_stripped:3,etfuturum:wood_stripped:3,etfuturum:wood2_stripped:3,etfuturum:bark:3,etfuturum:bark2:3,etfuturum:cherry_log:3,
+plankWood	minecraft:planks:32767,hbm:tile.pink_planks:0,harvestthenether:netherPlanks:0,etfuturum:wood_planks:3,etfuturum:wood_planks:4,
+slabWood	minecraft:wooden_slab:32767,hbm:tile.pink_slab:0,etfuturum:wood_slab:3,etfuturum:wood_slab:4,
+stairWood	minecraft:oak_stairs:0,minecraft:spruce_stairs:0,minecraft:birch_stairs:0,minecraft:jungle_stairs:0,minecraft:acacia_stairs:0,minecraft:dark_oak_stairs:0,hbm:tile.pink_stairs:0,etfuturum:cherry_stairs:0,etfuturum:bamboo_stairs:0,
+stickWood	minecraft:stick:0,
+treeSapling	minecraft:sapling:32767,harvestthenether:netherSapling:0,etfuturum:sapling:1,
+treeLeaves	minecraft:leaves:32767,minecraft:leaves2:32767,harvestthenether:netherLeaves:0,etfuturum:leaves:32767,
+oreGold	minecraft:gold_ore:0,hbm:tile.ore_gneiss_gold:0,
+oreIron	minecraft:iron_ore:0,hbm:tile.ore_gneiss_iron:0,
+oreLapis	minecraft:lapis_ore:0,Railcraft:ore:4,
+oreDiamond	minecraft:diamond_ore:0,hbm:tile.gravel_diamond:0,hbm:tile.ore_sellafield_diamond:0,Railcraft:ore:2,
+oreRedstone	minecraft:redstone_ore:0,
+oreEmerald	minecraft:emerald_ore:0,hbm:tile.ore_sellafield_emerald:0,Railcraft:ore:3,
+oreQuartz	minecraft:quartz_ore:0,
+oreCoal	minecraft:coal_ore:0,
+blockGold	minecraft:gold_block:0,
+blockIron	minecraft:iron_block:0,
+blockLapis	minecraft:lapis_block:0,
+blockDiamond	minecraft:diamond_block:0,
+blockRedstone	minecraft:redstone_block:0,
+blockEmerald	minecraft:emerald_block:0,
+blockQuartz	minecraft:quartz_block:0,
+blockCoal	minecraft:coal_block:0,
+blockGlassColorless	minecraft:glass:0,
+blockGlass	minecraft:glass:0,minecraft:stained_glass:32767,hbm:tile.glass_boron:0,hbm:tile.glass_lead:0,hbm:tile.glass_uranium:0,hbm:tile.glass_trinitite:0,hbm:tile.glass_polonium:0,hbm:tile.glass_ash:0,
+paneGlassColorless	minecraft:glass_pane:0,
+paneGlass	minecraft:glass_pane:0,minecraft:stained_glass_pane:32767,
+ingotIron	minecraft:iron_ingot:0,
+ingotGold	minecraft:gold_ingot:0,
+ingotBrick	minecraft:brick:0,
+ingotBrickNether	minecraft:netherbrick:0,
+nuggetGold	minecraft:gold_nugget:0,
+gemDiamond	minecraft:diamond:0,
+gemEmerald	minecraft:emerald:0,
+gemQuartz	minecraft:quartz:0,
+dustRedstone	minecraft:redstone:0,
+dustGlowstone	minecraft:glowstone_dust:0,
+gemLapis	minecraft:dye:4,
+slimeball	minecraft:slime_ball:0,
+glowstone	minecraft:glowstone:0,
+cropWheat	minecraft:wheat:0,
+cropPotato	minecraft:potato:0,
+cropCarrot	minecraft:carrot:0,
+stone	minecraft:stone:0,etfuturum:basalt:0,
+cobblestone	minecraft:cobblestone:0,etfuturum:blackstone:0,
+sandstone	minecraft:sandstone:32767,
+sand	minecraft:sand:32767,
+dye	minecraft:dye:32767,hbm:item.chemical_dye:32767,hbm:item.crayon:32767,hbm:item.cinnebar:0,hbm:item.sulfur:0,hbm:item.powder_coal:0,hbm:item.powder_lignite:0,hbm:item.powder_titanium:0,hbm:item.fluorite:0,hbm:item.powder_lapis:0,hbm:item.oil_tar:32767,hbm:item.powder_cadmium:0,hbm:item.powder_ash:32767,etfuturum:dye:32767,
+record	minecraft:record_13:0,minecraft:record_cat:0,minecraft:record_blocks:0,minecraft:record_chirp:0,minecraft:record_far:0,minecraft:record_mall:0,minecraft:record_mellohi:0,minecraft:record_stal:0,minecraft:record_strad:0,minecraft:record_ward:0,minecraft:record_11:0,minecraft:record_wait:0,etfuturum:pigstep_record:0,etfuturum:otherside_record:0,etfuturum:precipice_record:0,etfuturum:creator_music_box_record:0,etfuturum:creator_record:0,etfuturum:tears_record:0,etfuturum:lava_chicken_record:0,etfuturum:five_record:0,
+dyeBlack	minecraft:dye:0,hbm:item.chemical_dye:0,hbm:item.crayon:0,hbm:item.powder_coal:0,hbm:item.oil_tar:0,hbm:item.oil_tar:1,hbm:item.powder_ash:1,hbm:item.powder_ash:4,etfuturum:dye:3,
+blockGlassBlack	minecraft:stained_glass:15,hbm:tile.glass_ash:0,
+paneGlassBlack	minecraft:stained_glass_pane:15,
+dyeRed	minecraft:dye:1,hbm:item.chemical_dye:1,hbm:item.crayon:1,hbm:item.cinnebar:0,
+blockGlassRed	minecraft:stained_glass:14,hbm:tile.glass_polonium:0,
+paneGlassRed	minecraft:stained_glass_pane:14,
+dyeGreen	minecraft:dye:2,hbm:item.chemical_dye:2,hbm:item.crayon:2,
+blockGlassGreen	minecraft:stained_glass:13,
+paneGlassGreen	minecraft:stained_glass_pane:13,
+dyeBrown	minecraft:dye:3,hbm:item.chemical_dye:3,hbm:item.crayon:3,hbm:item.powder_lignite:0,hbm:item.oil_tar:3,hbm:item.powder_ash:3,etfuturum:dye:2,
+blockGlassBrown	minecraft:stained_glass:12,
+paneGlassBrown	minecraft:stained_glass_pane:12,
+dyeBlue	minecraft:dye:4,hbm:item.chemical_dye:4,hbm:item.crayon:4,hbm:item.powder_lapis:0,etfuturum:dye:1,
+blockGlassBlue	minecraft:stained_glass:11,
+paneGlassBlue	minecraft:stained_glass_pane:11,
+dyePurple	minecraft:dye:5,hbm:item.chemical_dye:5,hbm:item.crayon:5,
+blockGlassPurple	minecraft:stained_glass:10,
+paneGlassPurple	minecraft:stained_glass_pane:10,
+dyeCyan	minecraft:dye:6,hbm:item.chemical_dye:6,hbm:item.crayon:6,hbm:item.oil_tar:4,
+blockGlassCyan	minecraft:stained_glass:9,
+paneGlassCyan	minecraft:stained_glass_pane:9,
+dyeLightGray	minecraft:dye:7,hbm:item.chemical_dye:7,hbm:item.crayon:7,hbm:item.powder_titanium:0,hbm:item.powder_ash:0,
+blockGlassLightGray	minecraft:stained_glass:8,
+paneGlassLightGray	minecraft:stained_glass_pane:8,
+dyeGray	minecraft:dye:8,hbm:item.chemical_dye:8,hbm:item.crayon:8,hbm:item.oil_tar:2,hbm:item.powder_ash:2,
+blockGlassGray	minecraft:stained_glass:7,
+paneGlassGray	minecraft:stained_glass_pane:7,
+dyePink	minecraft:dye:9,hbm:item.chemical_dye:9,hbm:item.crayon:9,
+blockGlassPink	minecraft:stained_glass:6,
+paneGlassPink	minecraft:stained_glass_pane:6,
+dyeLime	minecraft:dye:10,hbm:item.chemical_dye:10,hbm:item.crayon:10,
+blockGlassLime	minecraft:stained_glass:5,hbm:tile.glass_trinitite:0,
+paneGlassLime	minecraft:stained_glass_pane:5,
+dyeYellow	minecraft:dye:11,hbm:item.chemical_dye:11,hbm:item.crayon:11,hbm:item.sulfur:0,
+blockGlassYellow	minecraft:stained_glass:4,hbm:tile.glass_uranium:0,
+paneGlassYellow	minecraft:stained_glass_pane:4,
+dyeLightBlue	minecraft:dye:12,hbm:item.chemical_dye:12,hbm:item.crayon:12,
+blockGlassLightBlue	minecraft:stained_glass:3,
+paneGlassLightBlue	minecraft:stained_glass_pane:3,
+dyeMagenta	minecraft:dye:13,hbm:item.chemical_dye:13,hbm:item.crayon:13,hbm:item.powder_ash:5,
+blockGlassMagenta	minecraft:stained_glass:2,
+paneGlassMagenta	minecraft:stained_glass_pane:2,
+dyeOrange	minecraft:dye:14,hbm:item.chemical_dye:14,hbm:item.crayon:14,hbm:item.powder_cadmium:0,
+blockGlassOrange	minecraft:stained_glass:1,
+paneGlassOrange	minecraft:stained_glass_pane:1,
+dyeWhite	minecraft:dye:15,hbm:item.chemical_dye:15,hbm:item.crayon:15,hbm:item.fluorite:0,hbm:item.oil_tar:5,etfuturum:dye:0,
+blockGlassWhite	minecraft:stained_glass:0,
+paneGlassWhite	minecraft:stained_glass_pane:0,
+boltSteel	hbm:item.bolt:30,
+plateIron	hbm:item.plate_iron:0,
+plateLead	hbm:item.plate_lead:0,
+ingotAnyRubber	hbm:item.ingot_biorubber:0,hbm:item.ingot_rubber:0,
+dustBromine	hbm:item.powder_bromine:0,
+ingotAnyPlastic	hbm:item.ingot_polymer:0,hbm:item.ingot_bakelite:0,
+ingotFiberglass	hbm:item.ingot_fiberglass:0,
+ingotAsbestos	hbm:item.ingot_asbestos:0,
+ingotNetherBrick	
+wireFineTungsten	hbm:item.wire_fine:7400,
+wireFineCarbon	hbm:item.wire_fine:699,
+plateCopper	hbm:item.plate_copper:0,
+nuggetNiobium	hbm:item.nugget_niobium:0,hbm:item.fragment_niobium:0,
+wireFineAluminum	hbm:item.wire_fine:1300,
+wireFineCopper	hbm:item.wire_fine:2900,
+dustAluminum	hbm:item.powder_aluminium:0,
+nuggetTantalum	hbm:item.nugget_tantalium:0,
+plateGold	hbm:item.plate_gold:0,
+plateSteel	hbm:item.plate_steel:0,
+plateTripleLead	hbm:item.plate_cast:8200,
+dustCopper	hbm:item.powder_copper:0,
+dustLead	hbm:item.powder_lead:0,
+plateAluminum	hbm:item.plate_aluminium:0,
+wireFineMingrade	hbm:item.wire_fine:31,
+wireFineGold	hbm:item.wire_fine:7900,
+wireFineSchrabidium	hbm:item.wire_fine:12626,
+wireFineMagnetizedTungsten	hbm:item.wire_fine:38,
+ingotSteel	hbm:item.ingot_steel:0,Railcraft:ingot:0,
+plateTitanium	hbm:item.plate_titanium:0,
+wireDenseGold	hbm:item.wire_dense:7900,
+ingotWorkersAlloy	hbm:item.ingot_desh:0,
+nuggetBismuth	hbm:item.nugget_bismuth:0,
+wireDenseNeodymium	hbm:item.wire_dense:6000,
+plateTripleSteel	hbm:item.plate_cast:30,
+ingotDuraSteel	hbm:item.ingot_dura_steel:0,
+ingotAnyResistantAlloy	hbm:item.ingot_tcalloy:0,hbm:item.ingot_cdalloy:0,
+dustSulfur	hbm:item.sulfur:0,Railcraft:dust:1,
+blockSteel	hbm:tile.block_steel:0,Railcraft:cube:2,
+ingotTitanium	hbm:item.ingot_titanium:0,
+blockWorkersAlloy	hbm:tile.block_desh:0,
+blockTungsten	hbm:tile.block_tungsten:0,
+ingotTungsten	hbm:item.ingot_tungsten:0,
+ingotStarmetal	hbm:item.ingot_starmetal:0,
+blockBeryllium	hbm:tile.block_beryllium:0,
+plateTripleIron	hbm:item.plate_cast:2600,
+ntmpipeDuraSteel	hbm:item.pipe:33,
+dustCoal	hbm:item.powder_coal:0,
+blockThorium232	hbm:tile.block_thorium:0,
+ingotAustralium	hbm:item.ingot_australium:0,
+gemNetherQuartz	minecraft:quartz:0,
+plateTripleCopper	hbm:item.plate_cast:2900,
+container1000lubricant	hbm:item.bdcl:0,hbm:item.canister_full:18,hbm:item.fluid_tank_lead_full:18,hbm:item.fluid_tank_full:18,
+ingotBeryllium	hbm:item.ingot_beryllium:0,
+ingotMingrade	hbm:item.ingot_red_copper:0,
+ntmpipeSteel	hbm:item.pipe:30,
+blockCopper	hbm:tile.block_copper:0,Railcraft:cube:9,
+billetRadium226	hbm:item.billet_ra226:0,
+billetTechnetium99	hbm:item.billet_technetium:0,
+billetCobalt60	hbm:item.billet_co60:0,
+billetPlutonium238	hbm:item.billet_pu238:0,
+billetPolonium210	hbm:item.billet_polonium:0,
+billetGold198	hbm:item.billet_au198:0,
+billetLead209	hbm:item.billet_pb209:0,
+billetAmericium241	hbm:item.billet_am241:0,
+ingotLead	hbm:item.ingot_lead:0,Railcraft:ingot:3,
+ingotCopper	hbm:item.ingot_copper:0,Railcraft:ingot:1,
+shellSteel	hbm:item.shell:30,
+blockLead	hbm:tile.block_lead:0,Railcraft:cube:11,
+plateSextupleSteel	hbm:item.plate_welded:30,
+ingotGraphite	hbm:item.ingot_graphite:0,
+gemPetCoke	hbm:item.coke:2,
+anyTar	hbm:item.oil_tar:0,hbm:item.oil_tar:1,hbm:item.oil_tar:2,hbm:item.oil_tar:3,
+ingotLanthanum	hbm:item.ingot_lanthanium:0,
+ingotSaturnite	hbm:item.ingot_saturnite:0,
+ingotNiobium	hbm:item.ingot_niobium:0,
+ingotBoron	hbm:item.ingot_boron:0,
+shellCopper	hbm:item.shell:2900,
+ingotRubber	hbm:item.ingot_rubber:0,
+ingotEuphemium	hbm:item.ingot_euphemium:0,
+ingotUranium	hbm:item.ingot_uranium:0,
+ingotThorium232	hbm:item.ingot_th232:0,
+ingotCMBSteel	hbm:item.ingot_combine_steel:0,
+ingotSchrabidate	hbm:item.ingot_schrabidate:0,
+ingotDineutronium	hbm:item.ingot_dineutronium:0,
+ingotFerrouranium	hbm:item.ingot_ferrouranium:0,
+plateTripleAnyResistantAlloy	hbm:item.plate_cast:36,hbm:item.plate_cast:43,
+billetUranium238	hbm:item.billet_u238:0,
+blockStarmetal	hbm:tile.block_starmetal:0,
+dustRedPhosphorus	hbm:item.powder_fire:0,
+container1000tritium	hbm:item.cell_tritium:0,hbm:item.gas_full:9,hbm:item.fluid_tank_lead_full:9,hbm:item.fluid_tank_full:9,
+wireFineSteel	hbm:item.wire_fine:30,
+shellAluminum	hbm:item.shell:1300,
+dustSaltpeter	hbm:item.niter:0,Railcraft:dust:2,
+container1000kerosene	hbm:item.canister_full:22,hbm:item.fluid_tank_lead_full:22,hbm:item.fluid_tank_full:22,
+ingotAnyPlasticexplosive	hbm:item.ingot_semtex:0,hbm:item.ingot_c4:0,
+dustCobalt	hbm:item.powder_cobalt:0,
+container1000woodoil	hbm:item.canister_full:79,hbm:item.fluid_tank_lead_full:79,hbm:item.fluid_tank_full:79,
+dustWorkersAlloy	hbm:item.powder_desh:0,
+ntmscrewdriver	hbm:item.screwdriver:32767,hbm:item.screwdriver_desh:32767,
+plateDuraSteel	hbm:item.plate_dura_steel:0,
+boltDuraSteel	hbm:item.bolt:33,
+plateSaturnite	hbm:item.plate_saturnite:0,
+dustLapis	hbm:item.powder_lapis:0,
+dustMingrade	hbm:item.powder_red_copper:0,
+dustCMBSteel	hbm:item.powder_combine_steel:0,
+dustGold	hbm:item.powder_gold:0,
+dustNeptunium237	hbm:item.powder_neptunium:0,
+dustIodine	hbm:item.powder_iodine:0,
+dustThorium232	hbm:item.powder_thorium:0,
+dustAstatine	hbm:item.powder_astatine:0,
+dustNeodymium	hbm:item.powder_neodymium:0,
+dustCaesium	hbm:item.powder_caesium:0,
+dustStrontium	hbm:item.powder_strontium:0,
+dustNiobium	hbm:item.powder_niobium:0,
+dustTennessine	hbm:item.powder_tennessine:0,
+dustCerium	hbm:item.powder_cerium:0,
+blockAluminum	hbm:tile.block_aluminium:0,
+dustTungsten	hbm:item.powder_tungsten:0,
+plateSextupleCopper	hbm:item.plate_welded:2900,
+ntmpipeIron	hbm:item.pipe:2600,
+container1000water	minecraft:water_bucket:0,hbm:item.fluid_tank_lead_full:1,hbm:item.fluid_tank_full:1,
+dustIron	hbm:item.powder_iron:0,
+billetSilicon	hbm:item.billet_silicon:0,
+plateGunMetal	hbm:item.plate_gunmetal:0,
+plateWeaponSteel	hbm:item.plate_weaponsteel:0,
+gunMechanismWeaponSteel	hbm:item.part_mechanism:50,
+container1000sulfuricacid	hbm:item.bucket_sulfuric_acid:0,hbm:item.fluid_tank_lead_full:75,hbm:item.fluid_tank_full:75,
+gemLignite	hbm:item.lignite:0,
+gemAnyCoke	hbm:item.coke:0,hbm:item.coke:1,hbm:item.coke:2,
+anyConcrete	hbm:tile.concrete:0,hbm:tile.concrete_smooth:0,hbm:tile.concrete_asbestos:0,hbm:tile.ducrete:0,hbm:tile.ducrete_smooth:0,hbm:tile.concrete_colored:0,hbm:tile.concrete_colored:1,hbm:tile.concrete_colored:2,hbm:tile.concrete_colored:3,hbm:tile.concrete_colored:4,hbm:tile.concrete_colored:5,hbm:tile.concrete_colored:6,hbm:tile.concrete_colored:7,hbm:tile.concrete_colored:8,hbm:tile.concrete_colored:9,hbm:tile.concrete_colored:10,hbm:tile.concrete_colored:11,hbm:tile.concrete_colored:12,hbm:tile.concrete_colored:13,hbm:tile.concrete_colored:14,hbm:tile.concrete_colored:15,hbm:tile.concrete_colored_ext:0,hbm:tile.concrete_colored_ext:1,hbm:tile.concrete_colored_ext:2,hbm:tile.concrete_colored_ext:3,hbm:tile.concrete_colored_ext:4,hbm:tile.concrete_colored_ext:5,hbm:tile.concrete_colored_ext:6,hbm:tile.concrete_colored_ext:7,hbm:tile.concrete_colored_ext:8,hbm:tile.concrete_colored_ext:9,hbm:tile.concrete_colored_ext:10,hbm:tile.concrete_colored_ext:11,hbm:tile.concrete_colored_ext:12,hbm:tile.concrete_colored_ext:13,hbm:tile.concrete_colored_ext:14,hbm:tile.concrete_colored_ext:15,
+dustUranium	hbm:item.powder_uranium:0,
+dustPolonium210	hbm:item.powder_polonium:0,
+dustBoron	hbm:item.powder_boron:0,
+dustNetherQuartz	hbm:item.powder_quartz:0,
+dustLithium	hbm:item.powder_lithium:0,
+dustBeryllium	hbm:item.powder_beryllium:0,
+dustEuphemium	hbm:item.powder_euphemium:0,
+dustSchrabidium	hbm:item.powder_schrabidium:0,
+dustDineutronium	hbm:item.powder_dineutronium:0,
+ingotTcAlloy	hbm:item.ingot_tcalloy:0,
+wireDenseBSCCO	hbm:item.wire_dense:48,
+ingotAnyHardPlastic	hbm:item.ingot_pc:0,hbm:item.ingot_pvc:0,
+ingotAnyBismoid	hbm:item.ingot_bismuth:0,hbm:item.ingot_arsenic:0,
+blockGraphite	hbm:tile.block_graphite:0,
+ingotZirconium	hbm:item.ingot_zirconium:0,
+container16000heatingoil	hbm:item.fluid_barrel_full:15,
+ntmchemistryset	hbm:item.chemistry_set:32767,hbm:item.chemistry_set_boron:32767,
+container1000heatingoil	hbm:item.canister_full:15,hbm:item.fluid_tank_lead_full:15,hbm:item.fluid_tank_full:15,
+container1000unsaturateds	hbm:item.gas_full:68,hbm:item.fluid_tank_lead_full:68,hbm:item.fluid_tank_full:68,
+container1000lava	minecraft:lava_bucket:0,hbm:item.fluid_tank_lead_full:7,hbm:item.fluid_tank_full:7,
+plateSextupleTitanium	hbm:item.plate_welded:2200,
+ntmpipeCopper	hbm:item.pipe:2900,
+plateTripleWorkersAlloy	hbm:item.plate_cast:42,
+ingotAnyBismoidBronze	hbm:item.ingot_bismuth_bronze:0,hbm:item.ingot_arsenic_bronze:0,
+plateTripleAnyBismoidBronze	hbm:item.plate_cast:46,hbm:item.plate_cast:47,
+plateTripleZirconium	hbm:item.plate_cast:4000,
+gemCoal	minecraft:coal:0,
+nuggetStrontium90	hbm:item.nugget_sr90:0,
+tinyStrontium90	hbm:item.nugget_sr90:0,
+nuggetSr90	hbm:item.nugget_sr90:0,
+tinySr90	hbm:item.nugget_sr90:0,
+nuggetUranium	hbm:item.nugget_uranium:0,
+tinyUranium	hbm:item.nugget_uranium:0,
+nuggetUranium233	hbm:item.nugget_u233:0,
+tinyUranium233	hbm:item.nugget_u233:0,
+nuggetU233	hbm:item.nugget_u233:0,
+tinyU233	hbm:item.nugget_u233:0,
+nuggetUranium235	hbm:item.nugget_u235:0,
+tinyUranium235	hbm:item.nugget_u235:0,
+nuggetU235	hbm:item.nugget_u235:0,
+tinyU235	hbm:item.nugget_u235:0,
+nuggetUranium238	hbm:item.nugget_u238:0,
+tinyUranium238	hbm:item.nugget_u238:0,
+nuggetU238	hbm:item.nugget_u238:0,
+tinyU238	hbm:item.nugget_u238:0,
+nuggetThorium232	hbm:item.nugget_th232:0,
+tinyThorium232	hbm:item.nugget_th232:0,
+nuggetTh232	hbm:item.nugget_th232:0,
+tinyTh232	hbm:item.nugget_th232:0,
+nuggetThorium	hbm:item.nugget_th232:0,
+tinyThorium	hbm:item.nugget_th232:0,
+nuggetPlutonium	hbm:item.nugget_plutonium:0,
+tinyPlutonium	hbm:item.nugget_plutonium:0,
+nuggetPlutonium238	hbm:item.nugget_pu238:0,
+tinyPlutonium238	hbm:item.nugget_pu238:0,
+nuggetPu238	hbm:item.nugget_pu238:0,
+tinyPu238	hbm:item.nugget_pu238:0,
+nuggetPlutonium239	hbm:item.nugget_pu239:0,
+tinyPlutonium239	hbm:item.nugget_pu239:0,
+nuggetPu239	hbm:item.nugget_pu239:0,
+tinyPu239	hbm:item.nugget_pu239:0,
+nuggetPlutonium240	hbm:item.nugget_pu240:0,
+tinyPlutonium240	hbm:item.nugget_pu240:0,
+nuggetPu240	hbm:item.nugget_pu240:0,
+tinyPu240	hbm:item.nugget_pu240:0,
+nuggetPlutonium241	hbm:item.nugget_pu241:0,
+tinyPlutonium241	hbm:item.nugget_pu241:0,
+nuggetPu241	hbm:item.nugget_pu241:0,
+tinyPu241	hbm:item.nugget_pu241:0,
+nuggetAmericium241	hbm:item.nugget_am241:0,
+tinyAmericium241	hbm:item.nugget_am241:0,
+nuggetAm241	hbm:item.nugget_am241:0,
+tinyAm241	hbm:item.nugget_am241:0,
+nuggetAmericium242	hbm:item.nugget_am242:0,
+tinyAmericium242	hbm:item.nugget_am242:0,
+nuggetAm242	hbm:item.nugget_am242:0,
+tinyAm242	hbm:item.nugget_am242:0,
+nuggetNeptunium237	hbm:item.nugget_neptunium:0,
+tinyNeptunium237	hbm:item.nugget_neptunium:0,
+nuggetNp237	hbm:item.nugget_neptunium:0,
+tinyNp237	hbm:item.nugget_neptunium:0,
+nuggetNeptunium	hbm:item.nugget_neptunium:0,
+tinyNeptunium	hbm:item.nugget_neptunium:0,
+nuggetPolonium210	hbm:item.nugget_polonium:0,
+tinyPolonium210	hbm:item.nugget_polonium:0,
+nuggetPo210	hbm:item.nugget_polonium:0,
+tinyPo210	hbm:item.nugget_polonium:0,
+nuggetPolonium	hbm:item.nugget_polonium:0,
+tinyPolonium	hbm:item.nugget_polonium:0,
+nuggetTechnetium99	hbm:item.nugget_technetium:0,
+tinyTechnetium99	hbm:item.nugget_technetium:0,
+nuggetTc99	hbm:item.nugget_technetium:0,
+tinyTc99	hbm:item.nugget_technetium:0,
+nuggetGold198	hbm:item.nugget_au198:0,
+tinyGold198	hbm:item.nugget_au198:0,
+nuggetAu198	hbm:item.nugget_au198:0,
+tinyAu198	hbm:item.nugget_au198:0,
+nuggetLead209	hbm:item.nugget_pb209:0,
+tinyLead209	hbm:item.nugget_pb209:0,
+nuggetPb209	hbm:item.nugget_pb209:0,
+tinyPb209	hbm:item.nugget_pb209:0,
+nuggetRadium226	hbm:item.nugget_ra226:0,
+tinyRadium226	hbm:item.nugget_ra226:0,
+nuggetRa226	hbm:item.nugget_ra226:0,
+tinyRa226	hbm:item.nugget_ra226:0,
+nuggetActinium227	hbm:item.nugget_actinium:0,
+tinyActinium227	hbm:item.nugget_actinium:0,
+nuggetAc227	hbm:item.nugget_actinium:0,
+tinyAc227	hbm:item.nugget_actinium:0,
+nuggetSchrabidium	hbm:item.nugget_schrabidium:0,
+nuggetSolinium	hbm:item.nugget_solinium:0,
+nuggetGhiorsium336	hbm:item.nugget_gh336:0,
+tinyGhiorsium336	hbm:item.nugget_gh336:0,
+nuggetGh336	hbm:item.nugget_gh336:0,
+tinyGh336	hbm:item.nugget_gh336:0,
+nuggetAustralium	hbm:item.nugget_australium:0,
+nuggetBeryllium	hbm:item.nugget_beryllium:0,
+nuggetZirconium	hbm:item.nugget_zirconium:0,
+nuggetSilicon	hbm:item.nugget_silicon:0,
+billetPlutonium239	hbm:item.billet_pu239:0,
+nuggetAmericiumRG	hbm:item.nugget_am_mix:0,
+billetZirconium	hbm:item.billet_zirconium:0,
+billetUranium	hbm:item.billet_uranium:0,
+billetPlutonium241	hbm:item.billet_pu241:0,
+billetBismuth	hbm:item.billet_bismuth:0,
+billetUranium235	hbm:item.billet_u235:0,
+billetPlutonium240	hbm:item.billet_pu240:0,
+billetAmericiumRG	hbm:item.billet_am_mix:0,
+nuggetPluonium240	
+oreAluminum	hbm:tile.ore_aluminium:0,
+billetThorium232	hbm:item.billet_th232:0,
+billetUranium233	hbm:item.billet_u233:0,
+ingotLithium	hbm:item.lithium:0,
+billetCobalt	hbm:item.billet_cobalt:0,
+billetActinium227	hbm:item.billet_actinium:0,
+billetNeptunium237	hbm:item.billet_neptunium:0,
+nuggetLead	hbm:item.nugget_lead:0,Railcraft:nugget:4,
+billetPlutoniumRG	hbm:item.billet_pu_mix:0,
+billetAmericium242	hbm:item.billet_am242:0,
+ingotSchrabidium	hbm:item.ingot_schrabidium:0,
+ingotNeptunium237	hbm:item.ingot_neptunium:0,
+ingotUranium238	hbm:item.ingot_u238:0,
+billetSchrabidium	hbm:item.billet_schrabidium:0,
+billetSolinium	hbm:item.billet_solinium:0,
+wireFineZirconium	hbm:item.wire_fine:4000,
+wireFineLead	hbm:item.wire_fine:8200,
+ingotCobalt	hbm:item.ingot_cobalt:0,
+ingotBismuth	hbm:item.ingot_bismuth:0,
+boltTungsten	hbm:item.bolt:7400,
+ntmpipeLead	hbm:item.pipe:8200,
+crystalCinnabar	hbm:item.cinnebar:0,
+ingotAluminum	hbm:item.ingot_aluminium:0,
+blockSchrabidium	hbm:tile.block_schrabidium:0,
+plateTripleTitanium	hbm:item.plate_cast:2200,
+ingotPolymer	hbm:item.ingot_polymer:0,
+ingotBakelite	hbm:item.ingot_bakelite:0,
+ingotPolycarbonate	hbm:item.ingot_pc:0,
+ingotPVC	hbm:item.ingot_pvc:0,
+barrelLightSteel	hbm:item.part_barrel_light:30,
+receiverLightSteel	hbm:item.part_receiver_light:30,
+gunMechanismGunMetal	hbm:item.part_mechanism:49,
+gripWood	hbm:item.part_grip:3,
+receiverLightGunMetal	hbm:item.part_receiver_light:49,
+stockWood	hbm:item.part_stock:3,
+plateTripleGold	hbm:item.plate_cast:7900,
+gripSteel	hbm:item.part_grip:30,
+barrelHeavySteel	hbm:item.part_barrel_heavy:30,
+barrelLightDuraSteel	hbm:item.part_barrel_light:33,
+receiverLightDuraSteel	hbm:item.part_receiver_light:33,
+barrelHeavyDuraSteel	hbm:item.part_barrel_heavy:33,
+gripDuraSteel	hbm:item.part_grip:33,
+receiverHeavyDuraSteel	hbm:item.part_receiver_heavy:33,
+barrelLightWorkersAlloy	hbm:item.part_barrel_light:42,
+receiverLightWorkersAlloy	hbm:item.part_receiver_light:42,
+stockAnyPlastic	hbm:item.part_stock:20001,hbm:item.part_stock:20002,
+gripAnyPlastic	hbm:item.part_grip:20001,hbm:item.part_grip:20002,
+stockWorkersAlloy	hbm:item.part_stock:42,
+barrelHeavyWorkersAlloy	hbm:item.part_barrel_heavy:42,
+gripWorkersAlloy	hbm:item.part_grip:42,
+barrelLightWeaponSteel	hbm:item.part_barrel_light:50,
+receiverLightWeaponSteel	hbm:item.part_receiver_light:50,
+gunMechanismSaturnite	hbm:item.part_mechanism:34,
+gripRubber	hbm:item.part_grip:20003,
+barrelHeavyWeaponSteel	hbm:item.part_barrel_heavy:50,
+gripWeaponSteel	hbm:item.part_grip:50,
+receiverHeavyWeaponSteel	hbm:item.part_receiver_heavy:50,
+shellWeaponSteel	hbm:item.shell:50,
+ntmpipeRubber	hbm:item.pipe:20003,
+barrelHeavyFerrouranium	hbm:item.part_barrel_heavy:37,
+receiverHeavyFerrouranium	hbm:item.part_receiver_heavy:37,
+barrelLightAnyResistantAlloy	hbm:item.part_barrel_light:36,hbm:item.part_barrel_light:43,
+receiverLightAnyResistantAlloy	hbm:item.part_receiver_light:36,hbm:item.part_receiver_light:43,
+receiverHeavyAnyResistantAlloy	hbm:item.part_receiver_heavy:36,hbm:item.part_receiver_heavy:43,
+barrelHeavyAnyResistantAlloy	hbm:item.part_barrel_heavy:36,hbm:item.part_barrel_heavy:43,
+receiverLightSaturnite	hbm:item.part_receiver_light:34,
+gripAnyHardPlastic	hbm:item.part_grip:20004,hbm:item.part_grip:20005,
+barrelLightSaturnite	hbm:item.part_barrel_light:34,
+stockAnyHardPlastic	hbm:item.part_stock:20004,hbm:item.part_stock:20005,
+barrelHeavySaturnite	hbm:item.part_barrel_heavy:34,
+shellSaturnite	hbm:item.shell:34,
+receiverHeavySaturnite	hbm:item.part_receiver_heavy:34,
+barrelLightAnyBismoidBronze	hbm:item.part_barrel_light:46,hbm:item.part_barrel_light:47,
+receiverLightAnyBismoidBronze	hbm:item.part_receiver_light:46,hbm:item.part_receiver_light:47,
+ingotGunMetal	hbm:item.ingot_gunmetal:0,
+plateTripleDuraSteel	hbm:item.plate_cast:33,
+plateTripleWeaponSteel	hbm:item.plate_cast:50,
+plateTripleFerrouranium	hbm:item.plate_cast:37,
+plateTripleSaturnite	hbm:item.plate_cast:34,
+ingotWeaponSteel	hbm:item.ingot_weaponsteel:0,
+receiverHeavyAnyBismoidBronze	hbm:item.part_receiver_heavy:46,hbm:item.part_receiver_heavy:47,
+blockNiobium	hbm:tile.block_niobium:0,
+container1000watz	hbm:item.bucket_mud:0,hbm:item.fluid_tank_lead_full:36,hbm:item.fluid_tank_full:36,
+container16000tritium	hbm:item.fluid_barrel_full:9,
+ingotWhitePhosphorus	hbm:item.ingot_phosphorus:0,
+dustAnySmokeless	hbm:item.ballistite:0,hbm:item.cordite:0,
+ingotAnyHighexplosive	hbm:item.ball_tnt:0,hbm:item.ball_tatb:0,
+plateTripleCMBSteel	hbm:item.plate_cast:39,
+blockUranium238	hbm:tile.block_u238:0,
+ingotTantalum	hbm:item.ingot_tantalium:0,
+wireDenseMagnetizedTungsten	hbm:item.wire_dense:38,
+ingotUranium235	hbm:item.ingot_u235:0,
+nuggetEuphemium	hbm:item.nugget_euphemium:0,
+dustDiamond	hbm:item.powder_diamond:0,
+dustEmerald	hbm:item.powder_emerald:0,
+container1000nitroglycerin	hbm:item.fluid_tank_lead_full:112,hbm:item.fluid_tank_full:112,
+container1000diesel	hbm:item.canister_full:20,hbm:item.fluid_tank_lead_full:20,hbm:item.fluid_tank_full:20,
+dustFluorite	hbm:item.fluorite:0,
+dustAsbestos	hbm:item.powder_asbestos:0,
+ingotGhiorsium336	hbm:item.ingot_gh336:0,
+blockPolonium210	hbm:tile.block_polonium:0,
+wireDenseMingrade	hbm:item.wire_dense:31,
+gemVolcanic	hbm:item.gem_volcanic:0,
+container1000aromatics	hbm:item.gas_full:67,hbm:item.fluid_tank_lead_full:67,hbm:item.fluid_tank_full:67,
+dustLimestone	hbm:item.powder_limestone:0,
+container1000petroleum	hbm:item.gas_full:24,hbm:item.fluid_tank_lead_full:24,hbm:item.fluid_tank_full:24,
+dustMagnetizedTungsten	hbm:item.powder_magnetized_tungsten:0,
+dustTinyBoron	hbm:item.powder_boron_tiny:0,
+dustTinyLanthanum	hbm:item.powder_lanthanium_tiny:0,
+dustTinyCerium	hbm:item.powder_cerium_tiny:0,
+dustTinyCobalt	hbm:item.powder_cobalt_tiny:0,
+dustTinyLithium	hbm:item.powder_lithium_tiny:0,
+dustTinyNeodymium	hbm:item.powder_neodymium_tiny:0,
+dustTinyNiobium	hbm:item.powder_niobium_tiny:0,
+dustLanthanum	hbm:item.powder_lanthanium:0,
+dustSteel	hbm:item.powder_steel:0,
+dustCalcium	hbm:item.powder_calcium:0,
+dustBorax	hbm:item.powder_borax:0,
+anyAsh	hbm:item.powder_ash:0,hbm:item.powder_ash:1,hbm:item.powder_ash:2,hbm:item.powder_ash:3,hbm:item.powder_ash:4,
+dustTinyCoal	hbm:item.powder_coal_tiny:0,
+oreNetherQuartz	minecraft:quartz_ore:0,
+dustQuartz	hbm:item.powder_quartz:0,
+Uranium	hbm:item.ingot_uranium:0,
+blockUranium	hbm:tile.block_uranium:0,
+oreUranium	hbm:tile.ore_uranium:0,hbm:tile.ore_uranium_scorched:0,hbm:tile.ore_gneiss_uranium:0,hbm:tile.ore_gneiss_uranium_scorched:0,hbm:tile.ore_nether_uranium:0,hbm:tile.ore_nether_uranium_scorched:0,hbm:tile.ore_sellafield_uranium_scorched:0,
+oreNetherUranium	hbm:tile.ore_nether_uranium:0,hbm:tile.ore_nether_uranium_scorched:0,
+billetU233	hbm:item.billet_u233:0,
+ingotUranium233	hbm:item.ingot_u233:0,
+ingotU233	hbm:item.ingot_u233:0,
+Uranium233	hbm:item.ingot_u233:0,
+U233	hbm:item.ingot_u233:0,
+blockUranium233	hbm:tile.block_u233:0,
+blockU233	hbm:tile.block_u233:0,
+billetU235	hbm:item.billet_u235:0,
+ingotU235	hbm:item.ingot_u235:0,
+Uranium235	hbm:item.ingot_u235:0,
+U235	hbm:item.ingot_u235:0,
+blockUranium235	hbm:tile.block_u235:0,
+blockU235	hbm:tile.block_u235:0,
+billetU238	hbm:item.billet_u238:0,
+ingotU238	hbm:item.ingot_u238:0,
+Uranium238	hbm:item.ingot_u238:0,
+U238	hbm:item.ingot_u238:0,
+blockU238	hbm:tile.block_u238:0,
+billetTh232	hbm:item.billet_th232:0,
+billetThorium	hbm:item.billet_th232:0,
+ingotTh232	hbm:item.ingot_th232:0,
+ingotThorium	hbm:item.ingot_th232:0,
+Thorium232	hbm:item.ingot_th232:0,
+Th232	hbm:item.ingot_th232:0,
+Thorium	hbm:item.ingot_th232:0,
+dustTh232	hbm:item.powder_thorium:0,
+dustThorium	hbm:item.powder_thorium:0,
+blockTh232	hbm:tile.block_thorium:0,
+blockThorium	hbm:tile.block_thorium:0,
+oreThorium232	hbm:tile.ore_thorium:0,
+oreTh232	hbm:tile.ore_thorium:0,
+oreThorium	hbm:tile.ore_thorium:0,
+billetPlutonium	hbm:item.billet_plutonium:0,
+ingotPlutonium	hbm:item.ingot_plutonium:0,
+Plutonium	hbm:item.ingot_plutonium:0,
+dustPlutonium	hbm:item.powder_plutonium:0,
+blockPlutonium	hbm:tile.block_plutonium:0,
+orePlutonium	hbm:tile.ore_nether_plutonium:0,
+oreNetherPlutonium	hbm:tile.ore_nether_plutonium:0,
+nuggetPlutoniumRG	hbm:item.nugget_pu_mix:0,
+tinyPlutoniumRG	hbm:item.nugget_pu_mix:0,
+ingotPlutoniumRG	hbm:item.ingot_pu_mix:0,
+PlutoniumRG	hbm:item.ingot_pu_mix:0,
+blockPlutoniumRG	hbm:tile.block_pu_mix:0,
+billetPu238	hbm:item.billet_pu238:0,
+ingotPlutonium238	hbm:item.ingot_pu238:0,
+ingotPu238	hbm:item.ingot_pu238:0,
+Plutonium238	hbm:item.ingot_pu238:0,
+Pu238	hbm:item.ingot_pu238:0,
+blockPlutonium238	hbm:tile.block_pu238:0,
+blockPu238	hbm:tile.block_pu238:0,
+billetPu239	hbm:item.billet_pu239:0,
+ingotPlutonium239	hbm:item.ingot_pu239:0,
+ingotPu239	hbm:item.ingot_pu239:0,
+Plutonium239	hbm:item.ingot_pu239:0,
+Pu239	hbm:item.ingot_pu239:0,
+blockPlutonium239	hbm:tile.block_pu239:0,
+blockPu239	hbm:tile.block_pu239:0,
+billetPu240	hbm:item.billet_pu240:0,
+ingotPlutonium240	hbm:item.ingot_pu240:0,
+ingotPu240	hbm:item.ingot_pu240:0,
+Plutonium240	hbm:item.ingot_pu240:0,
+Pu240	hbm:item.ingot_pu240:0,
+blockPlutonium240	hbm:tile.block_pu240:0,
+blockPu240	hbm:tile.block_pu240:0,
+billetPu241	hbm:item.billet_pu241:0,
+ingotPlutonium241	hbm:item.ingot_pu241:0,
+ingotPu241	hbm:item.ingot_pu241:0,
+Plutonium241	hbm:item.ingot_pu241:0,
+Pu241	hbm:item.ingot_pu241:0,
+billetAm241	hbm:item.billet_am241:0,
+ingotAmericium241	hbm:item.ingot_am241:0,
+ingotAm241	hbm:item.ingot_am241:0,
+Americium241	hbm:item.ingot_am241:0,
+Am241	hbm:item.ingot_am241:0,
+billetAm242	hbm:item.billet_am242:0,
+ingotAmericium242	hbm:item.ingot_am242:0,
+ingotAm242	hbm:item.ingot_am242:0,
+Americium242	hbm:item.ingot_am242:0,
+Am242	hbm:item.ingot_am242:0,
+tinyAmericiumRG	hbm:item.nugget_am_mix:0,
+ingotAmericiumRG	hbm:item.ingot_am_mix:0,
+AmericiumRG	hbm:item.ingot_am_mix:0,
+billetNp237	hbm:item.billet_neptunium:0,
+billetNeptunium	hbm:item.billet_neptunium:0,
+ingotNp237	hbm:item.ingot_neptunium:0,
+ingotNeptunium	hbm:item.ingot_neptunium:0,
+Neptunium237	hbm:item.ingot_neptunium:0,
+Np237	hbm:item.ingot_neptunium:0,
+Neptunium	hbm:item.ingot_neptunium:0,
+dustNp237	hbm:item.powder_neptunium:0,
+dustNeptunium	hbm:item.powder_neptunium:0,
+blockNeptunium237	hbm:tile.block_neptunium:0,
+blockNp237	hbm:tile.block_neptunium:0,
+blockNeptunium	hbm:tile.block_neptunium:0,
+billetPo210	hbm:item.billet_polonium:0,
+billetPolonium	hbm:item.billet_polonium:0,
+ingotPolonium210	hbm:item.ingot_polonium:0,
+ingotPo210	hbm:item.ingot_polonium:0,
+ingotPolonium	hbm:item.ingot_polonium:0,
+Polonium210	hbm:item.ingot_polonium:0,
+Po210	hbm:item.ingot_polonium:0,
+Polonium	hbm:item.ingot_polonium:0,
+dustPo210	hbm:item.powder_polonium:0,
+dustPolonium	hbm:item.powder_polonium:0,
+blockPo210	hbm:tile.block_polonium:0,
+blockPolonium	hbm:tile.block_polonium:0,
+billetTc99	hbm:item.billet_technetium:0,
+ingotTechnetium99	hbm:item.ingot_technetium:0,
+ingotTc99	hbm:item.ingot_technetium:0,
+Technetium99	hbm:item.ingot_technetium:0,
+Tc99	hbm:item.ingot_technetium:0,
+billetRa226	hbm:item.billet_ra226:0,
+ingotRadium226	hbm:item.ingot_ra226:0,
+ingotRa226	hbm:item.ingot_ra226:0,
+Radium226	hbm:item.ingot_ra226:0,
+Ra226	hbm:item.ingot_ra226:0,
+dustRadium226	hbm:item.powder_ra226:0,
+dustRa226	hbm:item.powder_ra226:0,
+blockRadium226	hbm:tile.block_ra226:0,
+blockRa226	hbm:tile.block_ra226:0,
+billetAc227	hbm:item.billet_actinium:0,
+ingotActinium227	hbm:item.ingot_actinium:0,
+ingotAc227	hbm:item.ingot_actinium:0,
+Actinium227	hbm:item.ingot_actinium:0,
+Ac227	hbm:item.ingot_actinium:0,
+dustActinium227	hbm:item.powder_actinium:0,
+dustAc227	hbm:item.powder_actinium:0,
+blockActinium227	hbm:tile.block_actinium:0,
+blockAc227	hbm:tile.block_actinium:0,
+dustTinyActinium227	hbm:item.powder_actinium_tiny:0,
+dustTinyAc227	hbm:item.powder_actinium_tiny:0,
+nuggetCobalt60	hbm:item.nugget_co60:0,
+nuggetCo60	hbm:item.nugget_co60:0,
+tinyCobalt60	hbm:item.nugget_co60:0,
+tinyCo60	hbm:item.nugget_co60:0,
+billetCo60	hbm:item.billet_co60:0,
+ingotCobalt60	hbm:item.ingot_co60:0,
+ingotCo60	hbm:item.ingot_co60:0,
+Cobalt60	hbm:item.ingot_co60:0,
+Co60	hbm:item.ingot_co60:0,
+dustCobalt60	hbm:item.powder_co60:0,
+dustCo60	hbm:item.powder_co60:0,
+billetAu198	hbm:item.billet_au198:0,
+ingotGold198	hbm:item.ingot_au198:0,
+ingotAu198	hbm:item.ingot_au198:0,
+Gold198	hbm:item.ingot_au198:0,
+Au198	hbm:item.ingot_au198:0,
+dustGold198	hbm:item.powder_au198:0,
+dustAu198	hbm:item.powder_au198:0,
+billetPb209	hbm:item.billet_pb209:0,
+ingotLead209	hbm:item.ingot_pb209:0,
+ingotPb209	hbm:item.ingot_pb209:0,
+Lead209	hbm:item.ingot_pb209:0,
+Pb209	hbm:item.ingot_pb209:0,
+tinySchrabidium	hbm:item.nugget_schrabidium:0,
+Schrabidium	hbm:item.ingot_schrabidium:0,
+plateSchrabidium	hbm:item.plate_schrabidium:0,
+plateTripleSchrabidium	hbm:item.plate_cast:12626,
+oreSchrabidium	hbm:tile.ore_schrabidium:0,hbm:tile.ore_gneiss_schrabidium:0,hbm:tile.ore_nether_schrabidium:0,hbm:tile.ore_sellafield_schrabidium:0,
+oreNetherSchrabidium	hbm:tile.ore_nether_schrabidium:0,
+tinySolinium	hbm:item.nugget_solinium:0,
+ingotSolinium	hbm:item.ingot_solinium:0,
+Solinium	hbm:item.ingot_solinium:0,
+blockSolinium	hbm:tile.block_solinium:0,
+Schrabidate	hbm:item.ingot_schrabidate:0,
+dustSchrabidate	hbm:item.powder_schrabidate:0,
+blockSchrabidate	hbm:tile.block_schrabidate:0,
+ingotSchraranium	hbm:item.ingot_schraranium:0,
+Schraranium	hbm:item.ingot_schraranium:0,
+blockSchraranium	hbm:tile.block_schraranium:0,
+billetGhiorsium336	hbm:item.billet_gh336:0,
+billetGh336	hbm:item.billet_gh336:0,
+ingotGh336	hbm:item.ingot_gh336:0,
+Ghiorsium336	hbm:item.ingot_gh336:0,
+Gh336	hbm:item.ingot_gh336:0,
+ingotWatzMud	hbm:item.ingot_mud:0,
+WatzMud	hbm:item.ingot_mud:0,
+Titanium	hbm:item.ingot_titanium:0,
+dustTitanium	hbm:item.powder_titanium:0,
+blockTitanium	hbm:tile.block_titanium:0,
+oreTitanium	hbm:tile.ore_titanium:0,
+Copper	hbm:item.ingot_copper:0,
+oreCopper	hbm:tile.ore_copper:0,hbm:tile.ore_gneiss_copper:0,
+Mingrade	hbm:item.ingot_red_copper:0,
+blockMingrade	hbm:tile.block_red_copper:0,
+Tungsten	hbm:item.ingot_tungsten:0,
+oreTungsten	hbm:tile.ore_tungsten:0,hbm:tile.ore_nether_tungsten:0,
+oreNetherTungsten	hbm:tile.ore_nether_tungsten:0,
+ingotTungstenCarbide	hbm:item.ingot_tungsten_carbide:0,
+TungstenCarbide	hbm:item.ingot_tungsten_carbide:0,
+Aluminum	hbm:item.ingot_aluminium:0,
+Steel	hbm:item.ingot_steel:0,
+dustTinySteel	hbm:item.powder_steel_tiny:0,
+TcAlloy	hbm:item.ingot_tcalloy:0,
+dustTcAlloy	hbm:item.powder_tcalloy:0,
+dustAnyResistantAlloy	hbm:item.powder_tcalloy:0,
+blockTcAlloy	hbm:tile.block_tcalloy:0,
+blockAnyResistantAlloy	hbm:tile.block_tcalloy:0,hbm:tile.block_cdalloy:0,
+ingotCdAlloy	hbm:item.ingot_cdalloy:0,
+CdAlloy	hbm:item.ingot_cdalloy:0,
+blockCdAlloy	hbm:tile.block_cdalloy:0,
+ingotBismuthBronze	hbm:item.ingot_bismuth_bronze:0,
+BismuthBronze	hbm:item.ingot_bismuth_bronze:0,
+ingotArsenicBronze	hbm:item.ingot_arsenic_bronze:0,
+ArsenicBronze	hbm:item.ingot_arsenic_bronze:0,
+ingotBSCCO	hbm:item.ingot_bscco:0,
+BSCCO	hbm:item.ingot_bscco:0,
+tinyLead	hbm:item.nugget_lead:0,
+Lead	hbm:item.ingot_lead:0,
+oreLead	hbm:tile.ore_lead:0,
+nuggetAnyBismoid	hbm:item.nugget_bismuth:0,hbm:item.nugget_arsenic:0,
+tinyBismuth	hbm:item.nugget_bismuth:0,
+Bismuth	hbm:item.ingot_bismuth:0,
+dustBismuth	hbm:item.powder_bismuth:0,
+blockBismuth	hbm:tile.block_bismuth:0,
+blockAnyBismoid	hbm:tile.block_bismuth:0,
+nuggetArsenic	hbm:item.nugget_arsenic:0,
+tinyArsenic	hbm:item.nugget_arsenic:0,
+ingotArsenic	hbm:item.ingot_arsenic:0,
+Arsenic	hbm:item.ingot_arsenic:0,
+ingotCalcium	hbm:item.ingot_calcium:0,
+Calcium	hbm:item.ingot_calcium:0,
+ingotCadmium	hbm:item.ingot_cadmium:0,
+Cadmium	hbm:item.ingot_cadmium:0,
+dustCadmium	hbm:item.powder_cadmium:0,
+blockCadmium	hbm:tile.block_cadmium:0,
+tinyTantalum	hbm:item.nugget_tantalium:0,
+gemTantalum	hbm:item.gem_tantalium:0,
+Tantalum	hbm:item.ingot_tantalium:0,
+dustTantalum	hbm:item.powder_tantalium:0,
+blockTantalum	hbm:tile.block_tantalium:0,
+ingotColtan	hbm:item.fragment_coltan:0,
+Coltan	hbm:item.fragment_coltan:0,
+dustColtan	hbm:item.powder_coltan_ore:0,
+blockColtan	hbm:tile.block_coltan:0,
+oreColtan	hbm:tile.ore_coltan:0,
+tinyNiobium	hbm:item.nugget_niobium:0,hbm:item.fragment_niobium:0,
+Niobium	hbm:item.ingot_niobium:0,
+tinyBeryllium	hbm:item.nugget_beryllium:0,
+billetBeryllium	hbm:item.billet_beryllium:0,
+Beryllium	hbm:item.ingot_beryllium:0,
+oreBeryllium	hbm:tile.ore_beryllium:0,
+nuggetCobalt	hbm:item.fragment_cobalt:0,hbm:item.nugget_cobalt:0,
+tinyCobalt	hbm:item.fragment_cobalt:0,hbm:item.nugget_cobalt:0,
+Cobalt	hbm:item.ingot_cobalt:0,
+blockCobalt	hbm:tile.block_cobalt:0,
+oreCobalt	hbm:tile.ore_cobalt:0,hbm:tile.ore_nether_cobalt:0,
+nuggetBoron	hbm:item.fragment_boron:0,hbm:item.nugget_raw:500,
+tinyBoron	hbm:item.fragment_boron:0,
+Boron	hbm:item.ingot_boron:0,
+blockBoron	hbm:tile.block_boron:0,
+tinySilicon	hbm:item.nugget_silicon:0,
+ingotSilicon	hbm:item.ingot_silicon:0,
+Silicon	hbm:item.ingot_silicon:0,
+Graphite	hbm:item.ingot_graphite:0,
+ingotCarbon	hbm:item.ingot_graphite:0,
+Carbon	hbm:item.ingot_graphite:0,
+blockCarbon	hbm:tile.block_graphite:0,
+DuraSteel	hbm:item.ingot_dura_steel:0,
+dustDuraSteel	hbm:item.powder_dura_steel:0,
+blockDuraSteel	hbm:tile.block_dura_steel:0,
+Polymer	hbm:item.ingot_polymer:0,
+dustPolymer	hbm:item.powder_polymer:0,
+dustAnyPlastic	hbm:item.powder_polymer:0,hbm:item.powder_bakelite:0,
+blockPolymer	hbm:tile.block_polymer:0,
+blockAnyPlastic	hbm:tile.block_polymer:0,hbm:tile.block_bakelite:0,
+Bakelite	hbm:item.ingot_bakelite:0,
+dustBakelite	hbm:item.powder_bakelite:0,
+blockBakelite	hbm:tile.block_bakelite:0,
+gemLatex	hbm:item.ball_resin:0,
+ingotLatex	hbm:item.ingot_biorubber:0,
+Latex	hbm:item.ingot_biorubber:0,
+Rubber	hbm:item.ingot_rubber:0,
+blockRubber	hbm:tile.block_rubber:0,
+Polycarbonate	hbm:item.ingot_pc:0,
+PVC	hbm:item.ingot_pvc:0,
+ingotMagnetizedTungsten	hbm:item.ingot_magnetized_tungsten:0,
+MagnetizedTungsten	hbm:item.ingot_magnetized_tungsten:0,
+blockMagnetizedTungsten	hbm:tile.block_magnetized_tungsten:0,
+CMBSteel	hbm:item.ingot_combine_steel:0,
+plateCMBSteel	hbm:item.plate_combine_steel:0,
+blockCMBSteel	hbm:tile.block_combine_steel:0,
+nuggetWorkersAlloy	hbm:item.nugget_desh:0,
+tinyWorkersAlloy	hbm:item.nugget_desh:0,
+WorkersAlloy	hbm:item.ingot_desh:0,
+Starmetal	hbm:item.ingot_starmetal:0,
+GunMetal	hbm:item.ingot_gunmetal:0,
+WeaponSteel	hbm:item.ingot_weaponsteel:0,
+Saturnite	hbm:item.ingot_saturnite:0,
+Ferrouranium	hbm:item.ingot_ferrouranium:0,
+tinyEuphemium	hbm:item.nugget_euphemium:0,
+Euphemium	hbm:item.ingot_euphemium:0,
+blockEuphemium	hbm:tile.block_euphemium:0,
+nuggetDineutronium	hbm:item.nugget_dineutronium:0,
+tinyDineutronium	hbm:item.nugget_dineutronium:0,
+Dineutronium	hbm:item.ingot_dineutronium:0,
+blockDineutronium	hbm:tile.block_dineutronium:0,
+Fiberglass	hbm:item.ingot_fiberglass:0,
+blockFiberglass	hbm:tile.block_fiberglass:0,
+Asbestos	hbm:item.ingot_asbestos:0,
+blockAsbestos	hbm:tile.block_asbestos:0,
+oreAsbestos	hbm:tile.ore_asbestos:0,hbm:tile.ore_gneiss_asbestos:0,hbm:tile.ore_basalt:2,hbm:tile.stone_resource:1,
+nuggetOsmiridium	hbm:item.nugget_osmiridium:0,
+tinyOsmiridium	hbm:item.nugget_osmiridium:0,
+ingotOsmiridium	hbm:item.ingot_osmiridium:0,
+Osmiridium	hbm:item.ingot_osmiridium:0,
+blockSulfur	hbm:tile.block_sulfur:0,
+oreSulfur	hbm:tile.ore_sulfur:0,hbm:tile.ore_nether_sulfur:0,hbm:tile.ore_basalt:0,hbm:tile.stone_resource:0,Railcraft:ore:0,
+oreNetherSulfur	hbm:tile.ore_nether_sulfur:0,
+blockSaltpeter	hbm:tile.block_niter:0,
+oreSaltpeter	hbm:tile.ore_niter:0,Railcraft:ore:1,
+blockFluorite	hbm:tile.block_fluorite:0,
+oreFluorite	hbm:tile.ore_fluorite:0,hbm:tile.ore_basalt:1,
+dustLignite	hbm:item.powder_lignite:0,
+oreLignite	hbm:tile.ore_lignite:0,
+gemCoalCoke	hbm:item.coke:0,
+blockCoalCoke	hbm:tile.block_coke:0,
+blockPetCoke	hbm:tile.block_coke:2,
+gemLigniteCoke	hbm:item.coke:1,
+blockLigniteCoke	hbm:tile.block_coke:1,
+gemCinnabar	hbm:item.cinnebar:0,
+oreCinnabar	hbm:tile.ore_cinnebar:0,hbm:tile.ore_depth_cinnebar:0,
+oreBorax	hbm:tile.ore_depth_borax:0,
+dustChlorocalcite	hbm:item.powder_chlorocalcite:0,
+dustMolysite	hbm:item.powder_molysite:0,
+oreMolysite	hbm:tile.ore_basalt:4,
+gemSodalite	hbm:item.gem_sodalite:0,
+oreVolcanic	hbm:tile.ore_basalt:3,
+oreHematite	hbm:tile.stone_resource:2,
+ingotMalachite	hbm:item.chunk_ore:1,
+Malachite	hbm:item.chunk_ore:1,
+oreMalachite	hbm:tile.stone_resource:3,
+ingotIlmenite	hbm:item.chunk_ore:4,
+Ilmenite	hbm:item.chunk_ore:4,
+oreLimestone	hbm:tile.stone_resource:4,
+oreBauxite	hbm:tile.stone_resource:5,
+crystalCryolite	hbm:item.chunk_ore:2,
+blockSlag	hbm:tile.block_slag:0,
+Lithium	hbm:item.lithium:0,
+blockLithium	hbm:tile.block_lithium:0,
+oreLithium	hbm:tile.ore_gneiss_lithium:0,
+dustSodium	hbm:item.powder_sodium:0,
+WhitePhosphorus	hbm:item.ingot_phosphorus:0,
+blockWhitePhosphorus	hbm:tile.block_white_phosphorus:0,
+blockRedPhosphorus	hbm:tile.block_red_phosphorus:0,
+tinyAustralium	hbm:item.nugget_australium:0,
+billetAustralium	hbm:item.billet_australium:0,
+Australium	hbm:item.ingot_australium:0,
+dustAustralium	hbm:item.powder_australium:0,
+blockAustralium	hbm:tile.block_australium:0,
+oreAustralium	hbm:tile.ore_australium:0,
+ingotRareEarth	hbm:item.chunk_ore:0,
+RareEarth	hbm:item.chunk_ore:0,
+oreRareEarth	hbm:tile.ore_rare:0,hbm:tile.ore_gneiss_rare:0,
+nuggetLanthanum	hbm:item.fragment_lanthanium:0,
+tinyLanthanum	hbm:item.fragment_lanthanium:0,
+Lanthanum	hbm:item.ingot_lanthanium:0,
+blockLanthanum	hbm:tile.block_lanthanium:0,
+tinyZirconium	hbm:item.nugget_zirconium:0,
+Zirconium	hbm:item.ingot_zirconium:0,
+dustZirconium	hbm:item.powder_zirconium:0,
+blockZirconium	hbm:tile.block_zirconium:0,
+oreZirconium	hbm:tile.ore_depth_zirconium:0,
+nuggetNeodymium	hbm:item.fragment_neodymium:0,
+tinyNeodymium	hbm:item.fragment_neodymium:0,
+oreNeodymium	hbm:tile.ore_depth_nether_neodymium:0,
+oreNetherNeodymium	hbm:tile.ore_depth_nether_neodymium:0,
+nuggetCerium	hbm:item.fragment_cerium:0,
+tinyCerium	hbm:item.fragment_cerium:0,
+dustTinyStrontium90	hbm:item.powder_sr90_tiny:0,
+dustTinySr90	hbm:item.powder_sr90_tiny:0,
+dustStrontium90	hbm:item.powder_sr90:0,
+dustSr90	hbm:item.powder_sr90:0,
+ingotStrontium90	hbm:item.ingot_sr90:0,
+ingotSr90	hbm:item.ingot_sr90:0,
+Strontium90	hbm:item.ingot_sr90:0,
+Sr90	hbm:item.ingot_sr90:0,
+billetStrontium90	hbm:item.billet_sr90:0,
+billetSr90	hbm:item.billet_sr90:0,
+dustTinyIodine131	hbm:item.powder_i131_tiny:0,
+dustTinyI131	hbm:item.powder_i131_tiny:0,
+dustIodine131	hbm:item.powder_i131:0,
+dustI131	hbm:item.powder_i131:0,
+dustTinyXenon135	hbm:item.powder_xe135_tiny:0,
+dustTinyXe135	hbm:item.powder_xe135_tiny:0,
+dustXenon135	hbm:item.powder_xe135:0,
+dustXe135	hbm:item.powder_xe135:0,
+dustTinyCaesium137	hbm:item.powder_cs137_tiny:0,
+dustTinyCs137	hbm:item.powder_cs137_tiny:0,
+dustCaesium137	hbm:item.powder_cs137:0,
+dustCs137	hbm:item.powder_cs137:0,
+dustAstatine209	hbm:item.powder_at209:0,
+dustAt209	hbm:item.powder_at209:0,
+dustAnyPropellant	minecraft:gunpowder:0,hbm:item.ballistite:0,hbm:item.cordite:0,
+AnyPlasticexplosive	hbm:item.ingot_semtex:0,hbm:item.ingot_c4:0,
+AnyHighexplosive	hbm:item.ball_tnt:0,hbm:item.ball_tatb:0,
+gemCoke	hbm:item.coke:0,hbm:item.coke:1,hbm:item.coke:2,
+blockAnyCoke	hbm:tile.block_coke:0,hbm:tile.block_coke:1,hbm:tile.block_coke:2,
+blockCoke	hbm:tile.block_coke:0,hbm:tile.block_coke:1,hbm:tile.block_coke:2,
+oiltar	hbm:item.oil_tar:0,
+cracktar	hbm:item.oil_tar:1,
+coaltar	hbm:item.oil_tar:2,
+woodtar	hbm:item.oil_tar:3,
+ntmuniversaltank	hbm:item.fluid_tank_full:32767,
+ntmhazardtank	hbm:item.fluid_tank_lead_full:32767,
+ntmuniversalbarrel	hbm:item.fluid_barrel_full:32767,
+ntmhanddrill	hbm:item.hand_drill:32767,hbm:item.hand_drill_desh:32767,
+ntmtorch	hbm:item.blowtorch:32767,hbm:item.acetylene_torch:32767,
+glyphidMeat	hbm:item.glyphid_meat:0,hbm:item.glyphid_meat_grilled:0,
+gripBone	hbm:item.part_grip:4,
+bedrockorefragmentCoal	hbm:item.bedrock_ore_fragment:600,
+bedrockorefragmentLignite	hbm:item.bedrock_ore_fragment:601,
+bedrockorefragmentDiamond	hbm:item.bedrock_ore_fragment:1430,
+plateSextupleIron	hbm:item.plate_welded:2600,
+bedrockorefragmentIron	hbm:item.bedrock_ore_fragment:2600,
+demoshapeIron	hbm:item.demoshape:2600,
+bedrockorefragmentGold	hbm:item.bedrock_ore_fragment:7900,
+ingotRedstone	hbm:item.ingot_raw:1,
+bedrockorefragmentRedstone	hbm:item.bedrock_ore_fragment:1,
+bedrockorefragmentBauxite	hbm:item.bedrock_ore_fragment:2902,
+bedrockorefragmentCryolite	hbm:item.bedrock_ore_fragment:2903,
+bedrockorefragmentIlmenite	hbm:item.bedrock_ore_fragment:2201,
+bedrockorefragmentUranium	hbm:item.bedrock_ore_fragment:9200,
+bedrockorefragmentUranium238	hbm:item.bedrock_ore_fragment:9238,
+bedrockorefragmentU238	hbm:item.bedrock_ore_fragment:9238,
+bedrockorefragmentThorium232	hbm:item.bedrock_ore_fragment:9032,
+bedrockorefragmentTh232	hbm:item.bedrock_ore_fragment:9032,
+bedrockorefragmentThorium	hbm:item.bedrock_ore_fragment:9032,
+bedrockorefragmentPolonium210	hbm:item.bedrock_ore_fragment:8410,
+bedrockorefragmentPo210	hbm:item.bedrock_ore_fragment:8410,
+bedrockorefragmentPolonium	hbm:item.bedrock_ore_fragment:8410,
+bedrockorefragmentTechnetium99	hbm:item.bedrock_ore_fragment:4399,
+bedrockorefragmentTc99	hbm:item.bedrock_ore_fragment:4399,
+bedrockorefragmentRadium226	hbm:item.bedrock_ore_fragment:8826,
+bedrockorefragmentRa226	hbm:item.bedrock_ore_fragment:8826,
+wireDenseSchrabidium	hbm:item.wire_dense:12626,
+plateTripleSchrabidate	hbm:item.plate_cast:12600,
+wireDenseSchrabidate	hbm:item.wire_dense:12600,
+wireDenseTitanium	hbm:item.wire_dense:2200,
+nuggetTitanium	hbm:item.nugget_raw:2200,
+shellTitanium	hbm:item.shell:2200,
+bedrockorefragmentTitanium	hbm:item.bedrock_ore_fragment:2200,
+wireDenseCopper	hbm:item.wire_dense:2900,
+nuggetCopper	hbm:item.nugget_raw:2900,Railcraft:nugget:2,
+bedrockorefragmentCopper	hbm:item.bedrock_ore_fragment:2900,
+plateTripleTungsten	hbm:item.plate_cast:7400,
+plateSextupleTungsten	hbm:item.plate_welded:7400,
+wireDenseTungsten	hbm:item.wire_dense:7400,
+nuggetTungsten	hbm:item.nugget_raw:7400,
+bedrockorefragmentTungsten	hbm:item.bedrock_ore_fragment:7400,
+plateTripleAluminum	hbm:item.plate_cast:1300,
+plateSextupleAluminum	hbm:item.plate_welded:1300,
+nuggetAluminum	hbm:item.nugget_raw:1300,
+ntmpipeAluminum	hbm:item.pipe:1300,
+bedrockorefragmentAluminum	hbm:item.bedrock_ore_fragment:1300,
+boltLead	hbm:item.bolt:8200,
+bedrockorefragmentLead	hbm:item.bedrock_ore_fragment:8200,
+bedrockorefragmentBismuth	hbm:item.bedrock_ore_fragment:8300,
+bedrockorefragmentTantalum	hbm:item.bedrock_ore_fragment:7300,
+ingotNeodymium	hbm:item.ingot_raw:6000,
+bedrockorefragmentNeodymium	hbm:item.bedrock_ore_fragment:6000,
+wireDenseNiobium	hbm:item.wire_dense:4100,
+bedrockorefragmentNiobium	hbm:item.bedrock_ore_fragment:4100,
+bedrockorefragmentBeryllium	hbm:item.bedrock_ore_fragment:400,
+bedrockorefragmentEmerald	hbm:item.bedrock_ore_fragment:401,
+bedrockorefragmentCobalt	hbm:item.bedrock_ore_fragment:2700,
+bedrockorefragmentBoron	hbm:item.bedrock_ore_fragment:500,
+ingotBorax	hbm:item.ingot_raw:501,
+bedrockorefragmentBorax	hbm:item.bedrock_ore_fragment:501,
+bedrockorefragmentLanthanum	hbm:item.bedrock_ore_fragment:5700,
+plateSextupleZirconium	hbm:item.plate_welded:4000,
+bedrockorefragmentZirconium	hbm:item.bedrock_ore_fragment:4000,
+ingotSodium	hbm:item.ingot_raw:1100,
+nuggetSodium	hbm:item.nugget_raw:1100,
+bedrockorefragmentSodium	hbm:item.bedrock_ore_fragment:1100,
+bedrockorefragmentSodalite	hbm:item.bedrock_ore_fragment:1101,
+ingotStrontium	hbm:item.ingot_raw:3800,
+nuggetStrontium	hbm:item.nugget_raw:3800,
+bedrockorefragmentStrontium	hbm:item.bedrock_ore_fragment:3800,
+nuggetLithium	hbm:item.nugget_raw:300,
+bedrockorefragmentLithium	hbm:item.bedrock_ore_fragment:300,
+bedrockorefragmentSulfur	hbm:item.bedrock_ore_fragment:1600,
+bedrockorefragmentSaltpeter	hbm:item.bedrock_ore_fragment:700,
+bedrockorefragmentFluorite	hbm:item.bedrock_ore_fragment:900,
+bedrockorefragmentRedPhosphorus	hbm:item.bedrock_ore_fragment:1500,
+bedrockorefragmentChlorocalcite	hbm:item.bedrock_ore_fragment:1701,
+bedrockorefragmentMolysite	hbm:item.bedrock_ore_fragment:1702,
+bedrockorefragmentCinnabar	hbm:item.bedrock_ore_fragment:8001,
+bedrockorefragmentSilicon	hbm:item.bedrock_ore_fragment:1400,
+bedrockorefragmentAsbestos	hbm:item.bedrock_ore_fragment:1401,
+plateTripleOsmiridium	hbm:item.plate_cast:7699,
+plateSextupleOsmiridium	hbm:item.plate_welded:7699,
+demoshapeSteel	hbm:item.demoshape:30,
+plateTripleStarmetal	hbm:item.plate_cast:35,
+wireDenseStarmetal	hbm:item.wire_dense:35,
+plateTripleTcAlloy	hbm:item.plate_cast:36,
+plateSextupleTcAlloy	hbm:item.plate_welded:36,
+plateSextupleAnyResistantAlloy	hbm:item.plate_welded:36,hbm:item.plate_welded:43,
+barrelLightTcAlloy	hbm:item.part_barrel_light:36,
+barrelHeavyTcAlloy	hbm:item.part_barrel_heavy:36,
+receiverLightTcAlloy	hbm:item.part_receiver_light:36,
+receiverHeavyTcAlloy	hbm:item.part_receiver_heavy:36,
+plateTripleCdAlloy	hbm:item.plate_cast:43,
+plateSextupleCdAlloy	hbm:item.plate_welded:43,
+barrelLightCdAlloy	hbm:item.part_barrel_light:43,
+barrelHeavyCdAlloy	hbm:item.part_barrel_heavy:43,
+receiverLightCdAlloy	hbm:item.part_receiver_light:43,
+receiverHeavyCdAlloy	hbm:item.part_receiver_heavy:43,
+plateTripleBismuthBronze	hbm:item.plate_cast:46,
+barrelLightBismuthBronze	hbm:item.part_barrel_light:46,
+receiverLightBismuthBronze	hbm:item.part_receiver_light:46,
+receiverHeavyBismuthBronze	hbm:item.part_receiver_heavy:46,
+plateTripleArsenicBronze	hbm:item.plate_cast:47,
+barrelLightArsenicBronze	hbm:item.part_barrel_light:47,
+receiverLightArsenicBronze	hbm:item.part_receiver_light:47,
+receiverHeavyArsenicBronze	hbm:item.part_receiver_heavy:47,
+plateSextupleCMBSteel	hbm:item.plate_welded:39,
+wireDenseDineutronium	hbm:item.wire_dense:45,
+ingotSlag	hbm:item.ingot_raw:41,
+barrelLightGunMetal	hbm:item.part_barrel_light:49,
+barrelHeavyGunMetal	hbm:item.part_barrel_heavy:49,
+receiverHeavyGunMetal	hbm:item.part_receiver_heavy:49,
+stockGunMetal	hbm:item.part_stock:49,
+gripGunMetal	hbm:item.part_grip:49,
+stockWeaponSteel	hbm:item.part_stock:50,
+stockSaturnite	hbm:item.part_stock:34,
+gripSaturnite	hbm:item.part_grip:34,
+bedrockorefragmentRareEarth	hbm:item.bedrock_ore_fragment:20000,
+stockPolymer	hbm:item.part_stock:20001,
+gripPolymer	hbm:item.part_grip:20001,
+stockBakelite	hbm:item.part_stock:20002,
+gripBakelite	hbm:item.part_grip:20002,
+stockPolycarbonate	hbm:item.part_stock:20004,
+gripPolycarbonate	hbm:item.part_grip:20004,
+stockPVC	hbm:item.part_stock:20005,
+gripPVC	hbm:item.part_grip:20005,
+plateTripleDemoMat	hbm:item.plate_cast:20006,
+plateSextupleDemoMat	hbm:item.plate_welded:20006,
+wireDenseDemoMat	hbm:item.wire_dense:20006,
+shellDemoMat	hbm:item.shell:20006,
+ntmpipeDemoMat	hbm:item.pipe:20006,
+demoshapeDemoMat	hbm:item.demoshape:20006,
+itemRubber	hbm:item.ingot_rubber:0,
+coalCoke	hbm:item.coke:0,
+fuelCoke	hbm:item.coke:0,hbm:item.coke:1,hbm:item.coke:2,Railcraft:fuel.coke:0,
+coke	hbm:item.coke:0,hbm:item.coke:1,hbm:item.coke:2,
+briquetteCoal	hbm:item.briquette:0,
+briquetteLignite	hbm:item.briquette:1,
+briquetteWood	hbm:item.briquette:2,
+logWoodPink	hbm:tile.pink_log:0,
+plankWoodPink	hbm:tile.pink_planks:0,
+slabWoodPink	hbm:tile.pink_slab:0,
+stairWoodPink	hbm:tile.pink_stairs:0,
+itemSilicon	hbm:item.billet_silicon:0,
+dustBauxite	
+gemBauxite	
+crystalBauxite	
+ingotBauxite	
+billetBauxite	
+dustCryolite	
+gemCryolite	
+dustIlmenite	
+gemIlmenite	
+crystalIlmenite	
+dustUranium238	
+gemUranium238	
+crystalUranium238	
+dustTechnetium99	
+gemTechnetium99	
+crystalTechnetium99	
+dustSodalite	
+dustCinnabar	
+dustSilicon	
+gemSilicon	
+crystalSilicon	
+dustRareEarth	
+gemRareEarth	
+crystalRareEarth	
+craftingPiston	minecraft:piston:0,minecraft:sticky_piston:0,
+torchRedstoneActive	minecraft:redstone_torch:0,
+materialEnderPearl	minecraft:ender_pearl:0,
+chest	minecraft:chest:0,minecraft:trapped_chest:0,
+oc:wlanCard	OpenComputers:item:13,
+nuggetIron	OpenComputers:item:16,Railcraft:nugget:0,etfuturum:nugget_iron:0,
+chipDiamond	OpenComputers:item:111,
+obsidian	minecraft:obsidian:0,
+oc:stoneEndstone	minecraft:end_stone:0,OpenComputers:endstone:0,
+treeWood	harvestthenether:netherLog:0,
+ingotQuartz	harvestthenether:quartzingotItem:0,
+cropIgnisfruit	harvestthenether:ignisfruitItem:0,
+listAllfruit	harvestthenether:ignisfruitItem:0,harvestthenether:marrowberryItem:0,minecraft:apple:0,harvestcraft:cranberryItem:0,harvestcraft:pineappleItem:0,harvestcraft:blackberryItem:0,harvestcraft:blueberryItem:0,harvestcraft:cactusfruitItem:0,harvestcraft:cantaloupeItem:0,harvestcraft:grapeItem:0,harvestcraft:kiwiItem:0,harvestcraft:raspberryItem:0,harvestcraft:strawberryItem:0,harvestcraft:bananaItem:0,harvestcraft:cherryItem:0,harvestcraft:dragonfruitItem:0,harvestcraft:lemonItem:0,harvestcraft:limeItem:0,harvestcraft:mangoItem:0,harvestcraft:orangeItem:0,harvestcraft:papayaItem:0,harvestcraft:peachItem:0,harvestcraft:pearItem:0,harvestcraft:plumItem:0,harvestcraft:pomegranateItem:0,harvestcraft:starfruitItem:0,harvestcraft:gooseberryItem:0,harvestcraft:apricotItem:0,harvestcraft:dateItem:0,harvestcraft:figItem:0,harvestcraft:grapefruitItem:0,harvestcraft:persimmonItem:0,
+cropBloodleaf	harvestthenether:bloodleafItem:0,
+listAllveggie	harvestthenether:bloodleafItem:0,minecraft:carrot:0,minecraft:potato:0,minecraft:pumpkin:0,harvestcraft:asparagusItem:0,harvestcraft:beanItem:0,harvestcraft:beetItem:0,harvestcraft:broccoliItem:0,harvestcraft:cauliflowerItem:0,harvestcraft:celeryItem:0,harvestcraft:leekItem:0,harvestcraft:lettuceItem:0,harvestcraft:onionItem:0,harvestcraft:parsnipItem:0,harvestcraft:radishItem:0,harvestcraft:rutabagaItem:0,harvestcraft:scallionItem:0,harvestcraft:soybeanItem:0,harvestcraft:sweetpotatoItem:0,harvestcraft:turnipItem:0,harvestcraft:whitemushroomItem:0,harvestcraft:artichokeItem:0,harvestcraft:bellpepperItem:0,harvestcraft:brusselsproutItem:0,harvestcraft:cabbageItem:0,harvestcraft:cornItem:0,harvestcraft:cucumberItem:0,harvestcraft:eggplantItem:0,harvestcraft:okraItem:0,harvestcraft:peasItem:0,harvestcraft:rhubarbItem:0,harvestcraft:seaweedItem:0,harvestcraft:tomatoItem:0,harvestcraft:wintersquashItem:0,harvestcraft:zucchiniItem:0,harvestcraft:bambooshootItem:0,harvestcraft:spinachItem:0,harvestcraft:waterchestnutItem:0,
+listAllgreenveggie	harvestthenether:bloodleafItem:0,harvestcraft:asparagusItem:0,harvestcraft:broccoliItem:0,harvestcraft:celeryItem:0,harvestcraft:lettuceItem:0,harvestcraft:spiceleafItem:0,harvestcraft:artichokeItem:0,harvestcraft:brusselsproutItem:0,harvestcraft:cabbageItem:0,harvestcraft:cucumberItem:0,harvestcraft:okraItem:0,harvestcraft:peasItem:0,harvestcraft:seaweedItem:0,harvestcraft:zucchiniItem:0,harvestcraft:spinachItem:0,
+cropFleshroot	harvestthenether:fleshrootItem:0,
+listAllmeatraw	harvestthenether:fleshrootItem:0,minecraft:beef:0,minecraft:chicken:0,minecraft:porkchop:0,harvestcraft:muttonrawItem:0,harvestcraft:turkeyrawItem:0,harvestcraft:rabbitrawItem:0,harvestcraft:venisonrawItem:0,harvestcraft:firmtofuItem:0,etfuturum:mutton_raw:0,etfuturum:rabbit_raw:0,
+cropMarrowberry	harvestthenether:marrowberryItem:0,
+listAllseed	harvestthenether:bloodleafseedItem:0,harvestthenether:fleshrootseedItem:0,harvestthenether:marrowberryseedItem:0,harvestthenether:glowflowerseedItem:0,minecraft:wheat_seeds:0,minecraft:pumpkin_seeds:0,minecraft:melon_seeds:0,harvestcraft:asparagusseedItem:0,harvestcraft:barleyseedItem:0,harvestcraft:beanseedItem:0,harvestcraft:beetseedItem:0,harvestcraft:broccoliseedItem:0,harvestcraft:cauliflowerseedItem:0,harvestcraft:celeryseedItem:0,harvestcraft:cranberryseedItem:0,harvestcraft:garlicseedItem:0,harvestcraft:gingerseedItem:0,harvestcraft:leekseedItem:0,harvestcraft:lettuceseedItem:0,harvestcraft:oatsseedItem:0,harvestcraft:onionseedItem:0,harvestcraft:parsnipseedItem:0,harvestcraft:peanutseedItem:0,harvestcraft:pineappleseedItem:0,harvestcraft:radishseedItem:0,harvestcraft:ryeseedItem:0,harvestcraft:scallionseedItem:0,harvestcraft:soybeanseedItem:0,harvestcraft:spiceleafseedItem:0,harvestcraft:sunflowerseedsItem:0,harvestcraft:sweetpotatoseedItem:0,harvestcraft:teaseedItem:0,harvestcraft:turnipseedItem:0,harvestcraft:whitemushroomseedItem:0,harvestcraft:bellpepperseedItem:0,harvestcraft:blackberryseedItem:0,harvestcraft:blueberryseedItem:0,harvestcraft:cactusfruitseedItem:0,harvestcraft:cantaloupeseedItem:0,harvestcraft:chilipepperseedItem:0,harvestcraft:coffeeseedItem:0,harvestcraft:cornseedItem:0,harvestcraft:cucumberseedItem:0,harvestcraft:eggplantseedItem:0,harvestcraft:grapeseedItem:0,harvestcraft:kiwiseedItem:0,harvestcraft:mustardseedItem:0,harvestcraft:peasseedItem:0,harvestcraft:raspberryseedItem:0,harvestcraft:rhubarbseedItem:0,harvestcraft:seaweedseedItem:0,harvestcraft:strawberryseedItem:0,harvestcraft:tomatoseedItem:0,harvestcraft:wintersquashseedItem:0,harvestcraft:zucchiniseedItem:0,harvestcraft:bambooshootseedItem:0,harvestcraft:spinachseedItem:0,harvestcraft:curryleafseedItem:0,harvestcraft:sesameseedsseedItem:0,harvestcraft:waterchestnutseedItem:0,weeeflowers:White Flower Seed:0,weeeflowers:Orange Flower Seed:0,weeeflowers:Magenta Flower Seed:0,weeeflowers:Light Blue Flower Seed:0,weeeflowers:Yellow Flower Seed:0,weeeflowers:Lime Flower Seed:0,weeeflowers:Pink Flower Seed:0,weeeflowers:Dark Grey Flower Seed:0,weeeflowers:Light Grey Flower Seed:0,weeeflowers:Cyan Flower Seed:0,weeeflowers:Purple Flower Seed:0,weeeflowers:Blue Flower Seed:0,weeeflowers:Brown Flower Seed:0,weeeflowers:Green Flower Seed:0,weeeflowers:Red Flower Seed:0,weeeflowers:Black Flower Seed:0,etfuturum:beetroot_seeds:0,
+cropAsparagus	harvestcraft:asparagusItem:0,
+cropBarley	harvestcraft:barleyItem:0,
+cropBean	harvestcraft:beanItem:0,
+cropBeet	harvestcraft:beetItem:0,
+cropBroccoli	harvestcraft:broccoliItem:0,
+cropCauliflower	harvestcraft:cauliflowerItem:0,
+cropCelery	harvestcraft:celeryItem:0,
+cropCranberry	harvestcraft:cranberryItem:0,
+cropGarlic	harvestcraft:garlicItem:0,
+cropGinger	harvestcraft:gingerItem:0,
+cropLeek	harvestcraft:leekItem:0,
+cropLettuce	harvestcraft:lettuceItem:0,
+cropOats	harvestcraft:oatsItem:0,
+cropOnion	harvestcraft:onionItem:0,
+cropParsnip	harvestcraft:parsnipItem:0,
+cropPeanut	harvestcraft:peanutItem:0,
+cropPineapple	harvestcraft:pineappleItem:0,
+cropRadish	harvestcraft:radishItem:0,
+cropRice	harvestcraft:riceItem:0,
+cropRutabaga	harvestcraft:rutabagaItem:0,
+cropRye	harvestcraft:ryeItem:0,
+cropScallion	harvestcraft:scallionItem:0,
+cropSoybean	harvestcraft:soybeanItem:0,
+cropSpiceleaf	harvestcraft:spiceleafItem:0,
+cropSweetpotato	harvestcraft:sweetpotatoItem:0,
+cropTea	harvestcraft:tealeafItem:0,
+cropTurnip	harvestcraft:turnipItem:0,
+cropWhitemushroom	harvestcraft:whitemushroomItem:0,
+cropArtichoke	harvestcraft:artichokeItem:0,
+cropBellpepper	harvestcraft:bellpepperItem:0,
+cropBlackberry	harvestcraft:blackberryItem:0,
+cropBlueberry	harvestcraft:blueberryItem:0,
+cropBrusselsprout	harvestcraft:brusselsproutItem:0,
+cropCabbage	harvestcraft:cabbageItem:0,
+cropCactusfruit	harvestcraft:cactusfruitItem:0,
+cropCandleberry	harvestcraft:candleberryItem:0,
+cropCantaloupe	harvestcraft:cantaloupeItem:0,
+cropChilipepper	harvestcraft:chilipepperItem:0,
+cropCoffee	harvestcraft:coffeebeanItem:0,
+cropCorn	harvestcraft:cornItem:0,
+cropCotton	harvestcraft:cottonItem:0,
+cropCucumber	harvestcraft:cucumberItem:0,
+cropEggplant	harvestcraft:eggplantItem:0,
+cropGrape	harvestcraft:grapeItem:0,
+cropKiwi	harvestcraft:kiwiItem:0,
+cropMustard	harvestcraft:mustardseedsItem:0,
+cropOkra	harvestcraft:okraItem:0,
+cropPeas	harvestcraft:peasItem:0,
+cropRaspberry	harvestcraft:raspberryItem:0,
+cropRhubarb	harvestcraft:rhubarbItem:0,
+cropSeaweed	harvestcraft:seaweedItem:0,
+cropStrawberry	harvestcraft:strawberryItem:0,
+cropTomato	harvestcraft:tomatoItem:0,
+cropWintersquash	harvestcraft:wintersquashItem:0,
+cropZucchini	harvestcraft:zucchiniItem:0,
+cropBambooshoot	harvestcraft:bambooshootItem:0,
+cropSpinach	harvestcraft:spinachItem:0,
+cropCurryleaf	harvestcraft:curryleafItem:0,
+cropSesame	harvestcraft:sesameseedsItem:0,
+cropWaterchestnut	harvestcraft:waterchestnutItem:0,
+toolPot	harvestcraft:potItem:0,
+listAllwater	minecraft:water_bucket:0,harvestcraft:freshwaterItem:0,
+foodHoneydrop	harvestcraft:honeyItem:0,
+dropHoney	harvestcraft:honeyItem:0,
+listAllfishraw	minecraft:fish:0,minecraft:fish:1,minecraft:fish:2,minecraft:fish:3,harvestcraft:calamarirawItem:0,harvestcraft:firmtofuItem:0,harvestcraft:anchovyrawItem:0,harvestcraft:bassrawItem:0,harvestcraft:carprawItem:0,harvestcraft:catfishrawItem:0,harvestcraft:charrrawItem:0,harvestcraft:crayfishrawItem:0,harvestcraft:eelrawItem:0,harvestcraft:grouperrawItem:0,harvestcraft:herringrawItem:0,harvestcraft:mudfishrawItem:0,harvestcraft:octopusrawItem:0,harvestcraft:perchrawItem:0,harvestcraft:scalloprawItem:0,harvestcraft:shrimprawItem:0,harvestcraft:snailrawItem:0,harvestcraft:snapperrawItem:0,harvestcraft:tilapiarawItem:0,harvestcraft:troutrawItem:0,harvestcraft:tunarawItem:0,harvestcraft:walleyerawItem:0,harvestcraft:greenheartfishItem:0,
+listAllmilk	minecraft:milk_bucket:0,harvestcraft:freshmilkItem:0,harvestcraft:soymilkItem:0,
+honeyEqualssugar	
+flourEqualswheat	minecraft:wheat:0,harvestcraft:flourItem:0,
+listAllegg	minecraft:egg:0,harvestcraft:firmtofuItem:0,
+listAllmushroom	minecraft:red_mushroom:0,minecraft:brown_mushroom:0,harvestcraft:whitemushroomItem:0,
+toolMortarandpestle	harvestcraft:mortarandpestleItem:0,
+toolMixingbowl	harvestcraft:mixingbowlItem:0,
+foodFlour	harvestcraft:flourItem:0,
+foodSalt	harvestcraft:saltItem:0,
+dustSalt	harvestcraft:saltItem:0,
+itemSalt	harvestcraft:saltItem:0,
+foodDough	harvestcraft:doughItem:0,
+foodButter	harvestcraft:butterItem:0,
+toolSaucepan	harvestcraft:saucepanItem:0,
+listAllheavycream	harvestcraft:silkentofuItem:0,harvestcraft:heavycreamItem:0,
+toolSkillet	harvestcraft:skilletItem:0,
+foodToast	harvestcraft:toastItem:0,
+foodCheese	harvestcraft:cheeseItem:0,
+cropApple	minecraft:apple:0,
+toolJuicer	harvestcraft:juicerItem:0,
+toolBakeware	harvestcraft:bakewareItem:0,
+listAllsugar	minecraft:sugar:0,harvestcraft:honeyItem:0,
+foodCaramel	harvestcraft:caramelItem:0,
+foodStock	harvestcraft:stockItem:0,
+foodButteredpotato	harvestcraft:butteredpotatoItem:0,
+listAllporkcooked	minecraft:cooked_porkchop:0,harvestcraft:firmtofuItem:0,
+toolCuttingboard	harvestcraft:cuttingboardItem:0,
+foodMayo	harvestcraft:mayoItem:0,
+listAllchickenraw	minecraft:chicken:0,harvestcraft:firmtofuItem:0,
+foodPasta	harvestcraft:pastaItem:0,
+listAllporkraw	minecraft:porkchop:0,harvestcraft:firmtofuItem:0,
+listAllbeefraw	minecraft:beef:0,harvestcraft:firmtofuItem:0,
+foodHamburger	harvestcraft:hamburgerItem:0,
+foodCheeseburger	harvestcraft:cheeseburgerItem:0,
+foodFishsticks	harvestcraft:fishsticksItem:0,
+foodFries	harvestcraft:friesItem:0,
+foodBoiledegg	harvestcraft:boiledeggItem:0,
+foodCocoapowder	harvestcraft:cocoapowderItem:0,
+listAllicecream	harvestcraft:silkentofuItem:0,harvestcraft:icecreamItem:0,
+foodSpagetti	harvestcraft:spagettiItem:0,
+listAllbeefcooked	minecraft:cooked_beef:0,harvestcraft:firmtofuItem:0,
+listAllchickencooked	minecraft:cooked_chicken:0,harvestcraft:firmtofuItem:0,
+cropASparagus	
+cropSunflower	harvestcraft:sunflowerseedsItem:0,
+cropWalnut	harvestcraft:walnutItem:0,
+listAllfishcooked	minecraft:cooked_fished:0,minecraft:cooked_fished:1,harvestcraft:calamaricookedItem:0,harvestcraft:firmtofuItem:0,
+foodChickensandwich	harvestcraft:chickensandwichItem:0,
+foodFishsandwich	harvestcraft:fishsandwichItem:0,
+foodDeluxecheeseburger	harvestcraft:deluxecheeseburgerItem:0,
+listAllsmoothie	harvestcraft:melonsmoothieItem:0,harvestcraft:strawberrysmoothieItem:0,harvestcraft:lemonsmoothieItem:0,harvestcraft:blueberrysmoothieItem:0,harvestcraft:cherrysmoothieItem:0,harvestcraft:papayasmoothieItem:0,harvestcraft:starfruitsmoothieItem:0,harvestcraft:bananasmoothieItem:0,harvestcraft:orangesmoothieItem:0,harvestcraft:peachsmoothieItem:0,harvestcraft:limesmoothieItem:0,harvestcraft:mangosmoothieItem:0,harvestcraft:pomegranatesmoothieItem:0,harvestcraft:blackberrysmoothieItem:0,harvestcraft:raspberrysmoothieItem:0,harvestcraft:kiwismoothieItem:0,harvestcraft:gooseberrysmoothieItem:0,
+foodZucchinifries	harvestcraft:zucchinifriesItem:0,
+foodGrilledcheese	harvestcraft:grilledcheeseItem:0,
+foodKetchup	harvestcraft:ketchupItem:0,
+foodFriedegg	harvestcraft:friedeggItem:0,
+foodPotatocakes	harvestcraft:potatocakesItem:0,
+listAlljuice	harvestcraft:applejuiceItem:0,harvestcraft:melonjuiceItem:0,harvestcraft:strawberryjuiceItem:0,harvestcraft:grapejuiceItem:0,harvestcraft:lemonaideItem:0,harvestcraft:blueberryjuiceItem:0,harvestcraft:cherryjuiceItem:0,harvestcraft:papayajuiceItem:0,harvestcraft:starfruitjuiceItem:0,harvestcraft:orangejuiceItem:0,harvestcraft:peachjuiceItem:0,harvestcraft:limejuiceItem:0,harvestcraft:mangojuiceItem:0,harvestcraft:pomegranatejuiceItem:0,harvestcraft:blackberryjuiceItem:0,harvestcraft:raspberryjuiceItem:0,harvestcraft:kiwijuiceItem:0,harvestcraft:cranberryjuiceItem:0,harvestcraft:cactusfruitjuiceItem:0,
+foodChocolatemilk	harvestcraft:chocolatemilkItem:0,
+foodCornmeal	harvestcraft:cornmealItem:0,
+foodTortilla	harvestcraft:tortillaItem:0,
+foodHeavycream	harvestcraft:heavycreamItem:0,
+foodFruitsalad	harvestcraft:fruitsaladItem:0,
+foodChocolatebar	harvestcraft:chocolatebarItem:0,
+foodRaisins	harvestcraft:raisinsItem:0,
+foodSaltedsunflowerseeds	harvestcraft:saltedsunflowerseedsItem:0,
+listAllnut	harvestcraft:peanutItem:0,harvestcraft:walnutItem:0,harvestcraft:almondItem:0,harvestcraft:cashewItem:0,harvestcraft:chestnutItem:0,harvestcraft:pecanItem:0,harvestcraft:pistachioItem:0,
+foodRoastedpumpkinseeds	harvestcraft:roastedpumpkinseedsItem:0,
+listAllnutbutter	harvestcraft:peanutbutterItem:0,harvestcraft:almondbutterItem:0,harvestcraft:cashewbutterItem:0,harvestcraft:chestnutbutterItem:0,harvestcraft:pistachiobutterItem:0,
+foodGrapejelly	harvestcraft:grapejellyItem:0,
+foodGrapejuice	harvestcraft:grapejuiceItem:0,
+foodVinegar	harvestcraft:vinegarItem:0,
+foodSpringsalad	harvestcraft:springsaladItem:0,
+foodCoconutmilk	harvestcraft:coconutmilkItem:0,
+listAllspice	harvestcraft:gingerItem:0,harvestcraft:spiceleafItem:0,harvestcraft:mustardseedsItem:0,harvestcraft:currypowderItem:0,
+flowerRed	minecraft:red_flower:0,
+flowerYellow	minecraft:yellow_flower:0,
+flowerOrange	weeeflowers:Flower:1,
+flowerGreen	weeeflowers:Flower:12,
+flowerPurple	weeeflowers:Flower:9,
+flowerBlue	weeeflowers:Flower:10,
+foodPizza	harvestcraft:pizzaItem:0,
+foodChili	harvestcraft:chiliItem:0,
+cropLemon	harvestcraft:lemonItem:0,
+foodPancakes	harvestcraft:pancakesItem:0,
+cropCherry	harvestcraft:cherryItem:0,
+foodCheesecake	harvestcraft:cheesecakeItem:0,
+foodGroundcinnamon	harvestcraft:groundcinnamonItem:0,
+foodBlackpepper	harvestcraft:blackpepperItem:0,
+foodEspresso	harvestcraft:espressoItem:0,
+foodMarshmellows	harvestcraft:marshmellowsItem:0,
+foodPlainyogurt	harvestcraft:plainyogurtItem:0,
+foodSoftpretzel	harvestcraft:softpretzelItem:0,
+foodMustard	harvestcraft:mustardItem:0,
+foodOliveoil	harvestcraft:oliveoilItem:0,
+foodMashedpotatoes	harvestcraft:mashedpotatoesItem:0,
+foodVanilla	harvestcraft:vanillaItem:0,
+cropPapaya	harvestcraft:papayaItem:0,
+cropStarfruit	harvestcraft:starfruitItem:0,
+cropAvocado	harvestcraft:avocadoItem:0,
+cropLime	harvestcraft:limeItem:0,
+cropPear	harvestcraft:pearItem:0,
+cropPlum	harvestcraft:plumItem:0,
+cropBanana	harvestcraft:bananaItem:0,
+cropCoconut	harvestcraft:coconutItem:0,
+foodShrimpraw	harvestcraft:shrimprawItem:0,
+foodRawshrimp	
+cropOrange	harvestcraft:orangeItem:0,
+cropPeach	harvestcraft:peachItem:0,
+cropMango	harvestcraft:mangoItem:0,
+cropPomegranate	harvestcraft:pomegranateItem:0,
+foodDonut	harvestcraft:donutItem:0,
+cropPeppercorn	harvestcraft:peppercornItem:0,
+cropCinnamon	harvestcraft:cinnamonItem:0,
+cropNutmeg	harvestcraft:nutmegItem:0,
+cropOlive	harvestcraft:oliveItem:0,
+foodBaconcheeseburger	harvestcraft:baconcheeseburgerItem:0,
+foodSaladdressing	harvestcraft:saladdressingItem:0,
+listAllmuttonraw	harvestcraft:muttonrawItem:0,harvestcraft:firmtofuItem:0,etfuturum:mutton_raw:0,
+foodGroundnutmeg	harvestcraft:groundnutmegItem:0,
+foodApplejelly	harvestcraft:applejellyItem:0,
+foodBlackberryjelly	harvestcraft:blackberryjellyItem:0,
+foodBlueberryjelly	harvestcraft:blueberryjellyItem:0,
+foodCherryjelly	harvestcraft:cherryjellyItem:0,
+foodCranberryjelly	harvestcraft:cranberryjellyItem:0,
+foodKiwijelly	harvestcraft:kiwijellyItem:0,
+foodLemonjelly	harvestcraft:lemonjellyItem:0,
+foodLimejelly	harvestcraft:limejellyItem:0,
+foodMangojelly	harvestcraft:mangojellyItem:0,
+foodOrangejelly	harvestcraft:orangejellyItem:0,
+foodPapayajelly	harvestcraft:papayajellyItem:0,
+foodPeachjelly	harvestcraft:peachjellyItem:0,
+foodPomegranatejelly	harvestcraft:pomegranatejellyItem:0,
+foodRaspberryjelly	harvestcraft:raspberryjellyItem:0,
+foodStarfruitjelly	harvestcraft:starfruitjellyItem:0,
+foodStrawberryjelly	harvestcraft:strawberryjellyItem:0,
+foodWatermelonjelly	harvestcraft:watermelonjellyItem:0,
+foodBubblywater	harvestcraft:bubblywaterItem:0,
+foodCherryjuice	harvestcraft:cherryjuiceItem:0,
+foodLimejuice	harvestcraft:limejuiceItem:0,
+foodOrangejuice	harvestcraft:orangejuiceItem:0,
+cropEdibleroot	harvestcraft:ediblerootItem:0,
+foodStrawberryjuice	harvestcraft:strawberryjuiceItem:0,
+cropPecan	harvestcraft:pecanItem:0,
+cropCashew	harvestcraft:cashewItem:0,
+listAllpepper	harvestcraft:bellpepperItem:0,harvestcraft:chilipepperItem:0,
+cropApricot	harvestcraft:apricotItem:0,
+foodApricotjelly	harvestcraft:apricotjellyItem:0,
+cropFig	harvestcraft:figItem:0,
+foodFigjelly	harvestcraft:figjellyItem:0,
+cropGrapefruit	harvestcraft:grapefruitItem:0,
+foodGrapefruitjelly	harvestcraft:grapefruitjellyItem:0,
+foodGrapefruitjuice	harvestcraft:grapefruitjuiceItem:0,
+listAllcitrus	harvestcraft:lemonItem:0,harvestcraft:limeItem:0,harvestcraft:orangeItem:0,harvestcraft:grapefruitItem:0,
+cropPersimmon	harvestcraft:persimmonItem:0,
+foodPersimmonjelly	harvestcraft:persimmonjellyItem:0,
+cropPistachio	harvestcraft:pistachioItem:0,
+foodSalmonraw	minecraft:fish:1,
+cropDate	harvestcraft:dateItem:0,
+cropMaplesyrup	harvestcraft:maplesyrupItem:0,
+foodWaffles	harvestcraft:wafflesItem:0,
+foodMaplesausage	harvestcraft:maplesausageItem:0,
+foodBakedbeans	harvestcraft:bakedbeansItem:0,
+materialHoneycomb	harvestcraft:honeycombItem:0,etfuturum:honeycomb:0,
+foodToastedcoconut	harvestcraft:toastedcoconutItem:0,
+oreSalt	
+foodPickles	harvestcraft:picklesItem:0,
+foodGherkin	harvestcraft:gherkinItem:0,
+listAllmuttoncooked	harvestcraft:muttoncookedItem:0,harvestcraft:firmtofuItem:0,etfuturum:mutton_cooked:0,
+foodVegemite	harvestcraft:vegemiteItem:0,
+foodPorksausage	harvestcraft:porksausageItem:0,
+foodBatter	harvestcraft:batterItem:0,
+foodPepperoni	harvestcraft:pepperoniItem:0,
+foodFriedonions	harvestcraft:friedonionsItem:0,
+foodColeslaw	harvestcraft:coleslawItem:0,
+foodRoastchicken	harvestcraft:roastchickenItem:0,
+foodRoastpotatoes	harvestcraft:roastpotatoesItem:0,
+foodChocolateicecream	harvestcraft:chocolateicecreamItem:0,
+foodStrawberryicecream	harvestcraft:strawberryicecreamItem:0,
+foodVanillaicecream	harvestcraft:vanillaicecreamItem:0,
+foodCherryicecream	harvestcraft:cherryicecreamItem:0,
+foodPistachioicecream	harvestcraft:pistachioicecreamItem:0,
+cropAlmond	harvestcraft:almondItem:0,
+cropChestnut	harvestcraft:chestnutItem:0,
+cropGooseberry	harvestcraft:gooseberryItem:0,
+foodGooseberryjelly	harvestcraft:gooseberryjellyItem:0,
+foodSweetpickle	harvestcraft:sweetpickleItem:0,
+toolMortarandpPestle	
+listAllgrain	minecraft:wheat:0,harvestcraft:barleyItem:0,harvestcraft:oatsItem:0,harvestcraft:ryeItem:0,
+foodSoysauce	harvestcraft:soysauceItem:0,
+foodSausage	harvestcraft:sausageItem:0,
+foodCurrypowder	harvestcraft:currypowderItem:0,
+foodChickencurry	harvestcraft:chickencurryItem:0,
+foodNaan	harvestcraft:naanItem:0,
+foodMangochutney	harvestcraft:mangochutneyItem:0,
+foodRaspberryjam	
+foodLemonjuice	
+foodPaneer	harvestcraft:paneerItem:0,
+foodGarammasala	harvestcraft:garammasalaItem:0,
+foodCoconutcream	harvestcraft:coconutcreamItem:0,
+foodPearjelly	harvestcraft:pearjellyItem:0,
+foodPlumjelly	harvestcraft:plumjellyItem:0,
+foodYorkshirepudding	harvestcraft:yorkshirepuddingItem:0,
+ingotBronze	
+ingotTin	Railcraft:ingot:2,
+materialCloth	harvestcraft:wovencottonItem:0,
+materialPressedwax	harvestcraft:waxItem:0,harvestcraft:beeswaxItem:0,
+LightGray	
+flowerMagenta	weeeflowers:Flower:2,
+flowerLightblue	weeeflowers:Flower:3,
+flowerLime	weeeflowers:Flower:4,
+flowerPink	weeeflowers:Flower:5,
+flowerDarkgrey	weeeflowers:Flower:6,
+flowerLightgrey	weeeflowers:Flower:7,
+flowerCyan	weeeflowers:Flower:8,
+flowerBrown	weeeflowers:Flower:11,
+flowerBlack	weeeflowers:Flower:13,
+foodJellyfishraw	harvestcraft:jellyfishrawItem:0,
+cropPumpkin	minecraft:pumpkin:0,
+blockTorch	minecraft:torch:0,harvestcraft:pamcandleDeco1:0,harvestcraft:pamcandleDeco2:0,harvestcraft:pamcandleDeco3:0,harvestcraft:pamcandleDeco4:0,harvestcraft:pamcandleDeco5:0,harvestcraft:pamcandleDeco6:0,harvestcraft:pamcandleDeco7:0,harvestcraft:pamcandleDeco8:0,harvestcraft:pamcandleDeco9:0,harvestcraft:pamcandleDeco10:0,harvestcraft:pamcandleDeco11:0,harvestcraft:pamcandleDeco12:0,harvestcraft:pamcandleDeco13:0,harvestcraft:pamcandleDeco14:0,harvestcraft:pamcandleDeco15:0,harvestcraft:pamcandleDeco16:0,
+FC.Salmon	
+FC.SalmonCooked	
+FC.Catfish	
+FC.CatfishCooked	
+FC.Bluegill	
+FC.BluegillCooked	
+FC.Suckerfish	
+FC.SuckerfishCooked	
+FC.Carp	
+FC.CarpCooked	
+FC.Bass	
+FC.BassCooked	
+FC.Pike	
+FC.PikeCooked	
+FC.Peacock_Bass	
+FC.Peacock_BassCooked	
+FC.Small_Piranha	
+FC.Small_PiranhaCooked	
+FC.Goldfish	
+FC.GoldfishCooked	
+FC.Tuna_StripRaw	
+FC.Tuna_StripCooked	
+listAllmeatcooked	minecraft:cooked_beef:0,minecraft:cooked_chicken:0,minecraft:cooked_porkchop:0,harvestcraft:muttoncookedItem:0,harvestcraft:turkeycookedItem:0,harvestcraft:rabbitcookedItem:0,harvestcraft:venisoncookedItem:0,harvestcraft:firmtofuItem:0,etfuturum:mutton_cooked:0,etfuturum:rabbit_cooked:0,
+salmonRaw	minecraft:fish:0,
+listAllturkeyraw	harvestcraft:turkeyrawItem:0,harvestcraft:firmtofuItem:0,
+listAllturkeycooked	harvestcraft:turkeycookedItem:0,harvestcraft:firmtofuItem:0,
+listAllrabbitraw	harvestcraft:rabbitrawItem:0,harvestcraft:firmtofuItem:0,etfuturum:rabbit_raw:0,
+listAllrabbitcooked	harvestcraft:rabbitcookedItem:0,harvestcraft:firmtofuItem:0,etfuturum:rabbit_cooked:0,
+listAllvenisonraw	harvestcraft:venisonrawItem:0,harvestcraft:firmtofuItem:0,
+listAllvenisoncooked	harvestcraft:venisoncookedItem:0,harvestcraft:firmtofuItem:0,
+seedAsparagus	harvestcraft:asparagusseedItem:0,
+foodGrilledasparagus	harvestcraft:grilledasparagusItem:0,
+seedBarley	harvestcraft:barleyseedItem:0,
+seedBean	harvestcraft:beanseedItem:0,
+seedBeet	harvestcraft:beetseedItem:0,
+seedBroccoli	harvestcraft:broccoliseedItem:0,
+seedCauliflower	harvestcraft:cauliflowerseedItem:0,
+seedCelery	harvestcraft:celeryseedItem:0,
+listAllberry	harvestcraft:cranberryItem:0,harvestcraft:blackberryItem:0,harvestcraft:blueberryItem:0,harvestcraft:raspberryItem:0,harvestcraft:strawberryItem:0,harvestcraft:gooseberryItem:0,
+seedCranberry	harvestcraft:cranberryseedItem:0,
+listAllherb	harvestcraft:garlicItem:0,
+seedGarlic	harvestcraft:garlicseedItem:0,
+seedGinger	harvestcraft:gingerseedItem:0,
+seedLeek	harvestcraft:leekseedItem:0,
+seedLettuce	harvestcraft:lettuceseedItem:0,
+seedOats	harvestcraft:oatsseedItem:0,
+seedOnion	harvestcraft:onionseedItem:0,
+listAllrootveggie	harvestcraft:parsnipItem:0,harvestcraft:radishItem:0,harvestcraft:rutabagaItem:0,harvestcraft:sweetpotatoItem:0,harvestcraft:turnipItem:0,
+seedParsnip	harvestcraft:parsnipseedItem:0,
+seedPeanut	harvestcraft:peanutseedItem:0,
+seedPineapple	harvestcraft:pineappleseedItem:0,
+seedRadish	harvestcraft:radishseedItem:0,
+seedRice	harvestcraft:riceseedItem:0,
+foodRicecake	harvestcraft:ricecakeItem:0,
+seedRutabaga	harvestcraft:rutabagaseedItem:0,
+seedRye	harvestcraft:ryeseedItem:0,
+seedScallion	harvestcraft:scallionseedItem:0,
+seedSoybean	harvestcraft:soybeanseedItem:0,
+seedSpiceleaf	harvestcraft:spiceleafseedItem:0,
+seedSweetpotato	harvestcraft:sweetpotatoseedItem:0,
+seedTea	harvestcraft:teaseedItem:0,
+foodTea	harvestcraft:teaItem:0,
+seedTurnip	harvestcraft:turnipseedItem:0,
+seedWhitemushroom	harvestcraft:whitemushroomseedItem:0,
+seedArtichoke	harvestcraft:artichokeseedItem:0,
+seedBellpepper	harvestcraft:bellpepperseedItem:0,
+seedBlackberry	harvestcraft:blackberryseedItem:0,
+seedBlueberry	harvestcraft:blueberryseedItem:0,
+seedBrusselsprout	harvestcraft:brusselsproutseedItem:0,
+seedCabbage	harvestcraft:cabbageseedItem:0,
+seedCactusfruit	harvestcraft:cactusfruitseedItem:0,
+seedCantaloupe	harvestcraft:cantaloupeseedItem:0,
+seedChilipepper	harvestcraft:chilipepperseedItem:0,
+seedCoffee	harvestcraft:coffeeseedItem:0,
+foodCoffee	harvestcraft:coffeeItem:0,
+seedCorn	harvestcraft:cornseedItem:0,
+seedCucumber	harvestcraft:cucumberseedItem:0,
+seedEggplant	harvestcraft:eggplantseedItem:0,
+foodGrilledeggplant	harvestcraft:grilledeggplantItem:0,
+seedGrape	harvestcraft:grapeseedItem:0,
+seedKiwi	harvestcraft:kiwiseedItem:0,
+seedMustard	harvestcraft:mustardseedItem:0,
+seedOkra	harvestcraft:okraseedItem:0,
+seedPeas	harvestcraft:peasseedItem:0,
+seedRaspberry	harvestcraft:raspberryseedItem:0,
+seedRhubarb	harvestcraft:rhubarbseedItem:0,
+seedSeaweed	harvestcraft:seaweedseedItem:0,
+seedStrawberry	harvestcraft:strawberryseedItem:0,
+seedTomato	harvestcraft:tomatoseedItem:0,
+seedWintersquash	harvestcraft:wintersquashseedItem:0,
+seedZucchini	harvestcraft:zucchiniseedItem:0,
+seedBambooshoot	harvestcraft:bambooshootseedItem:0,
+seedSpinach	harvestcraft:spinachseedItem:0,
+seedCurryleaf	harvestcraft:curryleafseedItem:0,
+seedSesameseed	harvestcraft:sesameseedsseedItem:0,
+seedWaterchestnut	harvestcraft:waterchestnutseedItem:0,
+cropDragonfruit	harvestcraft:dragonfruitItem:0,
+cropVanillabean	harvestcraft:vanillabeanItem:0,
+cropDurian	harvestcraft:durianItem:0,
+foodIcecream	harvestcraft:icecreamItem:0,
+foodApplesauce	harvestcraft:applesauceItem:0,
+foodApplejuice	harvestcraft:applejuiceItem:0,
+foodApplepie	harvestcraft:applepieItem:0,
+foodCaramelapple	harvestcraft:caramelappleItem:0,
+foodPumpkinbread	harvestcraft:pumpkinbreadItem:0,
+foodPumpkinsoup	harvestcraft:pumpkinsoupItem:0,
+foodMelonjuice	harvestcraft:melonjuiceItem:0,
+foodMelonsmoothie	harvestcraft:melonsmoothieItem:0,
+foodCarrotjuice	harvestcraft:carrotjuiceItem:0,
+foodCarrotcake	harvestcraft:carrotcakeItem:0,
+foodCarrotsoup	harvestcraft:carrotsoupItem:0,
+foodGlazedcarrots	harvestcraft:glazedcarrotsItem:0,
+foodLoadedbakedpotato	harvestcraft:loadedbakedpotatoItem:0,
+foodPotatosalad	harvestcraft:potatosaladItem:0,
+foodPotatosoup	harvestcraft:potatosoupItem:0,
+foodGrilledmushroom	harvestcraft:grilledmushroomItem:0,
+foodStuffedmushroom	harvestcraft:stuffedmushroomItem:0,
+foodChickennoodlesoup	harvestcraft:chickennoodlesoupItem:0,
+foodChickenpotpie	harvestcraft:chickenpotpieItem:0,
+foodBreadedporkchop	harvestcraft:breadedporkchopItem:0,
+foodHotdog	harvestcraft:hotdogItem:0,
+foodBakedham	harvestcraft:bakedhamItem:0,
+foodPotroast	harvestcraft:potroastItem:0,
+foodFishandchips	harvestcraft:fishandchipsItem:0,
+foodScrambledegg	harvestcraft:scrambledeggItem:0,
+foodEggsalad	harvestcraft:eggsaladItem:0,
+foodTaffy	harvestcraft:taffyItem:0,
+foodSpidereyesoup	harvestcraft:spidereyesoupItem:0,
+foodZombiejerky	harvestcraft:zombiejerkyItem:0,
+foodHotchocolate	harvestcraft:hotchocolateItem:0,
+foodVegetablesoup	harvestcraft:vegetablesoupItem:0,
+foodSpagettiandmeatballs	harvestcraft:spagettiandmeatballsItem:0,
+foodTomatosoup	harvestcraft:tomatosoupItem:0,
+foodChickenparmasan	harvestcraft:chickenparmasanItem:0,
+foodPorklettucewrap	harvestcraft:porklettucewrapItem:0,
+foodFishlettucewrap	harvestcraft:fishlettucewrapItem:0,
+foodBlt	harvestcraft:bltItem:0,
+foodLeafychickensandwich	harvestcraft:leafychickensandwichItem:0,
+foodLeafyfishsandwich	harvestcraft:leafyfishsandwichItem:0,
+foodDelightedmeal	harvestcraft:delightedmealItem:0,
+foodOnionsoup	harvestcraft:onionsoupItem:0,
+foodHash	harvestcraft:hashItem:0,
+foodBraisedonions	harvestcraft:braisedonionsItem:0,
+foodHeartyBreakfast	harvestcraft:heartybreakfastItem:0,
+foodCornonthecob	harvestcraft:cornonthecobItem:0,
+foodCornbread	harvestcraft:cornbreadItem:0,
+foodNachoes	harvestcraft:nachoesItem:0,
+foodTaco	harvestcraft:tacoItem:0,
+foodFishtaco	harvestcraft:fishtacoItem:0,
+foodCreamedcorn	harvestcraft:creamedcornItem:0,
+foodStrawberrysmoothie	harvestcraft:strawberrysmoothieItem:0,
+foodStrawberrypie	harvestcraft:strawberrypieItem:0,
+foodStrawberrysalad	harvestcraft:strawberrysaladItem:0,
+foodChocolatestrawberry	harvestcraft:chocolatestrawberryItem:0,
+foodPeanutbutter	harvestcraft:peanutbutterItem:0,
+foodTrailmix	harvestcraft:trailmixItem:0,
+foodPbandj	harvestcraft:pbandjItem:0,
+foodPeanutbuttercookies	harvestcraft:peanutbuttercookiesItem:0,
+foodGrapesalad	harvestcraft:grapesaladItem:0,
+foodRaisincookies	harvestcraft:raisincookiesItem:0,
+foodCucumbersalad	harvestcraft:cucumbersaladItem:0,
+foodCucumbersoup	harvestcraft:cucumbersoupItem:0,
+foodVegetarianlettucewrap	harvestcraft:vegetarianlettucewrapItem:0,
+foodMarinatedcucumbers	harvestcraft:marinatedcucumbersItem:0,
+foodRicesoup	harvestcraft:ricesoupItem:0,
+foodFriedrice	harvestcraft:friedriceItem:0,
+foodMushroomrisotto	harvestcraft:mushroomrisottoItem:0,
+foodCurry	harvestcraft:curryItem:0,
+foodRainbowcurry	harvestcraft:rainbowcurryItem:0,
+foodRefriedbeans	harvestcraft:refriedbeansItem:0,
+foodBeansandrice	harvestcraft:beansandriceItem:0,
+foodBeanburrito	harvestcraft:beanburritoItem:0,
+foodStuffedpepper	harvestcraft:stuffedpepperItem:0,
+foodVeggiestirfry	harvestcraft:veggiestirfryItem:0,
+foodGrilledskewers	harvestcraft:grilledskewersItem:0,
+foodSupremepizza	harvestcraft:supremepizzaItem:0,
+foodOmelet	harvestcraft:omeletItem:0,
+foodHotwings	harvestcraft:hotwingsItem:0,
+foodChilipoppers	harvestcraft:chilipoppersItem:0,
+foodExtremechili	harvestcraft:extremechiliItem:0,
+foodChilichocolate	harvestcraft:chilichocolateItem:0,
+foodLemonaide	harvestcraft:lemonaideItem:0,
+foodLemonbar	harvestcraft:lemonbarItem:0,
+foodFishdinner	harvestcraft:fishdinnerItem:0,
+foodLemonsmoothie	harvestcraft:lemonsmoothieItem:0,
+foodLemonmeringue	harvestcraft:lemonmeringueItem:0,
+foodCandiedlemon	harvestcraft:candiedlemonItem:0,
+foodLemonchicken	harvestcraft:lemonchickenItem:0,
+foodBlueberrysmoothie	harvestcraft:blueberrysmoothieItem:0,
+foodBlueberrypie	harvestcraft:blueberrypieItem:0,
+foodBlueberrymuffin	harvestcraft:blueberrymuffinItem:0,
+foodBlueberryjuice	harvestcraft:blueberryjuiceItem:0,
+foodBlueberrypancakes	harvestcraft:blueberrypancakesItem:0,
+foodCherrypie	harvestcraft:cherrypieItem:0,
+foodChocolatecherry	harvestcraft:chocolatecherryItem:0,
+foodCherrysmoothie	harvestcraft:cherrysmoothieItem:0,
+foodCherrycheesecake	harvestcraft:cherrycheesecakeItem:0,
+foodStuffedeggplant	harvestcraft:stuffedeggplantItem:0,
+foodEggplantparm	harvestcraft:eggplantparmItem:0,
+foodRaspberryicedtea	harvestcraft:raspberryicedteaItem:0,
+foodChaitea	harvestcraft:chaiteaItem:0,
+foodCoffeeconleche	harvestcraft:coffeeconlecheItem:0,
+foodMochaicecream	harvestcraft:mochaicecreamItem:0,
+foodPickledbeets	harvestcraft:pickledbeetsItem:0,
+foodBeetsalad	harvestcraft:beetsaladItem:0,
+foodBeetsoup	harvestcraft:beetsoupItem:0,
+foodBakedbeets	harvestcraft:bakedbeetsItem:0,
+foodBroccolimac	harvestcraft:broccolimacItem:0,
+foodBroccolindip	harvestcraft:broccolindipItem:0,
+foodCreamedbroccolisoup	harvestcraft:creamedbroccolisoupItem:0,
+foodSweetpotatopie	harvestcraft:sweetpotatopieItem:0,
+foodCandiedsweetpotatoes	harvestcraft:candiedsweetpotatoesItem:0,
+foodMashedsweetpotatoes	harvestcraft:mashedsweetpotatoesItem:0,
+foodSteamedpeas	harvestcraft:steamedpeasItem:0,
+foodSplitpeasoup	harvestcraft:splitpeasoupItem:0,
+foodPineappleupsidedowncake	harvestcraft:pineappleupsidedowncakeItem:0,
+foodPineappleham	harvestcraft:pineapplehamItem:0,
+foodPineappleyogurt	harvestcraft:pineappleyogurtItem:0,
+foodTurnipsoup	harvestcraft:turnipsoupItem:0,
+foodRoastedrootveggiemedley	harvestcraft:roastedrootveggiemedleyItem:0,
+foodBakedturnips	harvestcraft:bakedturnipsItem:0,
+foodGingerbread	harvestcraft:gingerbreadItem:0,
+foodGingersnaps	harvestcraft:gingersnapsItem:0,
+foodCandiedginger	harvestcraft:candiedgingerItem:0,
+foodSoftpretzelandmustard	harvestcraft:softpretzelandmustardItem:0,
+foodSpicymustardpork	harvestcraft:spicymustardporkItem:0,
+foodSpicygreens	harvestcraft:spicygreensItem:0,
+foodGarlicbread	harvestcraft:garlicbreadItem:0,
+foodGarlicmashedpotatoes	harvestcraft:garlicmashedpotatoesItem:0,
+foodGarlicchicken	harvestcraft:garlicchickenItem:0,
+foodSummerradishsalad	harvestcraft:summerradishsaladItem:0,
+foodSummersquashwithradish	harvestcraft:summersquashwithradishItem:0,
+foodCeleryandpeanutbutter	harvestcraft:celeryandpeanutbutterItem:0,
+foodChickencelerycasserole	harvestcraft:chickencelerycasseroleItem:0,
+foodPeasandcelery	harvestcraft:peasandceleryItem:0,
+foodCelerysoup	harvestcraft:celerysoupItem:0,
+foodZucchinibread	harvestcraft:zucchinibreadItem:0,
+foodZestyzucchini	harvestcraft:zestyzucchiniItem:0,
+foodZucchinibake	harvestcraft:zucchinibakeItem:0,
+foodAsparagusquiche	harvestcraft:asparagusquicheItem:0,
+foodAsparagussoup	harvestcraft:asparagussoupItem:0,
+foodWalnutraisinbread	harvestcraft:walnutraisinbreadItem:0,
+foodCandiedwalnuts	harvestcraft:candiedwalnutsItem:0,
+foodBrownie	harvestcraft:brownieItem:0,
+foodPapayajuice	harvestcraft:papayajuiceItem:0,
+foodPapayasmoothie	harvestcraft:papayasmoothieItem:0,
+foodPapayayogurt	harvestcraft:papayayogurtItem:0,
+foodStarfruitjuice	harvestcraft:starfruitjuiceItem:0,
+foodStarfruitsmoothie	harvestcraft:starfruitsmoothieItem:0,
+foodStarfruityogurt	harvestcraft:starfruityogurtItem:0,
+foodGuacamole	harvestcraft:guacamoleItem:0,
+foodCreamofavocadosoup	harvestcraft:creamofavocadosoupItem:0,
+foodAvocadoburrito	harvestcraft:avocadoburritoItem:0,
+foodPoachedpear	harvestcraft:poachedpearItem:0,
+foodFruitcrumble	harvestcraft:fruitcrumbleItem:0,
+foodPearyogurt	harvestcraft:pearyogurtItem:0,
+foodPlumyogurt	harvestcraft:plumyogurtItem:0,
+foodBananasplit	harvestcraft:bananasplitItem:0,
+foodBanananutbread	harvestcraft:banananutbreadItem:0,
+foodBananasmoothie	harvestcraft:bananasmoothieItem:0,
+foodBananayogurt	harvestcraft:bananayogurtItem:0,
+foodCoconutshrimp	harvestcraft:coconutshrimpItem:0,
+foodCoconutyogurt	harvestcraft:coconutyogurtItem:0,
+foodOrangechicken	harvestcraft:orangechickenItem:0,
+foodOrangesmoothie	harvestcraft:orangesmoothieItem:0,
+foodOrangeyogurt	harvestcraft:orangeyogurtItem:0,
+foodPeachjuice	harvestcraft:peachjuiceItem:0,
+foodPeachcobbler	harvestcraft:peachcobblerItem:0,
+foodPeachsmoothie	harvestcraft:peachsmoothieItem:0,
+foodPeachyogurt	harvestcraft:peachyogurtItem:0,
+foodKeylimepie	harvestcraft:keylimepieItem:0,
+foodLimesmoothie	harvestcraft:limesmoothieItem:0,
+foodLimeyogurt	harvestcraft:limeyogurtItem:0,
+foodMangojuice	harvestcraft:mangojuiceItem:0,
+foodMangosmoothie	harvestcraft:mangosmoothieItem:0,
+foodMangoyogurt	harvestcraft:mangoyogurtItem:0,
+foodPomegranatejuice	harvestcraft:pomegranatejuiceItem:0,
+foodPomegranatesmoothie	harvestcraft:pomegranatesmoothieItem:0,
+foodPomegranateyogurt	harvestcraft:pomegranateyogurtItem:0,
+foodVanillayogurt	harvestcraft:vanillayogurtItem:0,
+foodCinnamonroll	harvestcraft:cinnamonrollItem:0,
+foodFrenchtoast	harvestcraft:frenchtoastItem:0,
+foodChocolatedonut	harvestcraft:chocolatedonutItem:0,
+foodPowdereddonut	harvestcraft:powdereddonutItem:0,
+foodJellydonut	harvestcraft:jellydonutItem:0,
+foodFrosteddonut	harvestcraft:frosteddonutItem:0,
+foodCactussoup	harvestcraft:cactussoupItem:0,
+foodSeedsoup	harvestcraft:seedsoupItem:0,
+foodJellybeans	harvestcraft:jellybeansItem:0,
+foodBiscuit	harvestcraft:biscuitItem:0,
+foodCreamcookie	harvestcraft:creamcookieItem:0,
+foodJaffa	harvestcraft:jaffaItem:0,
+foodFriedchicken	harvestcraft:friedchickenItem:0,
+foodChocolatesprinklecake	harvestcraft:chocolatesprinklecakeItem:0,
+foodRedvelvetcake	harvestcraft:redvelvetcakeItem:0,
+foodFootlong	harvestcraft:footlongItem:0,
+foodBlueberryyogurt	harvestcraft:blueberryyogurtItem:0,
+foodLemonyogurt	harvestcraft:lemonyogurtItem:0,
+foodCherryyogurt	harvestcraft:cherryyogurtItem:0,
+foodStrawberryyogurt	harvestcraft:strawberryyogurtItem:0,
+foodGrapeyogurt	harvestcraft:grapeyogurtItem:0,
+foodChocolateyogurt	harvestcraft:chocolateyogurtItem:0,
+foodBlackberryjuice	harvestcraft:blackberryjuiceItem:0,
+foodBlackberrycobbler	harvestcraft:blackberrycobblerItem:0,
+foodBlackberrysmoothie	harvestcraft:blackberrysmoothieItem:0,
+foodBlackberryyogurt	harvestcraft:blackberryyogurtItem:0,
+foodPumpkinyogurt	harvestcraft:pumpkinyogurtItem:0,
+foodRaspberryjuice	harvestcraft:raspberryjuiceItem:0,
+foodRaspberrypie	harvestcraft:raspberrypieItem:0,
+foodRaspberrysmoothie	harvestcraft:raspberrysmoothieItem:0,
+foodRaspberryyogurt	harvestcraft:raspberryyogurtItem:0,
+foodCinnamonsugardonut	harvestcraft:cinnamonsugardonutItem:0,
+foodMelonyogurt	harvestcraft:melonyogurtItem:0,
+foodKiwijuice	harvestcraft:kiwijuiceItem:0,
+foodKiwismoothie	harvestcraft:kiwismoothieItem:0,
+foodKiwiyogurt	harvestcraft:kiwiyogurtItem:0,
+foodAppleyogurt	harvestcraft:appleyogurtItem:0,
+foodSunflowerwheatrolls	harvestcraft:sunflowerwheatrollsItem:0,
+foodSunflowerbroccolisalad	harvestcraft:sunflowerbroccolisaladItem:0,
+foodCranberryjuice	harvestcraft:cranberryjuiceItem:0,
+foodCranberrysauce	harvestcraft:cranberrysauceItem:0,
+foodCranberrybar	harvestcraft:cranberrybarItem:0,
+foodPeppermint	harvestcraft:peppermintItem:0,
+foodCactusfruitjuice	harvestcraft:cactusfruitjuiceItem:0,
+foodBaklava	harvestcraft:baklavaItem:0,
+foodGummybears	harvestcraft:gummybearsItem:0,
+foodBaconmushroomburger	harvestcraft:baconmushroomburgerItem:0,
+foodFruitpunch	harvestcraft:fruitpunchItem:0,
+foodMeatystew	harvestcraft:meatystewItem:0,
+foodMixedsalad	harvestcraft:mixedsaladItem:0,
+foodPinacolada	harvestcraft:pinacoladaItem:0,
+foodShepherdspie	harvestcraft:shepardspieItem:0,
+foodEggnog	harvestcraft:eggnogItem:0,
+foodCustard	harvestcraft:custardItem:0,
+foodSushi	harvestcraft:sushiItem:0,
+foodGardensoup	harvestcraft:gardensoupItem:0,
+foodMuttonraw	harvestcraft:muttonrawItem:0,etfuturum:mutton_raw:0,
+foodMuttoncooked	harvestcraft:muttoncookedItem:0,etfuturum:mutton_cooked:0,
+foodCalamariraw	harvestcraft:calamarirawItem:0,
+foodCalamaricooked	harvestcraft:calamaricookedItem:0,
+foodApplejellysandwich	harvestcraft:applejellysandwichItem:0,
+foodBlackberryjellysandwich	harvestcraft:blackberryjellysandwichItem:0,
+foodBlueberryjellysandwich	harvestcraft:blueberryjellysandwichItem:0,
+foodCherryjellysandwich	harvestcraft:cherryjellysandwichItem:0,
+foodCranberryjellysandwich	harvestcraft:cranberryjellysandwichItem:0,
+foodKiwijellysandwich	harvestcraft:kiwijellysandwichItem:0,
+foodLemonjellysandwich	harvestcraft:lemonjellysandwichItem:0,
+foodLimejellysandwich	harvestcraft:limejellysandwichItem:0,
+foodMangojellysandwich	harvestcraft:mangojellysandwichItem:0,
+foodOrangejellysandwich	harvestcraft:orangejellysandwichItem:0,
+foodPapayajellysandwich	harvestcraft:papayajellysandwichItem:0,
+foodPeachjellysandwich	harvestcraft:peachjellysandwichItem:0,
+foodPomegranatejellysandwich	harvestcraft:pomegranatejellysandwichItem:0,
+foodRaspberryjellysandwich	harvestcraft:raspberryjellysandwichItem:0,
+foodStarfruitjellysandwich	harvestcraft:starfruitjellysandwichItem:0,
+foodStrawberryjellysandwich	harvestcraft:strawberryjellysandwichItem:0,
+foodWatermelonjellysandwich	harvestcraft:watermelonjellysandwichItem:0,
+foodCherrysoda	harvestcraft:cherrysodaItem:0,
+foodColasoda	harvestcraft:colasodaItem:0,
+foodGingersoda	harvestcraft:gingersodaItem:0,
+foodGrapesoda	harvestcraft:grapesodaItem:0,
+foodLemonlimesoda	harvestcraft:lemonlimesodaItem:0,
+foodOrangesoda	harvestcraft:orangesodaItem:0,
+foodRootbeersoda	harvestcraft:rootbeersodaItem:0,
+foodStrawberrysoda	harvestcraft:strawberrysodaItem:0,
+foodCaramelicecream	harvestcraft:caramelicecreamItem:0,
+foodMintchocolatechipicecream	harvestcraft:mintchocolatechipicemcreamItem:0,
+foodGingerchicken	harvestcraft:gingerchickenItem:0,
+foodOldworldveggiesoup	harvestcraft:oldworldveggiesoupItem:0,
+foodSpicebun	harvestcraft:spicebunItem:0,
+foodGingeredrhubarbtart	harvestcraft:gingeredrhubarbtartItem:0,
+foodLambbarleysoup	harvestcraft:lambbarleysoupItem:0,
+foodHoneylemonlamb	harvestcraft:honeylemonlambItem:0,
+foodPumpkinoatscones	harvestcraft:pumpkinoatsconesItem:0,
+foodBeefjerky	harvestcraft:beefjerkyItem:0,
+foodPlumjuice	harvestcraft:plumjuiceItem:0,
+foodPearjuice	harvestcraft:pearjuiceItem:0,
+foodOvenroastedcauliflower	harvestcraft:ovenroastedcauliflowerItem:0,
+foodLeekbaconsoup	harvestcraft:leekbaconsoupItem:0,
+foodHerbbutterparsnips	harvestcraft:herbbutterparsnipsItem:0,
+foodScallionbakedpotato	harvestcraft:scallionbakedpotatoItem:0,
+foodSoymilk	harvestcraft:soymilkItem:0,
+foodFirmtofu	harvestcraft:firmtofuItem:0,
+foodSilkentofu	harvestcraft:silkentofuItem:0,
+foodBamboosteamedrice	harvestcraft:bamboosteamedriceItem:0,
+foodRoastedchestnut	harvestcraft:roastedchestnutItem:0,
+foodSweetpotatosouffle	harvestcraft:sweetpotatosouffleItem:0,
+foodCashewchicken	harvestcraft:cashewchickenItem:0,
+foodApricotjuice	harvestcraft:apricotjuiceItem:0,
+foodApricotyogurt	harvestcraft:apricotyogurtItem:0,
+foodApricotglazedpork	harvestcraft:apricotglazedporkItem:0,
+foodApricotjellysandwich	harvestcraft:apricotjellysandwichItem:0,
+foodApricotsmoothie	harvestcraft:apricotsmoothieItem:0,
+foodFigbar	harvestcraft:figbarItem:0,
+foodFigjellysandwich	harvestcraft:figjellysandwichItem:0,
+foodFigsmoothie	harvestcraft:figsmoothieItem:0,
+foodFigyogurt	harvestcraft:figyogurtItem:0,
+foodFigjuice	harvestcraft:figjuiceItem:0,
+foodGrapefruitjellysandwich	harvestcraft:grapefruitjellysandwichItem:0,
+foodGrapefruitjellysmoothie	harvestcraft:grapefruitsmoothieItem:0,
+foodGrapefruityogurt	harvestcraft:grapefruityogurtItem:0,
+foodGrapefruitsoda	harvestcraft:grapefruitsodaItem:0,
+foodCitrussalad	harvestcraft:citrussaladItem:0,
+foodPecanpie	harvestcraft:pecanpieItem:0,
+foodPralines	harvestcraft:pralinesItem:0,
+foodPersimmonjuice	harvestcraft:persimmonjuiceItem:0,
+foodPersimmonyogurt	harvestcraft:persimmonyogurtItem:0,
+foodPersimmonsmoothie	harvestcraft:persimmonsmoothieItem:0,
+foodPersimmonjellysanwich	harvestcraft:persimmonjellysandwichItem:0,
+foodPistachiobakedsalmon	harvestcraft:pistachiobakedsalmonItem:0,
+foodBaconwrappeddates	harvestcraft:baconwrappeddatesItem:0,
+foodDatenutbread	harvestcraft:datenutbreadItem:0,
+foodMaplesyruppancakes	harvestcraft:maplesyruppancakesItem:0,
+foodMaplesyrupwaffles	harvestcraft:maplesyrupwafflesItem:0,
+foodMapleoatmeal	harvestcraft:mapleoatmealItem:0,
+foodPeachesandcreamoatmeal	harvestcraft:peachesandcreamoatmealItem:0,
+foodCinnamonappleoatmeal	harvestcraft:cinnamonappleoatmealItem:0,
+foodMaplecandiedbacon	harvestcraft:maplecandiedbaconItem:0,
+foodToastsandwich	harvestcraft:toastsandwichItem:0,
+foodPotatoandcheesepirogi	harvestcraft:potatoandcheesepirogiItem:0,
+foodZeppole	harvestcraft:zeppoleItem:0,
+foodSausageinbread	harvestcraft:sausageinbreadItem:0,
+foodChocolatecaramelfudge	harvestcraft:chocolatecaramelfudgeItem:0,
+foodLavendershortbread	harvestcraft:lavendershortbreadItem:0,
+foodBeefwellington	harvestcraft:beefwellingtonItem:0,
+foodEpicbacon	harvestcraft:epicbaconItem:0,
+foodManjuu	harvestcraft:manjuuItem:0,
+foodChickengumbo	harvestcraft:chickengumboItem:0,
+foodGeneraltsochicken	harvestcraft:generaltsochickenItem:0,
+foodCaliforniaroll	harvestcraft:californiarollItem:0,
+foodFutomaki	harvestcraft:futomakiItem:0,
+foodBeansontoast	harvestcraft:beansontoastItem:0,
+foodHoneycombchocolatebar	harvestcraft:honeycombchocolatebarItem:0,
+foodCherrycoconutchocolatebar	harvestcraft:cherrycoconutchocolatebarItem:0,
+foodFairybread	harvestcraft:fairybreadItem:0,
+foodLamington	harvestcraft:lamingtonItem:0,
+foodTimtam	harvestcraft:timtamItem:0,
+foodMeatpie	harvestcraft:meatpieItem:0,
+foodChikoroll	harvestcraft:chikorollItem:0,
+foodDamper	harvestcraft:damperItem:0,
+foodBeetburger	harvestcraft:beetburgerItem:0,
+foodPavlova	harvestcraft:pavlovaItem:0,
+foodMcpam	harvestcraft:mcpamItem:0,
+foodCeasarsalad	harvestcraft:ceasarsaladItem:0,
+foodChaoscookie	harvestcraft:chaoscookieItem:0,
+foodChocolatecookie	harvestcraft:chocolatebaconItem:0,
+foodLambkebab	harvestcraft:lambkebabItem:0,
+foodNutella	harvestcraft:nutellaItem:0,
+foodSnickersbar	harvestcraft:snickersbarItem:0,
+foodSpinachpie	harvestcraft:spinachpieItem:0,
+foodSteamedspinach	harvestcraft:steamedspinachItem:0,
+foodVegemiteontoast	harvestcraft:vegemiteontoastItem:0,
+foodAnchovyraw	harvestcraft:anchovyrawItem:0,
+foodBassraw	harvestcraft:bassrawItem:0,
+foodCarpraw	harvestcraft:carprawItem:0,
+foodCatfishraw	harvestcraft:catfishrawItem:0,
+foodCharrraw	harvestcraft:charrrawItem:0,
+foodClamraw	harvestcraft:clamrawItem:0,
+foodCrabraw	harvestcraft:crabrawItem:0,
+foodCrayfishraw	harvestcraft:crayfishrawItem:0,
+foodEelraw	harvestcraft:eelrawItem:0,
+foodFrograw	harvestcraft:frograwItem:0,
+foodGrouperraw	harvestcraft:grouperrawItem:0,
+foodHerringraw	harvestcraft:herringrawItem:0,
+foodMudfishraw	harvestcraft:mudfishrawItem:0,
+foodOctopusraw	harvestcraft:octopusrawItem:0,
+foodPerchraw	harvestcraft:perchrawItem:0,
+foodScallopraw	harvestcraft:scalloprawItem:0,
+foodSnailraw	harvestcraft:snailrawItem:0,
+foodSnapperraw	harvestcraft:snapperrawItem:0,
+foodTilapiaraw	harvestcraft:tilapiarawItem:0,
+foodTroutraw	harvestcraft:troutrawItem:0,
+foodTunaraw	harvestcraft:tunarawItem:0,
+foodTurtleraw	harvestcraft:turtlerawItem:0,
+foodWalleyraw	harvestcraft:walleyerawItem:0,
+foodHolidaycake	harvestcraft:holidaycakeItem:0,
+foodClamcooked	harvestcraft:clamcookedItem:0,
+foodCrabcooked	harvestcraft:crabcookedItem:0,
+foodCrayfishcooked	harvestcraft:crayfishcookedItem:0,
+foodFrogcooked	harvestcraft:frogcookedItem:0,
+foodOctopuscooked	harvestcraft:octopuscookedItem:0,
+foodScallopcooked	harvestcraft:scallopcookedItem:0,
+foodShrimpcooked	harvestcraft:shrimpcookedItem:0,
+foodSnailcooked	harvestcraft:snailcookedItem:0,
+foodTurtlecooked	harvestcraft:turtlecookedItem:0,
+foodApplecider	harvestcraft:appleciderItem:0,
+foodBangersandmash	harvestcraft:bangersandmashItem:0,
+foodBatteredsausage	harvestcraft:batteredsausageItem:0,
+foodchorizo	harvestcraft:chorizoItem:0,
+foodEnergydrink	harvestcraft:energydrinkItem:0,
+foodMeatfeastpizza	harvestcraft:meatfeastpizzaItem:0,
+foodMincepie	harvestcraft:mincepieItem:0,
+foodOnionhamburger	harvestcraft:onionhamburgerItem:0,
+foodPickledonions	harvestcraft:pickledonionsItem:0,
+foodRaspberrytrifle	harvestcraft:raspberrytrifleItem:0,
+foodTurkeyraw	harvestcraft:turkeyrawItem:0,
+foodTurkeycooked	harvestcraft:turkeycookedItem:0,
+foodRabbitraw	harvestcraft:rabbitrawItem:0,etfuturum:rabbit_raw:0,
+foodRabbitcooked	harvestcraft:rabbitcookedItem:0,etfuturum:rabbit_cooked:0,
+foodVenisonraw	harvestcraft:venisonrawItem:0,
+foodVenisoncooked	harvestcraft:venisoncookedItem:0,
+foodStrawberrymilkshake	harvestcraft:strawberrymilkshakeItem:0,
+foodChocolatemilkshake	harvestcraft:chocolatemilkshakeItem:0,
+foodBananamilkshake	harvestcraft:bananamilkshakeItem:0,
+foodCornflakes	harvestcraft:cornflakesItem:0,
+foodColeslawburger	harvestcraft:coleslawburgerItem:0,
+foodSundayroast	harvestcraft:sundayroastItem:0,
+foodBbqpulledpork	harvestcraft:bbqpulledporkItem:0,
+foodLambwithmintsauce	harvestcraft:lambwithmintsauceItem:0,
+foodSteakandchips	harvestcraft:steakandchipsItem:0,
+foodNeapolitanicecream	harvestcraft:neapolitanicecreamItem:0,
+foodSpumoniicecream	harvestcraft:spumoniicecreamItem:0,
+foodAlmondbutter	harvestcraft:almondbutterItem:0,
+foodCashewbutter	harvestcraft:cashewbutterItem:0,
+foodChestnutbutter	harvestcraft:chestnutbutterItem:0,
+foodCornishpasty	harvestcraft:cornishpastyItem:0,
+foodCottagepie	harvestcraft:cottagepieItem:0,
+foodCroissant	harvestcraft:croissantItem:0,
+foodDimsum	harvestcraft:dimsumItem:0,
+foodFriedpecanokra	harvestcraft:friedpecanokraItem:0,
+foodGooseberryjellysandwich	harvestcraft:gooseberryjellysandwichItem:0,
+foodGooseberrymilkeshake	harvestcraft:gooseberrymilkshakeItem:0,
+foodGooseberrypie	harvestcraft:gooseberrypieItem:0,
+foodGooseberrysmoothie	harvestcraft:gooseberrysmoothieItem:0,
+foodGooseberryyogurt	harvestcraft:gooseberryyogurtItem:0,
+foodGreenheartfish	harvestcraft:greenheartfishItem:0,
+foodHamsweetpicklesandwich	harvestcraft:hamsweetpicklesandwichItem:0,
+foodHushpuppies	harvestcraft:hushpuppiesItem:0,
+foodKimchi	harvestcraft:kimchiItem:0,
+foodMochi	harvestcraft:mochiItem:0,
+foodMuseli	harvestcraft:museliItem:0,
+foodOkrachips	harvestcraft:okrachipsItem:0,
+foodOkracreole	harvestcraft:okracreoleItem:0,
+foodPistachiobutter	harvestcraft:pistachiobutterItem:0,
+foodPloughmanslunch	harvestcraft:ploughmanslunchItem:0,
+foodPorklomein	harvestcraft:porklomeinItem:0,
+foodSalmonpatties	harvestcraft:salmonpattiesItem:0,
+foodSausageroll	harvestcraft:sausagerollItem:0,
+foodSesameball	harvestcraft:sesameballItem:0,
+foodSesamesnaps	harvestcraft:sesamesnapsItem:0,
+foodShrimpokrahushpuppies	harvestcraft:shrimpokrahushpuppiesItem:0,
+foodVeggiestrips	harvestcraft:veggiestripsItem:0,
+foodVindaloo	harvestcraft:vindalooItem:0,
+foodApplesmoothie	harvestcraft:applesmoothieItem:0,
+foodCheeseontoast	harvestcraft:cheeseontoastItem:0,
+foodChocolateroll	harvestcraft:chocolaterollItem:0,
+foodCoconutsmoothie	harvestcraft:coconutsmoothieItem:0,
+foodCracker	harvestcraft:crackerItem:0,
+foodCranberrysmoothie	harvestcraft:cranberrysmoothieItem:0,
+foodCranberryyogurt	harvestcraft:cranberryyogurtItem:0,
+foodDeluxechickencurry	harvestcraft:deluxechickencurryItem:0,
+foodGrapesmoothie	harvestcraft:grapesmoothieItem:0,
+foodGravy	harvestcraft:gravyItem:0,
+foodHoneysandwich	harvestcraft:honeysandwichItem:0,
+foodJamroll	harvestcraft:jamrollItem:0,
+foodMarzipan	harvestcraft:marzipanItem:0,
+foodPaneertikkamasala	harvestcraft:paneertikkamasalaItem:0,
+foodPeaandhamsoup	harvestcraft:peaandhamsoupItem:0,
+foodPearjellysandwich	harvestcraft:pearjellysandwichItem:0,
+foodPearsmoothie	harvestcraft:pearsmoothieItem:0,
+foodPlumjellysandwich	harvestcraft:plumjellysandwichItem:0,
+foodPlumsmoothie	harvestcraft:plumsmoothieItem:0,
+foodPotatoandleeksoup	harvestcraft:potatoandleeksoupItem:0,
+foodToadinthehole	harvestcraft:toadintheholeItem:0,
+foodTunapotato	harvestcraft:tunapotatoItem:0,
+seedCotton	harvestcraft:cottonseedItem:0,
+cropCandle	harvestcraft:candleberryItem:0,
+seedCandleberry	harvestcraft:candleberryseedItem:0,
+materialHardenedleather	harvestcraft:hardenedleatherItem:0,
+grainBait	harvestcraft:grainbaitItem:0,
+veggieBait	harvestcraft:veggiebaitItem:0,
+fruitBait	harvestcraft:fruitbaitItem:0,
+fishtrapBait	harvestcraft:fishtrapbaitItem:0,
+beeQueen	harvestcraft:queenbeeItem:0,
+materialWaxcomb	harvestcraft:waxcombItem:0,etfuturum:honeycomb:0,
+grubBee	harvestcraft:grubItem:0,
+flowerWhite	weeeflowers:Flower:0,
+chestWood	minecraft:chest:0,
+craftingTableWood	minecraft:crafting_table:0,
+nuggetSteel	Railcraft:nugget:1,
+nuggetTin	Railcraft:nugget:3,
+ingotRefinedIron	
+dustObsidian	Railcraft:dust:0,
+dustCharcoal	Railcraft:dust:3,
+gearIron	Railcraft:part.gear:1,
+blockTin	Railcraft:cube:10,
+oreFirestone	Railcraft:ore:5,
+orePoorCopper	Railcraft:ore:9,
+orePoorGold	Railcraft:ore:8,
+orePoorIron	Railcraft:ore:7,
+orePoorTin	Railcraft:ore:10,
+orePoorLead	Railcraft:ore:11,
+crystalCertusQuartz	appliedenergistics2:item.ItemMultiMaterial:0,
+dustCertusQuartz	appliedenergistics2:item.ItemMultiMaterial:2,
+dustWheat	appliedenergistics2:item.ItemMultiMaterial:4,
+crystalFluix	appliedenergistics2:item.ItemMultiMaterial:7,
+dustFluix	appliedenergistics2:item.ItemMultiMaterial:8,
+pearlFluix	appliedenergistics2:item.ItemMultiMaterial:9,
+gearWood	appliedenergistics2:item.ItemMultiMaterial:40,
+dustEnder	appliedenergistics2:item.ItemMultiMaterial:46,
+dustEnderPearl	appliedenergistics2:item.ItemMultiMaterial:46,
+crystalNetherQuartz	minecraft:quartz:0,
+blockWool	minecraft:wool:32767,
+blockStainedHardenedClay	minecraft:stained_hardened_clay:32767,
+crystalPureFluix	appliedenergistics2:item.ItemMultiMaterial:12,
+oreCertusQuartz	appliedenergistics2:tile.OreQuartz:0,
+oreChargedCertusQuartz	appliedenergistics2:tile.OreQuartzCharged:0,
+itemIlluminatedPanel	appliedenergistics2:item.ItemMultiPart:180,appliedenergistics2:item.ItemMultiPart:160,appliedenergistics2:item.ItemMultiPart:200,
+bookshelfWood	minecraft:bookshelf:0,
+doorWood	minecraft:wooden_door:0,etfuturum:door_spruce:0,etfuturum:door_birch:0,etfuturum:door_jungle:0,etfuturum:door_acacia:0,etfuturum:door_dark_oak:0,etfuturum:cherry_door:0,etfuturum:bamboo_door:0,
+trapdoorWood	minecraft:trapdoor:0,etfuturum:trapdoor_spruce:0,etfuturum:trapdoor_birch:0,etfuturum:trapdoor_jungle:0,etfuturum:trapdoor_acacia:0,etfuturum:trapdoor_dark_oak:0,etfuturum:cherry_trapdoor:0,etfuturum:bamboo_trapdoor:0,
+fenceWood	minecraft:fence:0,etfuturum:fence_spruce:0,etfuturum:fence_birch:0,etfuturum:fence_jungle:0,etfuturum:fence_acacia:0,etfuturum:fence_dark_oak:0,etfuturum:wood_fence:3,etfuturum:wood_fence:4,
+fenceGateWood	minecraft:fence_gate:0,etfuturum:fence_gate_spruce:0,etfuturum:fence_gate_birch:0,etfuturum:fence_gate_jungle:0,etfuturum:fence_gate_acacia:0,etfuturum:fence_gate_dark_oak:0,etfuturum:cherry_fence_gate:0,etfuturum:bamboo_fence_gate:0,
+buttonWood	minecraft:wooden_button:0,etfuturum:button_spruce:0,etfuturum:button_birch:0,etfuturum:button_jungle:0,etfuturum:button_acacia:0,etfuturum:button_dark_oak:0,etfuturum:cherry_button:0,etfuturum:bamboo_button:0,
+pressurePlateWood	minecraft:wooden_pressure_plate:0,etfuturum:pressure_plate_spruce:0,etfuturum:pressure_plate_birch:0,etfuturum:pressure_plate_jungle:0,etfuturum:pressure_plate_acacia:0,etfuturum:pressure_plate_dark_oak:0,etfuturum:cherry_pressure_plate:0,etfuturum:bamboo_pressure_plate:0,
+bedWood	minecraft:bed:0,etfuturum:white_bed:0,etfuturum:orange_bed:0,etfuturum:magenta_bed:0,etfuturum:light_blue_bed:0,etfuturum:yellow_bed:0,etfuturum:lime_bed:0,etfuturum:pink_bed:0,etfuturum:gray_bed:0,etfuturum:light_gray_bed:0,etfuturum:cyan_bed:0,etfuturum:purple_bed:0,etfuturum:blue_bed:0,etfuturum:brown_bed:0,etfuturum:green_bed:0,etfuturum:black_bed:0,
+doorIron	minecraft:iron_door:0,
+buttonStone	minecraft:stone_button:0,etfuturum:polished_blackstone_button:0,
+pressurePlateStone	minecraft:stone_pressure_plate:0,etfuturum:polished_blackstone_pressure_plate:0,
+pressurePlateIron	minecraft:heavy_weighted_pressure_plate:0,
+pressurePlateGold	minecraft:light_weighted_pressure_plate:0,
+bowlWood	minecraft:bowl:0,
+soulSand	minecraft:soul_sand:0,
+soulSoil	etfuturum:soul_soil:0,
+shardPrismarine	etfuturum:prismarine_shard:0,
+crystalPrismarine	etfuturum:prismarine_crystals:0,
+blockPrismarine	etfuturum:prismarine_block:32767,
+signWood	minecraft:sign:0,etfuturum:item_sign_spruce:0,etfuturum:item_sign_birch:0,etfuturum:item_sign_jungle:0,etfuturum:item_sign_acacia:0,etfuturum:item_sign_dark_oak:0,etfuturum:cherry_sign:0,etfuturum:bamboo_sign:0,
+blockSlime	etfuturum:slime:0,
+trapdoorIron	etfuturum:iron_trapdoor:0,
+cropBeetroot	etfuturum:beetroot:0,
+seedBeetroot	etfuturum:beetroot_seeds:0,
+brickEndStone	etfuturum:end_bricks:0,
+gemAmethyst	etfuturum:amethyst_shard:0,
+blockGlassTinted	etfuturum:tinted_glass:0,
+boatChestWood	etfuturum:bamboo_chest_raft:0,etfuturum:spruce_chest_boat:0,etfuturum:jungle_chest_boat:0,etfuturum:oak_chest_boat:0,etfuturum:dark_oak_chest_boat:0,etfuturum:acacia_chest_boat:0,etfuturum:cherry_chest_boat:0,etfuturum:birch_chest_boat:0,
+boatWood	etfuturum:dark_oak_boat:0,etfuturum:spruce_boat:0,etfuturum:cherry_boat:0,etfuturum:bamboo_raft:0,etfuturum:birch_boat:0,etfuturum:jungle_boat:0,etfuturum:acacia_boat:0,
+materialWax	etfuturum:honeycomb:0,
+itemBeeswax	etfuturum:honeycomb:0,
+oc:adapter	OpenComputers:adapter:0,
+oc:assembler	OpenComputers:assembler:0,
+oc:cable	OpenComputers:cable:0,
+oc:capacitor	OpenComputers:capacitor:0,
+oc:case1	OpenComputers:case1:0,
+oc:case3	OpenComputers:case3:0,
+oc:case2	OpenComputers:case2:0,
+oc:charger	OpenComputers:charger:0,
+oc:disassembler	OpenComputers:disassembler:0,
+oc:diskDrive	OpenComputers:diskDrive:0,
+oc:geolyzer	OpenComputers:geolyzer:0,
+oc:hologram1	OpenComputers:hologram1:0,
+oc:hologram2	OpenComputers:hologram2:0,
+oc:keyboard	OpenComputers:keyboard:0,
+oc:motionSensor	OpenComputers:motionSensor:0,
+oc:powerConverter	OpenComputers:powerConverter:0,
+oc:powerDistributor	OpenComputers:powerDistributor:0,
+oc:raid	OpenComputers:raid:0,
+oc:redstone	OpenComputers:redstone:0,
+oc:relay	OpenComputers:relay:0,
+oc:screen1	OpenComputers:screen1:0,
+oc:screen3	OpenComputers:screen3:0,
+oc:screen2	OpenComputers:screen2:0,
+oc:rack	OpenComputers:rack:0,
+oc:serverRack	OpenComputers:rack:0,
+oc:printer	OpenComputers:printer:0,
+oc:chameliumBlock	OpenComputers:chameliumBlock:0,
+oc:waypoint	OpenComputers:waypoint:0,
+oc:netSplitter	OpenComputers:netSplitter:0,
+oc:transposer	OpenComputers:transposer:0,
+oc:carpetedCapacitor	OpenComputers:carpetedCapacitor:0,
+oc:analyzer	OpenComputers:item:0,
+oc:ram1	OpenComputers:item:1,
+oc:ram3	OpenComputers:item:2,
+oc:ram4	OpenComputers:item:3,
+oc:floppy	OpenComputers:item:4,
+oc:hdd1	OpenComputers:item:5,
+oc:hdd2	OpenComputers:item:6,
+oc:hdd3	OpenComputers:item:7,
+oc:graphicsCard1	OpenComputers:item:8,
+oc:graphicsCard2	OpenComputers:item:9,
+oc:graphicsCard3	OpenComputers:item:10,
+oc:lanCard	OpenComputers:item:11,
+oc:redstoneCard2	OpenComputers:item:12,
+oc:wlanCard2	OpenComputers:item:13,
+oc:craftingUpgrade	OpenComputers:item:14,
+oc:generatorUpgrade	OpenComputers:item:15,
+oc:materialCuttingWire	OpenComputers:item:17,
+oc:materialAcid	OpenComputers:item:18,
+oc:materialDisk	OpenComputers:item:19,
+oc:materialButtonGroup	OpenComputers:item:20,
+oc:materialArrowKey	OpenComputers:item:21,
+oc:materialNumPad	OpenComputers:item:22,
+oc:materialTransistor	OpenComputers:item:23,
+oc:circuitChip1	OpenComputers:item:24,
+oc:circuitChip2	OpenComputers:item:25,
+oc:circuitChip3	OpenComputers:item:26,
+oc:materialALU	OpenComputers:item:27,
+oc:materialCU	OpenComputers:item:28,
+oc:cpu1	OpenComputers:item:29,
+oc:materialCircuitBoardRaw	OpenComputers:item:30,
+oc:materialCircuitBoard	OpenComputers:item:31,
+oc:materialCircuitBoardPrinted	OpenComputers:item:32,
+oc:materialCard	OpenComputers:item:33,
+oc:solarGeneratorUpgrade	OpenComputers:item:34,
+oc:signUpgrade	OpenComputers:item:35,
+oc:navigationUpgrade	OpenComputers:item:36,
+oc:ram5	OpenComputers:item:38,
+oc:ram6	OpenComputers:item:39,
+oc:server3	OpenComputers:item:40,
+oc:terminal	OpenComputers:item:41,
+oc:cpu2	OpenComputers:item:42,
+oc:cpu3	OpenComputers:item:43,
+oc:internetCard	OpenComputers:item:44,
+oc:server1	OpenComputers:item:45,
+oc:server2	OpenComputers:item:46,
+oc:materialInterweb	OpenComputers:item:48,
+oc:angelUpgrade	OpenComputers:item:49,
+oc:ram2	OpenComputers:item:50,
+oc:linkedCard	OpenComputers:item:51,
+oc:experienceUpgrade	OpenComputers:item:52,
+oc:inventoryUpgrade	OpenComputers:item:53,
+oc:upgradeContainer1	OpenComputers:item:54,
+oc:upgradeContainer2	OpenComputers:item:55,
+oc:upgradeContainer3	OpenComputers:item:56,
+oc:cardContainer1	OpenComputers:item:57,
+oc:cardContainer2	OpenComputers:item:58,
+oc:cardContainer3	OpenComputers:item:59,
+oc:inventoryControllerUpgrade	OpenComputers:item:61,
+oc:chunkloaderUpgrade	OpenComputers:item:62,
+oc:batteryUpgrade1	OpenComputers:item:63,
+oc:batteryUpgrade2	OpenComputers:item:64,
+oc:batteryUpgrade3	OpenComputers:item:65,
+oc:redstoneCard1	OpenComputers:item:66,
+oc:tractorBeamUpgrade	OpenComputers:item:67,
+oc:componentBus1	OpenComputers:item:70,
+oc:componentBus2	OpenComputers:item:71,
+oc:componentBus3	OpenComputers:item:72,
+oc:tabletCase1	OpenComputers:item:74,
+oc:pistonUpgrade	OpenComputers:item:75,
+oc:tankUpgrade	OpenComputers:item:76,
+oc:tankControllerUpgrade	OpenComputers:item:77,
+oc:databaseUpgrade1	OpenComputers:item:78,
+oc:databaseUpgrade2	OpenComputers:item:79,
+oc:databaseUpgrade3	OpenComputers:item:80,
+oc:eeprom	OpenComputers:eeprom:0,
+oc:microcontrollerCase1	OpenComputers:item:82,
+oc:droneCase1	OpenComputers:item:83,
+oc:leashUpgrade	OpenComputers:item:85,
+oc:microcontrollerCase2	OpenComputers:item:86,
+oc:droneCase2	OpenComputers:item:87,
+oc:tabletCase2	OpenComputers:item:92,
+oc:inkCartridgeEmpty	OpenComputers:item:94,
+oc:inkCartridge	OpenComputers:item:95,
+oc:chamelium	OpenComputers:item:96,
+oc:texturePicker	OpenComputers:item:97,
+oc:manual	OpenComputers:item:98,
+craftingBook	OpenComputers:item:98,
+oc:wrench	OpenComputers:wrench:0,
+oc:hoverUpgrade1	OpenComputers:item:99,
+oc:hoverUpgrade2	OpenComputers:item:100,
+oc:apu1	OpenComputers:item:101,
+oc:apu2	OpenComputers:item:102,
+oc:hoverBoots	OpenComputers:hoverBoots:0,
+oc:dataCard1	OpenComputers:item:104,
+oc:dataCard2	OpenComputers:item:105,
+oc:dataCard3	OpenComputers:item:106,
+oc:nanomachines	OpenComputers:item:107,
+oc:terminalServer	OpenComputers:item:108,
+oc:diskDriveMountable	OpenComputers:item:109,
+oc:tradingUpgrade	OpenComputers:item:110,
+oc:mfu	OpenComputers:item:112,
+oc:wlanCard1	OpenComputers:item:113,
+oc:configuratorUpgrade	OpenComputers:item:115,
+oc:rtgUpgrade	OpenComputers:item:116,
+oc:tpsCard	OpenComputers:item:117,
+oc:me_upgrade1	OpenComputers:item.ae:0,
+oc:me_upgrade2	OpenComputers:item.ae:1,
+oc:me_upgrade3	OpenComputers:item.ae:2,
+workbench	
+redstone	
+paper	
+fenceIron	
+bucketLava	
+compass	
+eyeOfEnder	
+yellowDust	
+blazePowder	
+daylightDetector	
+hopper	
+bucket	
+carpet	
+lever	
+bucketWater	
+sugar	
+fermentedSpiderEye	
+bone	
+button	
+clock	
+clay	
+pistonStickyBase	
+potion	
+string	
+emerald	
+dropper	
+dispenser	
+cauldron	
+glassBottle	
+lead	
+gravel	
+water_bucket	
+book	
+feather	
+leather	
+minecraft:clock	
+glass	
+wool	
+ingotSilver	
+ingotBrass	
+ingotNickel	
+ingotInvar	
+ingotAluminium	
+anyCertusCrystal	appliedenergistics2:item.ItemMultiMaterial:10,appliedenergistics2:item.ItemMultiMaterial:0,
+coal	
+charcoal	
+listAllSeeds	
+container250water	minecraft:potion:0,
+container1000schrabidic	hbm:item.bucket_schrabidic_acid:0,hbm:item.fluid_tank_lead_full:32,hbm:item.fluid_tank_full:32,
+container10000diesel	hbm:tile.red_barrel:0,
+container10000kerosene	hbm:tile.pink_barrel:0,
+container10000oxygen	hbm:tile.lox_barrel:0,
+container250oil	hbm:tile.ore_oil:0,
+container250petroleum	hbm:tile.ore_gneiss_gas:0,
+container1000deuterium	hbm:item.cell_deuterium:0,hbm:item.gas_full:8,hbm:item.fluid_tank_lead_full:8,hbm:item.fluid_tank_full:8,
+container1000uf6	hbm:item.cell_uf6:0,hbm:item.fluid_tank_lead_full:29,hbm:item.fluid_tank_full:29,
+container1000puf6	hbm:item.cell_puf6:0,hbm:item.fluid_tank_lead_full:30,hbm:item.fluid_tank_full:30,
+container1000amat	hbm:item.cell_antimatter:0,hbm:item.particle_amat:0,hbm:item.fluid_tank_lead_full:33,hbm:item.fluid_tank_full:33,
+container1000aschrab	hbm:item.cell_anti_schrabidium:0,hbm:item.particle_aschrab:0,hbm:item.fluid_tank_lead_full:34,hbm:item.fluid_tank_full:34,
+container1000sas3	hbm:item.cell_sas3:0,hbm:item.fluid_tank_lead_full:31,hbm:item.fluid_tank_full:31,
+container1000mercury	hbm:item.bottle_mercury:0,hbm:item.fluid_tank_lead_full:42,hbm:item.fluid_tank_full:42,
+container125mercury	hbm:item.nugget_mercury:0,
+container2000tritium	hbm:item.rod_zirnox_tritium:0,hbm:item.disperser_canister:9,
+container1000hydrogen	hbm:item.particle_hydrogen:0,hbm:item.gas_full:38,hbm:item.fluid_tank_lead_full:38,hbm:item.fluid_tank_full:38,
+container100blood	hbm:item.iv_blood:0,
+container100xpjuice	hbm:item.iv_xp:0,minecraft:experience_bottle:0,
+container100mug	hbm:item.can_mug:0,
+container2000water	hbm:item.disperser_canister:1,
+container4000water	hbm:item.glyphid_gland:1,
+container16000water	hbm:item.fluid_barrel_full:1,
+container2000steam	hbm:item.disperser_canister:2,
+container4000steam	hbm:item.glyphid_gland:2,
+container1000steam	hbm:item.fluid_tank_lead_full:2,hbm:item.fluid_tank_full:2,
+container16000steam	hbm:item.fluid_barrel_full:2,
+container2000hotsteam	hbm:item.disperser_canister:3,
+container4000hotsteam	hbm:item.glyphid_gland:3,
+container1000hotsteam	hbm:item.fluid_tank_lead_full:3,hbm:item.fluid_tank_full:3,
+container16000hotsteam	hbm:item.fluid_barrel_full:3,
+container2000superhotsteam	hbm:item.disperser_canister:4,
+container4000superhotsteam	hbm:item.glyphid_gland:4,
+container1000superhotsteam	hbm:item.fluid_tank_lead_full:4,hbm:item.fluid_tank_full:4,
+container16000superhotsteam	hbm:item.fluid_barrel_full:4,
+container2000ultrahotsteam	hbm:item.disperser_canister:5,
+container4000ultrahotsteam	hbm:item.glyphid_gland:5,
+container1000ultrahotsteam	hbm:item.fluid_tank_lead_full:5,hbm:item.fluid_tank_full:5,
+container16000ultrahotsteam	hbm:item.fluid_barrel_full:5,
+container2000coolant	hbm:item.disperser_canister:6,
+container4000coolant	hbm:item.glyphid_gland:6,
+container1000coolant	hbm:item.fluid_tank_lead_full:6,hbm:item.fluid_tank_full:6,
+container16000coolant	hbm:item.fluid_barrel_full:6,
+container16000lava	hbm:item.fluid_barrel_full:7,
+container2000deuterium	hbm:item.disperser_canister:8,
+container4000deuterium	hbm:item.glyphid_gland:8,
+container16000deuterium	hbm:item.fluid_barrel_full:8,
+container4000tritium	hbm:item.glyphid_gland:9,
+container1000oil	hbm:item.canister_full:10,hbm:item.fluid_tank_lead_full:10,hbm:item.fluid_tank_full:10,
+container16000oil	hbm:item.fluid_barrel_full:10,
+container1000hotoil	hbm:item.fluid_tank_lead_full:11,hbm:item.fluid_tank_full:11,
+container16000hotoil	hbm:item.fluid_barrel_full:11,
+container1000heavyoil	hbm:item.canister_full:12,hbm:item.fluid_tank_lead_full:12,hbm:item.fluid_tank_full:12,
+container16000heavyoil	hbm:item.fluid_barrel_full:12,
+container1000bitumen	hbm:item.canister_full:13,hbm:item.fluid_tank_lead_full:13,hbm:item.fluid_tank_full:13,
+container16000bitumen	hbm:item.fluid_barrel_full:13,
+container1000smear	hbm:item.canister_full:14,hbm:item.fluid_tank_lead_full:14,hbm:item.fluid_tank_full:14,
+container16000smear	hbm:item.fluid_barrel_full:14,
+container1000reclaimed	hbm:item.canister_full:16,hbm:item.fluid_tank_lead_full:16,hbm:item.fluid_tank_full:16,
+container16000reclaimed	hbm:item.fluid_barrel_full:16,
+container1000petroil	hbm:item.canister_full:17,hbm:item.fluid_tank_lead_full:17,hbm:item.fluid_tank_full:17,
+container2000petroil	hbm:item.disperser_canister:17,
+container4000petroil	hbm:item.glyphid_gland:17,
+container16000petroil	hbm:item.fluid_barrel_full:17,
+container2000lubricant	hbm:item.disperser_canister:18,
+container4000lubricant	hbm:item.glyphid_gland:18,
+container16000lubricant	hbm:item.fluid_barrel_full:18,
+container1000naphtha	hbm:item.canister_full:19,hbm:item.fluid_tank_lead_full:19,hbm:item.fluid_tank_full:19,
+container16000naphtha	hbm:item.fluid_barrel_full:19,
+container2000diesel	hbm:item.disperser_canister:20,
+container4000diesel	hbm:item.glyphid_gland:20,
+container16000diesel	hbm:item.fluid_barrel_full:20,
+container1000lightoil	hbm:item.canister_full:21,hbm:item.fluid_tank_lead_full:21,hbm:item.fluid_tank_full:21,
+container2000lightoil	hbm:item.disperser_canister:21,
+container4000lightoil	hbm:item.glyphid_gland:21,
+container16000lightoil	hbm:item.fluid_barrel_full:21,
+container2000kerosene	hbm:item.disperser_canister:22,
+container4000kerosene	hbm:item.glyphid_gland:22,
+container16000kerosene	hbm:item.fluid_barrel_full:22,
+container1000gas	hbm:item.gas_full:23,hbm:item.fluid_tank_lead_full:23,hbm:item.fluid_tank_full:23,
+container2000gas	hbm:item.disperser_canister:23,
+container4000gas	hbm:item.glyphid_gland:23,
+container16000gas	hbm:item.fluid_barrel_full:23,
+container2000petroleum	hbm:item.disperser_canister:24,
+container4000petroleum	hbm:item.glyphid_gland:24,
+container16000petroleum	hbm:item.fluid_barrel_full:24,
+container2000lpg	hbm:item.disperser_canister:25,
+container4000lpg	hbm:item.glyphid_gland:25,
+container1000lpg	hbm:item.fluid_tank_lead_full:25,hbm:item.fluid_tank_full:25,
+container16000lpg	hbm:item.fluid_barrel_full:25,
+container1000biogas	hbm:item.gas_full:26,hbm:item.fluid_tank_lead_full:26,hbm:item.fluid_tank_full:26,
+container2000biogas	hbm:item.disperser_canister:26,
+container4000biogas	hbm:item.glyphid_gland:26,
+container16000biogas	hbm:item.fluid_barrel_full:26,
+container1000biofuel	hbm:item.canister_full:27,hbm:item.fluid_tank_lead_full:27,hbm:item.fluid_tank_full:27,
+container2000biofuel	hbm:item.disperser_canister:27,
+container4000biofuel	hbm:item.glyphid_gland:27,
+container16000biofuel	hbm:item.fluid_barrel_full:27,
+container1000nitan	hbm:item.canister_full:28,hbm:item.fluid_tank_lead_full:28,hbm:item.fluid_tank_full:28,
+container2000nitan	hbm:item.disperser_canister:28,
+container4000nitan	hbm:item.glyphid_gland:28,
+container16000nitan	hbm:item.fluid_barrel_full:28,
+container2000uf6	hbm:item.disperser_canister:29,
+container4000uf6	hbm:item.glyphid_gland:29,
+container16000uf6	hbm:item.fluid_barrel_full:29,
+container2000puf6	hbm:item.disperser_canister:30,
+container4000puf6	hbm:item.glyphid_gland:30,
+container16000puf6	hbm:item.fluid_barrel_full:30,
+container2000sas3	hbm:item.disperser_canister:31,
+container4000sas3	hbm:item.glyphid_gland:31,
+container16000sas3	hbm:item.fluid_barrel_full:31,
+container2000schrabidic	hbm:item.disperser_canister:32,
+container4000schrabidic	hbm:item.glyphid_gland:32,
+container16000schrabidic	hbm:item.fluid_barrel_full:32,
+container16000amat	hbm:item.fluid_barrel_full:33,
+container16000aschrab	hbm:item.fluid_barrel_full:34,
+container2000peroxide	hbm:item.disperser_canister:35,
+container4000peroxide	hbm:item.glyphid_gland:35,
+container1000peroxide	hbm:item.fluid_tank_lead_full:35,hbm:item.fluid_tank_full:35,
+container16000peroxide	hbm:item.fluid_barrel_full:35,
+container16000watz	hbm:item.fluid_barrel_full:36,
+container1000cryogel	hbm:item.fluid_tank_lead_full:37,hbm:item.fluid_tank_full:37,
+container16000cryogel	hbm:item.fluid_barrel_full:37,
+container2000hydrogen	hbm:item.disperser_canister:38,
+container4000hydrogen	hbm:item.glyphid_gland:38,
+container16000hydrogen	hbm:item.fluid_barrel_full:38,
+container1000oxygen	hbm:item.gas_full:39,hbm:item.fluid_tank_lead_full:39,hbm:item.fluid_tank_full:39,
+container2000oxygen	hbm:item.disperser_canister:39,
+container4000oxygen	hbm:item.glyphid_gland:39,
+container16000oxygen	hbm:item.fluid_barrel_full:39,
+container1000xenon	hbm:item.gas_full:40,hbm:item.fluid_tank_lead_full:40,hbm:item.fluid_tank_full:40,
+container2000xenon	hbm:item.disperser_canister:40,
+container4000xenon	hbm:item.glyphid_gland:40,
+container16000xenon	hbm:item.fluid_barrel_full:40,
+container1000balefire	hbm:item.fluid_tank_lead_full:41,hbm:item.fluid_tank_full:41,
+container16000balefire	hbm:item.fluid_barrel_full:41,
+container2000mercury	hbm:item.disperser_canister:42,
+container4000mercury	hbm:item.glyphid_gland:42,
+container16000mercury	hbm:item.fluid_barrel_full:42,
+container1000pain	hbm:item.fluid_tank_lead_full:43,hbm:item.fluid_tank_full:43,
+container16000pain	hbm:item.fluid_barrel_full:43,
+container1000gasoline	hbm:item.canister_full:46,hbm:item.fluid_tank_lead_full:46,hbm:item.fluid_tank_full:46,
+container2000gasoline	hbm:item.disperser_canister:46,
+container4000gasoline	hbm:item.glyphid_gland:46,
+container16000gasoline	hbm:item.fluid_barrel_full:46,
+container1000coalgas	hbm:item.canister_full:47,hbm:item.fluid_tank_lead_full:47,hbm:item.fluid_tank_full:47,
+container2000coalgas	hbm:item.disperser_canister:47,
+container4000coalgas	hbm:item.glyphid_gland:47,
+container16000coalgas	hbm:item.fluid_barrel_full:47,
+container1000fracksol	hbm:item.canister_full:49,hbm:item.fluid_tank_lead_full:49,hbm:item.fluid_tank_full:49,
+container16000fracksol	hbm:item.fluid_barrel_full:49,
+container2000carbondioxide	hbm:item.disperser_canister:55,
+container4000carbondioxide	hbm:item.glyphid_gland:55,
+container1000carbondioxide	hbm:item.fluid_tank_lead_full:55,hbm:item.fluid_tank_full:55,
+container16000carbondioxide	hbm:item.fluid_barrel_full:55,
+container1000helium3	hbm:item.gas_full:57,hbm:item.fluid_tank_lead_full:57,hbm:item.fluid_tank_full:57,
+container2000helium3	hbm:item.disperser_canister:57,
+container4000helium3	hbm:item.glyphid_gland:57,
+container16000helium3	hbm:item.fluid_barrel_full:57,
+container1000death	hbm:item.fluid_tank_lead_full:58,
+container1000ethanol	hbm:item.canister_full:59,hbm:item.fluid_tank_lead_full:59,hbm:item.fluid_tank_full:59,
+container2000ethanol	hbm:item.disperser_canister:59,
+container4000ethanol	hbm:item.glyphid_gland:59,
+container16000ethanol	hbm:item.fluid_barrel_full:59,
+container2000heavywater	hbm:item.disperser_canister:60,
+container4000heavywater	hbm:item.glyphid_gland:60,
+container1000heavywater	hbm:item.fluid_tank_lead_full:60,hbm:item.fluid_tank_full:60,
+container16000heavywater	hbm:item.fluid_barrel_full:60,
+container1000crackoil	hbm:item.canister_full:61,hbm:item.fluid_tank_lead_full:61,hbm:item.fluid_tank_full:61,
+container16000crackoil	hbm:item.fluid_barrel_full:61,
+container1000coaloil	hbm:item.canister_full:62,hbm:item.fluid_tank_lead_full:62,hbm:item.fluid_tank_full:62,
+container16000coaloil	hbm:item.fluid_barrel_full:62,
+container1000hotcrackoil	hbm:item.fluid_tank_lead_full:63,hbm:item.fluid_tank_full:63,
+container16000hotcrackoil	hbm:item.fluid_barrel_full:63,
+container1000naphthacrack	hbm:item.canister_full:64,hbm:item.fluid_tank_lead_full:64,hbm:item.fluid_tank_full:64,
+container16000naphthacrack	hbm:item.fluid_barrel_full:64,
+container1000lightoilcrack	hbm:item.canister_full:65,hbm:item.fluid_tank_lead_full:65,hbm:item.fluid_tank_full:65,
+container2000lightoilcrack	hbm:item.disperser_canister:65,
+container4000lightoilcrack	hbm:item.glyphid_gland:65,
+container16000lightoilcrack	hbm:item.fluid_barrel_full:65,
+container1000dieselcrack	hbm:item.canister_full:66,hbm:item.fluid_tank_lead_full:66,hbm:item.fluid_tank_full:66,
+container2000dieselcrack	hbm:item.disperser_canister:66,
+container4000dieselcrack	hbm:item.glyphid_gland:66,
+container16000dieselcrack	hbm:item.fluid_barrel_full:66,
+container16000aromatics	hbm:item.fluid_barrel_full:67,
+container2000unsaturateds	hbm:item.disperser_canister:68,
+container4000unsaturateds	hbm:item.glyphid_gland:68,
+container16000unsaturateds	hbm:item.fluid_barrel_full:68,
+container1000salient	hbm:item.fluid_tank_lead_full:69,hbm:item.fluid_tank_full:69,
+container16000salient	hbm:item.fluid_barrel_full:69,
+container1000xpjuice	hbm:item.fluid_tank_lead_full:70,hbm:item.fluid_tank_full:70,
+container16000xpjuice	hbm:item.fluid_barrel_full:70,
+container2000enderjuice	hbm:item.disperser_canister:71,
+container4000enderjuice	hbm:item.glyphid_gland:71,
+container1000enderjuice	hbm:item.fluid_tank_lead_full:71,hbm:item.fluid_tank_full:71,
+container16000enderjuice	hbm:item.fluid_barrel_full:71,
+container1000petroilleaded	hbm:item.canister_full:72,hbm:item.fluid_tank_lead_full:72,hbm:item.fluid_tank_full:72,
+container2000petroilleaded	hbm:item.disperser_canister:72,
+container4000petroilleaded	hbm:item.glyphid_gland:72,
+container16000petroilleaded	hbm:item.fluid_barrel_full:72,
+container1000gasolineleaded	hbm:item.canister_full:73,hbm:item.fluid_tank_lead_full:73,hbm:item.fluid_tank_full:73,
+container2000gasolineleaded	hbm:item.disperser_canister:73,
+container4000gasolineleaded	hbm:item.glyphid_gland:73,
+container16000gasolineleaded	hbm:item.fluid_barrel_full:73,
+container1000coalgasleaded	hbm:item.canister_full:74,hbm:item.fluid_tank_lead_full:74,hbm:item.fluid_tank_full:74,
+container2000coalgasleaded	hbm:item.disperser_canister:74,
+container4000coalgasleaded	hbm:item.glyphid_gland:74,
+container16000coalgasleaded	hbm:item.fluid_barrel_full:74,
+container2000sulfuricacid	hbm:item.disperser_canister:75,
+container4000sulfuricacid	hbm:item.glyphid_gland:75,
+container16000sulfuricacid	hbm:item.fluid_barrel_full:75,
+container2000coolanthot	hbm:item.disperser_canister:76,
+container4000coolanthot	hbm:item.glyphid_gland:76,
+container1000coolanthot	hbm:item.fluid_tank_lead_full:76,hbm:item.fluid_tank_full:76,
+container16000coolanthot	hbm:item.fluid_barrel_full:76,
+container2000mug	hbm:item.disperser_canister:77,
+container4000mug	hbm:item.glyphid_gland:77,
+container1000mug	hbm:item.fluid_tank_lead_full:77,hbm:item.fluid_tank_full:77,
+container16000mug	hbm:item.fluid_barrel_full:77,
+container2000mughot	hbm:item.disperser_canister:78,
+container4000mughot	hbm:item.glyphid_gland:78,
+container1000mughot	hbm:item.fluid_tank_lead_full:78,hbm:item.fluid_tank_full:78,
+container16000mughot	hbm:item.fluid_barrel_full:78,
+container16000woodoil	hbm:item.fluid_barrel_full:79,
+container1000coalcreosote	hbm:item.canister_full:80,hbm:item.fluid_tank_lead_full:80,hbm:item.fluid_tank_full:80,
+container16000coalcreosote	hbm:item.fluid_barrel_full:80,
+container1000seedslurry	hbm:item.canister_full:81,hbm:item.fluid_tank_lead_full:81,hbm:item.fluid_tank_full:81,
+container16000seedslurry	hbm:item.fluid_barrel_full:81,
+container2000nitricacid	hbm:item.disperser_canister:82,
+container4000nitricacid	hbm:item.glyphid_gland:82,
+container1000nitricacid	hbm:item.fluid_tank_lead_full:82,hbm:item.fluid_tank_full:82,
+container16000nitricacid	hbm:item.fluid_barrel_full:82,
+container1000solvent	hbm:item.canister_full:83,hbm:item.fluid_tank_lead_full:83,hbm:item.fluid_tank_full:83,
+container2000solvent	hbm:item.disperser_canister:83,
+container4000solvent	hbm:item.glyphid_gland:83,
+container16000solvent	hbm:item.fluid_barrel_full:83,
+container1000blood	hbm:item.fluid_tank_lead_full:84,hbm:item.fluid_tank_full:84,
+container16000blood	hbm:item.fluid_barrel_full:84,
+container1000bloodhot	hbm:item.fluid_tank_lead_full:85,hbm:item.fluid_tank_full:85,
+container16000bloodhot	hbm:item.fluid_barrel_full:85,
+container1000syngas	hbm:item.gas_full:86,hbm:item.fluid_tank_lead_full:86,hbm:item.fluid_tank_full:86,
+container2000syngas	hbm:item.disperser_canister:86,
+container4000syngas	hbm:item.glyphid_gland:86,
+container16000syngas	hbm:item.fluid_barrel_full:86,
+container2000oxyhydrogen	hbm:item.disperser_canister:87,
+container4000oxyhydrogen	hbm:item.glyphid_gland:87,
+container1000oxyhydrogen	hbm:item.fluid_tank_lead_full:87,hbm:item.fluid_tank_full:87,
+container16000oxyhydrogen	hbm:item.fluid_barrel_full:87,
+container2000radiosolvent	hbm:item.disperser_canister:88,
+container4000radiosolvent	hbm:item.glyphid_gland:88,
+container1000radiosolvent	hbm:item.fluid_tank_lead_full:88,hbm:item.fluid_tank_full:88,
+container16000radiosolvent	hbm:item.fluid_barrel_full:88,
+container1000chlorine	hbm:item.gas_full:89,hbm:item.fluid_tank_lead_full:89,hbm:item.fluid_tank_full:89,
+container2000chlorine	hbm:item.disperser_canister:89,
+container4000chlorine	hbm:item.glyphid_gland:89,
+container16000chlorine	hbm:item.fluid_barrel_full:89,
+container1000heavyoilvacuum	hbm:item.canister_full:90,hbm:item.fluid_tank_lead_full:90,hbm:item.fluid_tank_full:90,
+container16000heavyoilvacuum	hbm:item.fluid_barrel_full:90,
+container1000reformate	hbm:item.canister_full:91,hbm:item.fluid_tank_lead_full:91,hbm:item.fluid_tank_full:91,
+container16000reformate	hbm:item.fluid_barrel_full:91,
+container1000lightoilvacuum	hbm:item.canister_full:92,hbm:item.fluid_tank_lead_full:92,hbm:item.fluid_tank_full:92,
+container2000lightoilvacuum	hbm:item.disperser_canister:92,
+container4000lightoilvacuum	hbm:item.glyphid_gland:92,
+container16000lightoilvacuum	hbm:item.fluid_barrel_full:92,
+container1000sourgas	hbm:item.gas_full:93,hbm:item.fluid_tank_lead_full:93,hbm:item.fluid_tank_full:93,
+container2000sourgas	hbm:item.disperser_canister:93,
+container4000sourgas	hbm:item.glyphid_gland:93,
+container16000sourgas	hbm:item.fluid_barrel_full:93,
+container1000xylene	hbm:item.canister_full:94,hbm:item.fluid_tank_lead_full:94,hbm:item.fluid_tank_full:94,
+container16000xylene	hbm:item.fluid_barrel_full:94,
+container1000heatingoilvacuum	hbm:item.canister_full:95,hbm:item.fluid_tank_lead_full:95,hbm:item.fluid_tank_full:95,
+container16000heatingoilvacuum	hbm:item.fluid_barrel_full:95,
+container1000dieselreform	hbm:item.canister_full:96,hbm:item.fluid_tank_lead_full:96,hbm:item.fluid_tank_full:96,
+container2000dieselreform	hbm:item.disperser_canister:96,
+container4000dieselreform	hbm:item.glyphid_gland:96,
+container16000dieselreform	hbm:item.fluid_barrel_full:96,
+container1000dieselcrackreform	hbm:item.canister_full:97,hbm:item.fluid_tank_lead_full:97,hbm:item.fluid_tank_full:97,
+container2000dieselcrackreform	hbm:item.disperser_canister:97,
+container4000dieselcrackreform	hbm:item.glyphid_gland:97,
+container16000dieselcrackreform	hbm:item.fluid_barrel_full:97,
+container1000kerosenereform	hbm:item.canister_full:98,hbm:item.fluid_tank_lead_full:98,hbm:item.fluid_tank_full:98,
+container2000kerosenereform	hbm:item.disperser_canister:98,
+container4000kerosenereform	hbm:item.glyphid_gland:98,
+container16000kerosenereform	hbm:item.fluid_barrel_full:98,
+container1000reformgas	hbm:item.gas_full:99,hbm:item.fluid_tank_lead_full:99,hbm:item.fluid_tank_full:99,
+container2000reformgas	hbm:item.disperser_canister:99,
+container4000reformgas	hbm:item.glyphid_gland:99,
+container16000reformgas	hbm:item.fluid_barrel_full:99,
+container1000colloid	hbm:item.fluid_tank_lead_full:100,hbm:item.fluid_tank_full:100,
+container16000colloid	hbm:item.fluid_barrel_full:100,
+container1000phosgene	hbm:item.gas_full:101,hbm:item.fluid_tank_lead_full:101,hbm:item.fluid_tank_full:101,
+container2000phosgene	hbm:item.disperser_canister:101,
+container4000phosgene	hbm:item.glyphid_gland:101,
+container16000phosgene	hbm:item.fluid_barrel_full:101,
+container1000mustardgas	hbm:item.gas_full:102,hbm:item.fluid_tank_lead_full:102,hbm:item.fluid_tank_full:102,
+container2000mustardgas	hbm:item.disperser_canister:102,
+container4000mustardgas	hbm:item.glyphid_gland:102,
+container16000mustardgas	hbm:item.fluid_barrel_full:102,
+container1000iongel	hbm:item.fluid_tank_lead_full:103,hbm:item.fluid_tank_full:103,
+container16000iongel	hbm:item.fluid_barrel_full:103,
+container1000oilcoker	hbm:item.fluid_tank_lead_full:104,hbm:item.fluid_tank_full:104,
+container16000oilcoker	hbm:item.fluid_barrel_full:104,
+container1000naphthacoker	hbm:item.fluid_tank_lead_full:105,hbm:item.fluid_tank_full:105,
+container16000naphthacoker	hbm:item.fluid_barrel_full:105,
+container2000gascoker	hbm:item.disperser_canister:106,
+container4000gascoker	hbm:item.glyphid_gland:106,
+container1000gascoker	hbm:item.fluid_tank_lead_full:106,hbm:item.fluid_tank_full:106,
+container16000gascoker	hbm:item.fluid_barrel_full:106,
+container2000egg	hbm:item.disperser_canister:107,
+container4000egg	hbm:item.glyphid_gland:107,
+container1000egg	hbm:item.fluid_tank_lead_full:107,hbm:item.fluid_tank_full:107,
+container16000egg	hbm:item.fluid_barrel_full:107,
+container2000cholesterol	hbm:item.disperser_canister:108,
+container4000cholesterol	hbm:item.glyphid_gland:108,
+container1000cholesterol	hbm:item.fluid_tank_lead_full:108,hbm:item.fluid_tank_full:108,
+container16000cholesterol	hbm:item.fluid_barrel_full:108,
+container2000estradiol	hbm:item.disperser_canister:109,
+container4000estradiol	hbm:item.glyphid_gland:109,
+container1000estradiol	hbm:item.fluid_tank_lead_full:109,hbm:item.fluid_tank_full:109,
+container16000estradiol	hbm:item.fluid_barrel_full:109,
+container2000fishoil	hbm:item.disperser_canister:110,
+container4000fishoil	hbm:item.glyphid_gland:110,
+container1000fishoil	hbm:item.fluid_tank_lead_full:110,hbm:item.fluid_tank_full:110,
+container16000fishoil	hbm:item.fluid_barrel_full:110,
+container2000sunfloweroil	hbm:item.disperser_canister:111,
+container4000sunfloweroil	hbm:item.glyphid_gland:111,
+container1000sunfloweroil	hbm:item.fluid_tank_lead_full:111,hbm:item.fluid_tank_full:111,
+container16000sunfloweroil	hbm:item.fluid_barrel_full:111,
+container2000nitroglycerin	hbm:item.disperser_canister:112,
+container4000nitroglycerin	hbm:item.glyphid_gland:112,
+container16000nitroglycerin	hbm:item.fluid_barrel_full:112,
+container1000redmud	hbm:item.fluid_tank_lead_full:113,
+container1000helium4	hbm:item.gas_full:123,hbm:item.fluid_tank_lead_full:123,hbm:item.fluid_tank_full:123,
+container2000helium4	hbm:item.disperser_canister:123,
+container4000helium4	hbm:item.glyphid_gland:123,
+container16000helium4	hbm:item.fluid_barrel_full:123,
+container1000heavywaterhot	hbm:item.fluid_tank_lead_full:124,hbm:item.fluid_tank_full:124,
+container16000heavywaterhot	hbm:item.fluid_barrel_full:124,
+container1000sodium	hbm:item.fluid_tank_lead_full:125,hbm:item.fluid_tank_full:125,
+container16000sodium	hbm:item.fluid_barrel_full:125,
+container1000sodiumhot	hbm:item.fluid_tank_lead_full:126,hbm:item.fluid_tank_full:126,
+container16000sodiumhot	hbm:item.fluid_barrel_full:126,
+container1000thoriumsalt	hbm:item.fluid_tank_lead_full:127,hbm:item.fluid_tank_full:127,
+container16000thoriumsalt	hbm:item.fluid_barrel_full:127,
+container1000thoriumsalthot	hbm:item.fluid_tank_lead_full:128,hbm:item.fluid_tank_full:128,
+container16000thoriumsalthot	hbm:item.fluid_barrel_full:128,
+container1000thoriumsaltdepleted	hbm:item.fluid_tank_lead_full:129,hbm:item.fluid_tank_full:129,
+container16000thoriumsaltdepleted	hbm:item.fluid_barrel_full:129,
+container2000fullerene	hbm:item.disperser_canister:130,
+container4000fullerene	hbm:item.glyphid_gland:130,
+container1000fullerene	hbm:item.fluid_tank_lead_full:130,hbm:item.fluid_tank_full:130,
+container16000fullerene	hbm:item.fluid_barrel_full:130,
+container2000pheromone	hbm:item.disperser_canister:131,
+container4000pheromone	hbm:item.glyphid_gland:131,
+container1000pheromone	hbm:item.fluid_tank_lead_full:131,hbm:item.fluid_tank_full:131,
+container16000pheromone	hbm:item.fluid_barrel_full:131,
+container2000pheromonem	hbm:item.disperser_canister:132,
+container4000pheromonem	hbm:item.glyphid_gland:132,
+container1000pheromonem	hbm:item.fluid_tank_lead_full:132,hbm:item.fluid_tank_full:132,
+container16000pheromonem	hbm:item.fluid_barrel_full:132,
+container1000oilds	hbm:item.canister_full:133,hbm:item.fluid_tank_lead_full:133,hbm:item.fluid_tank_full:133,
+container16000oilds	hbm:item.fluid_barrel_full:133,
+container1000hotoilds	hbm:item.fluid_tank_lead_full:134,hbm:item.fluid_tank_full:134,
+container16000hotoilds	hbm:item.fluid_barrel_full:134,
+container1000crackoilds	hbm:item.canister_full:135,hbm:item.fluid_tank_lead_full:135,hbm:item.fluid_tank_full:135,
+container16000crackoilds	hbm:item.fluid_barrel_full:135,
+container1000hotcrackoilds	hbm:item.fluid_tank_lead_full:136,hbm:item.fluid_tank_full:136,
+container16000hotcrackoilds	hbm:item.fluid_barrel_full:136,
+container1000naphthads	hbm:item.canister_full:137,hbm:item.fluid_tank_lead_full:137,hbm:item.fluid_tank_full:137,
+container16000naphthads	hbm:item.fluid_barrel_full:137,
+container1000lightoilds	hbm:item.canister_full:138,hbm:item.fluid_tank_lead_full:138,hbm:item.fluid_tank_full:138,
+container2000lightoilds	hbm:item.disperser_canister:138,
+container4000lightoilds	hbm:item.glyphid_gland:138,
+container16000lightoilds	hbm:item.fluid_barrel_full:138,
+container1000stellarflux	hbm:item.fluid_tank_lead_full:139,hbm:item.fluid_tank_full:139,
+container16000stellarflux	hbm:item.fluid_barrel_full:139,
+container1000vitriol	hbm:item.fluid_tank_lead_full:140,hbm:item.fluid_tank_full:140,
+container16000vitriol	hbm:item.fluid_barrel_full:140,
+container1000slop	hbm:item.fluid_tank_lead_full:141,hbm:item.fluid_tank_full:141,
+container16000slop	hbm:item.fluid_barrel_full:141,
+container1000lead	hbm:item.fluid_tank_lead_full:142,hbm:item.fluid_tank_full:142,
+container16000lead	hbm:item.fluid_barrel_full:142,
+container1000leadhot	hbm:item.fluid_tank_lead_full:143,hbm:item.fluid_tank_full:143,
+container16000leadhot	hbm:item.fluid_barrel_full:143,
+container2000perfluoromethyl	hbm:item.disperser_canister:144,
+container4000perfluoromethyl	hbm:item.glyphid_gland:144,
+container1000perfluoromethyl	hbm:item.fluid_tank_lead_full:144,hbm:item.fluid_tank_full:144,
+container16000perfluoromethyl	hbm:item.fluid_barrel_full:144,
+container2000perfluoromethylcold	hbm:item.disperser_canister:145,
+container4000perfluoromethylcold	hbm:item.glyphid_gland:145,
+container1000perfluoromethylcold	hbm:item.fluid_tank_lead_full:145,hbm:item.fluid_tank_full:145,
+container16000perfluoromethylcold	hbm:item.fluid_barrel_full:145,
+container2000perfluoromethylhot	hbm:item.disperser_canister:146,
+container4000perfluoromethylhot	hbm:item.glyphid_gland:146,
+container1000perfluoromethylhot	hbm:item.fluid_tank_lead_full:146,hbm:item.fluid_tank_full:146,
+container16000perfluoromethylhot	hbm:item.fluid_barrel_full:146,
+container2000lye	hbm:item.disperser_canister:147,
+container4000lye	hbm:item.glyphid_gland:147,
+container1000lye	hbm:item.fluid_tank_lead_full:147,hbm:item.fluid_tank_full:147,
+container16000lye	hbm:item.fluid_barrel_full:147,
+container2000sodiumaluminate	hbm:item.disperser_canister:148,
+container4000sodiumaluminate	hbm:item.glyphid_gland:148,
+container1000sodiumaluminate	hbm:item.fluid_tank_lead_full:148,hbm:item.fluid_tank_full:148,
+container16000sodiumaluminate	hbm:item.fluid_barrel_full:148,
+container1000bauxitesolution	hbm:item.fluid_tank_lead_full:149,hbm:item.fluid_tank_full:149,
+container16000bauxitesolution	hbm:item.fluid_barrel_full:149,
+container2000alumina	hbm:item.disperser_canister:150,
+container4000alumina	hbm:item.glyphid_gland:150,
+container1000alumina	hbm:item.fluid_tank_lead_full:150,hbm:item.fluid_tank_full:150,
+container16000alumina	hbm:item.fluid_barrel_full:150,
+container2000air	hbm:item.disperser_canister:151,
+container4000air	hbm:item.glyphid_gland:151,
+container1000air	hbm:item.fluid_tank_lead_full:151,hbm:item.fluid_tank_full:151,
+container16000air	hbm:item.fluid_barrel_full:151,
+container2000concrete	hbm:item.disperser_canister:152,
+container4000concrete	hbm:item.glyphid_gland:152,
+container1000concrete	hbm:item.fluid_tank_lead_full:152,hbm:item.fluid_tank_full:152,
+container16000concrete	hbm:item.fluid_barrel_full:152,
+container2000dhc	hbm:item.disperser_canister:153,
+container4000dhc	hbm:item.glyphid_gland:153,
+container1000dhc	hbm:item.fluid_tank_lead_full:153,hbm:item.fluid_tank_full:153,
+container16000dhc	hbm:item.fluid_barrel_full:153,
+container2000airblast	hbm:item.disperser_canister:154,
+container4000airblast	hbm:item.glyphid_gland:154,
+container1000airblast	hbm:item.fluid_tank_lead_full:154,hbm:item.fluid_tank_full:154,
+container16000airblast	hbm:item.fluid_barrel_full:154,
+container1000flue	hbm:item.gas_full:155,hbm:item.fluid_tank_lead_full:155,hbm:item.fluid_tank_full:155,
+container2000flue	hbm:item.disperser_canister:155,
+container4000flue	hbm:item.glyphid_gland:155,
+container16000flue	hbm:item.fluid_barrel_full:155,
+container1000titaniumtetrachloride	hbm:item.canister_full:156,hbm:item.fluid_tank_lead_full:156,hbm:item.fluid_tank_full:156,
+container2000titaniumtetrachloride	hbm:item.disperser_canister:156,
+container4000titaniumtetrachloride	hbm:item.glyphid_gland:156,
+container16000titaniumtetrachloride	hbm:item.fluid_barrel_full:156,
+container2000none	hbm:item.disperser_canister:157,
+container4000none	hbm:item.glyphid_gland:157,
+container1000customdemo	hbm:item.fluid_tank_lead_full:1000,hbm:item.fluid_tank_full:1000,
+container16000customdemo	hbm:item.fluid_barrel_full:1000,
+ingotLapis	
+ingotDiamond	
+ingotEmerald	
+ingotCoal	
+dustGlassColorless	
+dustGlass	
+dustBrick	
+dustBrickNether	
+dustGlassBlack	
+dustGlassRed	
+dustGlassGreen	
+dustGlassBrown	
+dustGlassBlue	
+dustGlassPurple	
+dustGlassCyan	
+dustGlassLightGray	
+dustGlassGray	
+dustGlassPink	
+dustGlassLime	
+dustGlassYellow	
+dustGlassLightBlue	
+dustGlassMagenta	
+dustGlassOrange	
+dustGlassWhite	
+dustFiberglass	
+dustTripleLead	
+dustTripleSteel	
+dustStarmetal	
+dustTripleIron	
+dustTripleCopper	
+dustSextupleSteel	
+dustGraphite	
+dustPetCoke	
+dustSaturnite	
+dustRubber	
+dustFerrouranium	
+dustSextupleCopper	
+dustGunMetal	
+dustWeaponSteel	
+dustSextupleTitanium	
+dustTripleWorkersAlloy	
+dustTripleZirconium	
+dustTripleTitanium	
+dustPolycarbonate	
+dustPVC	
+dustTripleGold	
+dustTripleDuraSteel	
+dustTripleWeaponSteel	
+dustTripleFerrouranium	
+dustTripleSaturnite	
+dustWhitePhosphorus	
+dustTripleCMBSteel	
+dustUranium235	
+dustGhiorsium336	
+dustVolcanic	
+dustNetherUranium	
+dustUranium233	
+dustU233	
+dustU235	
+dustU238	
+dustNetherPlutonium	
+dustPlutoniumRG	
+dustPlutonium238	
+dustPu238	
+dustPlutonium239	
+dustPu239	
+dustPlutonium240	
+dustPu240	
+dustPlutonium241	
+dustPu241	
+dustAmericium241	
+dustAm241	
+dustAmericium242	
+dustAm242	
+dustAmericiumRG	
+dustTc99	
+dustLead209	
+dustPb209	
+dustTripleSchrabidium	
+dustNetherSchrabidium	
+dustSolinium	
+dustSchraranium	
+dustGh336	
+dustWatzMud	
+dustNetherTungsten	
+dustTungstenCarbide	
+dustCdAlloy	
+dustBismuthBronze	
+dustArsenicBronze	
+dustBSCCO	
+dustArsenic	
+dustCarbon	
+dustLatex	
+dustOsmiridium	
+ingotSulfur	
+gemSulfur	
+dustNetherSulfur	
+ingotSaltpeter	
+gemSaltpeter	
+ingotFluorite	
+gemFluorite	
+dustCoalCoke	
+dustLigniteCoke	
+dustHematite	
+dustMalachite	
+dustSlag	
+ingotRedPhosphorus	
+gemRedPhosphorus	
+dustNetherNeodymium	
+dustCoke	
+dustSextupleIron	
+dustTripleSchrabidate	
+dustTripleTungsten	
+dustSextupleTungsten	
+dustTripleAluminum	
+dustSextupleAluminum	
+dustSextupleZirconium	
+dustTripleOsmiridium	
+dustSextupleOsmiridium	
+dustTripleStarmetal	
+dustTripleTcAlloy	
+dustSextupleTcAlloy	
+dustTripleCdAlloy	
+dustSextupleCdAlloy	
+dustTripleBismuthBronze	
+dustTripleArsenicBronze	
+dustSextupleCMBSteel	
+dustTripleDemoMat	
+dustSextupleDemoMat	
+dustTin	
+dustTorch	
+dustFirestone	
+dustPoorCopper	
+dustPoorGold	
+dustPoorIron	
+dustPoorTin	
+dustPoorLead	
+dustWool	
+dustStainedHardenedClay	
+dustPureFluix	
+dustChargedCertusQuartz	
+dustPrismarine	
+dustSlime	
+dustAmethyst	
+dustGlassTinted	
+nuggetStone	
+billetStone	
+ingotStone	
+plateStone	
+wireFineStone	
+plateTripleStone	
+wireDenseStone	
+shellStone	
+ntmpipeStone	
+barrelLightStone	
+barrelHeavyStone	
+receiverLightStone	
+receiverHeavyStone	
+gunMechanismStone	
+stockStone	
+gripStone	
+demoshapeStone	
+billetIron	
+wireFineIron	
+wireDenseIron	
+shellIron	
+barrelLightIron	
+barrelHeavyIron	
+receiverLightIron	
+receiverHeavyIron	
+gunMechanismIron	
+stockIron	
+gripIron	
+billetGold	
+shellGold	
+ntmpipeGold	
+barrelLightGold	
+barrelHeavyGold	
+receiverLightGold	
+receiverHeavyGold	
+gunMechanismGold	
+stockGold	
+gripGold	
+demoshapeGold	
+nuggetRedstone	
+billetRedstone	
+plateRedstone	
+wireFineRedstone	
+plateTripleRedstone	
+wireDenseRedstone	
+shellRedstone	
+ntmpipeRedstone	
+barrelLightRedstone	
+barrelHeavyRedstone	
+receiverLightRedstone	
+receiverHeavyRedstone	
+gunMechanismRedstone	
+stockRedstone	
+gripRedstone	
+demoshapeRedstone	
+nuggetObsidian	
+billetObsidian	
+ingotObsidian	
+plateObsidian	
+wireFineObsidian	
+plateTripleObsidian	
+wireDenseObsidian	
+shellObsidian	
+ntmpipeObsidian	
+barrelLightObsidian	
+barrelHeavyObsidian	
+receiverLightObsidian	
+receiverHeavyObsidian	
+gunMechanismObsidian	
+stockObsidian	
+gripObsidian	
+demoshapeObsidian	
+nuggetWroughtIron	
+billetWroughtIron	
+ingotWroughtIron	
+plateWroughtIron	
+wireFineWroughtIron	
+plateTripleWroughtIron	
+wireDenseWroughtIron	
+shellWroughtIron	
+ntmpipeWroughtIron	
+blockWroughtIron	
+barrelLightWroughtIron	
+barrelHeavyWroughtIron	
+receiverLightWroughtIron	
+receiverHeavyWroughtIron	
+gunMechanismWroughtIron	
+stockWroughtIron	
+gripWroughtIron	
+demoshapeWroughtIron	
+nuggetPigIron	
+billetPigIron	
+ingotPigIron	
+platePigIron	
+wireFinePigIron	
+plateTriplePigIron	
+wireDensePigIron	
+shellPigIron	
+ntmpipePigIron	
+blockPigIron	
+barrelLightPigIron	
+barrelHeavyPigIron	
+receiverLightPigIron	
+receiverHeavyPigIron	
+gunMechanismPigIron	
+stockPigIron	
+gripPigIron	
+demoshapePigIron	
+nuggetMeteoricIron	
+billetMeteoricIron	
+ingotMeteoricIron	
+plateMeteoricIron	
+wireFineMeteoricIron	
+plateTripleMeteoricIron	
+wireDenseMeteoricIron	
+shellMeteoricIron	
+ntmpipeMeteoricIron	
+blockMeteoricIron	
+barrelLightMeteoricIron	
+barrelHeavyMeteoricIron	
+receiverLightMeteoricIron	
+receiverHeavyMeteoricIron	
+gunMechanismMeteoricIron	
+stockMeteoricIron	
+gripMeteoricIron	
+demoshapeMeteoricIron	
+plateUranium	
+wireFineUranium	
+plateTripleUranium	
+wireDenseUranium	
+shellUranium	
+ntmpipeUranium	
+barrelLightUranium	
+barrelHeavyUranium	
+receiverLightUranium	
+receiverHeavyUranium	
+gunMechanismUranium	
+stockUranium	
+gripUranium	
+demoshapeUranium	
+plateUranium233	
+plateU233	
+wireFineUranium233	
+wireFineU233	
+plateTripleUranium233	
+plateTripleU233	
+wireDenseUranium233	
+wireDenseU233	
+shellUranium233	
+shellU233	
+ntmpipeUranium233	
+ntmpipeU233	
+barrelLightUranium233	
+barrelLightU233	
+barrelHeavyUranium233	
+barrelHeavyU233	
+receiverLightUranium233	
+receiverLightU233	
+receiverHeavyUranium233	
+receiverHeavyU233	
+gunMechanismUranium233	
+gunMechanismU233	
+stockUranium233	
+stockU233	
+gripUranium233	
+gripU233	
+demoshapeUranium233	
+demoshapeU233	
+plateUranium235	
+plateU235	
+wireFineUranium235	
+wireFineU235	
+plateTripleUranium235	
+plateTripleU235	
+wireDenseUranium235	
+wireDenseU235	
+shellUranium235	
+shellU235	
+ntmpipeUranium235	
+ntmpipeU235	
+barrelLightUranium235	
+barrelLightU235	
+barrelHeavyUranium235	
+barrelHeavyU235	
+receiverLightUranium235	
+receiverLightU235	
+receiverHeavyUranium235	
+receiverHeavyU235	
+gunMechanismUranium235	
+gunMechanismU235	
+stockUranium235	
+stockU235	
+gripUranium235	
+gripU235	
+demoshapeUranium235	
+demoshapeU235	
+plateUranium238	
+plateU238	
+wireFineUranium238	
+wireFineU238	
+plateTripleUranium238	
+plateTripleU238	
+wireDenseUranium238	
+wireDenseU238	
+shellUranium238	
+shellU238	
+ntmpipeUranium238	
+ntmpipeU238	
+barrelLightUranium238	
+barrelLightU238	
+barrelHeavyUranium238	
+barrelHeavyU238	
+receiverLightUranium238	
+receiverLightU238	
+receiverHeavyUranium238	
+receiverHeavyU238	
+gunMechanismUranium238	
+gunMechanismU238	
+stockUranium238	
+stockU238	
+gripUranium238	
+gripU238	
+demoshapeUranium238	
+demoshapeU238	
+plateThorium232	
+plateTh232	
+plateThorium	
+wireFineThorium232	
+wireFineTh232	
+wireFineThorium	
+plateTripleThorium232	
+plateTripleTh232	
+plateTripleThorium	
+wireDenseThorium232	
+wireDenseTh232	
+wireDenseThorium	
+shellThorium232	
+shellTh232	
+shellThorium	
+ntmpipeThorium232	
+ntmpipeTh232	
+ntmpipeThorium	
+barrelLightThorium232	
+barrelLightTh232	
+barrelLightThorium	
+barrelHeavyThorium232	
+barrelHeavyTh232	
+barrelHeavyThorium	
+receiverLightThorium232	
+receiverLightTh232	
+receiverLightThorium	
+receiverHeavyThorium232	
+receiverHeavyTh232	
+receiverHeavyThorium	
+gunMechanismThorium232	
+gunMechanismTh232	
+gunMechanismThorium	
+stockThorium232	
+stockTh232	
+stockThorium	
+gripThorium232	
+gripTh232	
+gripThorium	
+demoshapeThorium232	
+demoshapeTh232	
+demoshapeThorium	
+platePlutonium	
+wireFinePlutonium	
+plateTriplePlutonium	
+wireDensePlutonium	
+shellPlutonium	
+ntmpipePlutonium	
+barrelLightPlutonium	
+barrelHeavyPlutonium	
+receiverLightPlutonium	
+receiverHeavyPlutonium	
+gunMechanismPlutonium	
+stockPlutonium	
+gripPlutonium	
+demoshapePlutonium	
+platePlutoniumRG	
+wireFinePlutoniumRG	
+plateTriplePlutoniumRG	
+wireDensePlutoniumRG	
+shellPlutoniumRG	
+ntmpipePlutoniumRG	
+barrelLightPlutoniumRG	
+barrelHeavyPlutoniumRG	
+receiverLightPlutoniumRG	
+receiverHeavyPlutoniumRG	
+gunMechanismPlutoniumRG	
+stockPlutoniumRG	
+gripPlutoniumRG	
+demoshapePlutoniumRG	
+platePlutonium238	
+platePu238	
+wireFinePlutonium238	
+wireFinePu238	
+plateTriplePlutonium238	
+plateTriplePu238	
+wireDensePlutonium238	
+wireDensePu238	
+shellPlutonium238	
+shellPu238	
+ntmpipePlutonium238	
+ntmpipePu238	
+barrelLightPlutonium238	
+barrelLightPu238	
+barrelHeavyPlutonium238	
+barrelHeavyPu238	
+receiverLightPlutonium238	
+receiverLightPu238	
+receiverHeavyPlutonium238	
+receiverHeavyPu238	
+gunMechanismPlutonium238	
+gunMechanismPu238	
+stockPlutonium238	
+stockPu238	
+gripPlutonium238	
+gripPu238	
+demoshapePlutonium238	
+demoshapePu238	
+platePlutonium239	
+platePu239	
+wireFinePlutonium239	
+wireFinePu239	
+plateTriplePlutonium239	
+plateTriplePu239	
+wireDensePlutonium239	
+wireDensePu239	
+shellPlutonium239	
+shellPu239	
+ntmpipePlutonium239	
+ntmpipePu239	
+barrelLightPlutonium239	
+barrelLightPu239	
+barrelHeavyPlutonium239	
+barrelHeavyPu239	
+receiverLightPlutonium239	
+receiverLightPu239	
+receiverHeavyPlutonium239	
+receiverHeavyPu239	
+gunMechanismPlutonium239	
+gunMechanismPu239	
+stockPlutonium239	
+stockPu239	
+gripPlutonium239	
+gripPu239	
+demoshapePlutonium239	
+demoshapePu239	
+platePlutonium240	
+platePu240	
+wireFinePlutonium240	
+wireFinePu240	
+plateTriplePlutonium240	
+plateTriplePu240	
+wireDensePlutonium240	
+wireDensePu240	
+shellPlutonium240	
+shellPu240	
+ntmpipePlutonium240	
+ntmpipePu240	
+barrelLightPlutonium240	
+barrelLightPu240	
+barrelHeavyPlutonium240	
+barrelHeavyPu240	
+receiverLightPlutonium240	
+receiverLightPu240	
+receiverHeavyPlutonium240	
+receiverHeavyPu240	
+gunMechanismPlutonium240	
+gunMechanismPu240	
+stockPlutonium240	
+stockPu240	
+gripPlutonium240	
+gripPu240	
+demoshapePlutonium240	
+demoshapePu240	
+platePlutonium241	
+platePu241	
+wireFinePlutonium241	
+wireFinePu241	
+plateTriplePlutonium241	
+plateTriplePu241	
+wireDensePlutonium241	
+wireDensePu241	
+shellPlutonium241	
+shellPu241	
+ntmpipePlutonium241	
+ntmpipePu241	
+blockPlutonium241	
+blockPu241	
+barrelLightPlutonium241	
+barrelLightPu241	
+barrelHeavyPlutonium241	
+barrelHeavyPu241	
+receiverLightPlutonium241	
+receiverLightPu241	
+receiverHeavyPlutonium241	
+receiverHeavyPu241	
+gunMechanismPlutonium241	
+gunMechanismPu241	
+stockPlutonium241	
+stockPu241	
+gripPlutonium241	
+gripPu241	
+demoshapePlutonium241	
+demoshapePu241	
+plateAmericiumRG	
+wireFineAmericiumRG	
+plateTripleAmericiumRG	
+wireDenseAmericiumRG	
+shellAmericiumRG	
+ntmpipeAmericiumRG	
+blockAmericiumRG	
+barrelLightAmericiumRG	
+barrelHeavyAmericiumRG	
+receiverLightAmericiumRG	
+receiverHeavyAmericiumRG	
+gunMechanismAmericiumRG	
+stockAmericiumRG	
+gripAmericiumRG	
+demoshapeAmericiumRG	
+plateAmericium241	
+plateAm241	
+wireFineAmericium241	
+wireFineAm241	
+plateTripleAmericium241	
+plateTripleAm241	
+wireDenseAmericium241	
+wireDenseAm241	
+shellAmericium241	
+shellAm241	
+ntmpipeAmericium241	
+ntmpipeAm241	
+blockAmericium241	
+blockAm241	
+barrelLightAmericium241	
+barrelLightAm241	
+barrelHeavyAmericium241	
+barrelHeavyAm241	
+receiverLightAmericium241	
+receiverLightAm241	
+receiverHeavyAmericium241	
+receiverHeavyAm241	
+gunMechanismAmericium241	
+gunMechanismAm241	
+stockAmericium241	
+stockAm241	
+gripAmericium241	
+gripAm241	
+demoshapeAmericium241	
+demoshapeAm241	
+plateAmericium242	
+plateAm242	
+wireFineAmericium242	
+wireFineAm242	
+plateTripleAmericium242	
+plateTripleAm242	
+wireDenseAmericium242	
+wireDenseAm242	
+shellAmericium242	
+shellAm242	
+ntmpipeAmericium242	
+ntmpipeAm242	
+blockAmericium242	
+blockAm242	
+barrelLightAmericium242	
+barrelLightAm242	
+barrelHeavyAmericium242	
+barrelHeavyAm242	
+receiverLightAmericium242	
+receiverLightAm242	
+receiverHeavyAmericium242	
+receiverHeavyAm242	
+gunMechanismAmericium242	
+gunMechanismAm242	
+stockAmericium242	
+stockAm242	
+gripAmericium242	
+gripAm242	
+demoshapeAmericium242	
+demoshapeAm242	
+plateNeptunium237	
+plateNp237	
+plateNeptunium	
+wireFineNeptunium237	
+wireFineNp237	
+wireFineNeptunium	
+plateTripleNeptunium237	
+plateTripleNp237	
+plateTripleNeptunium	
+wireDenseNeptunium237	
+wireDenseNp237	
+wireDenseNeptunium	
+shellNeptunium237	
+shellNp237	
+shellNeptunium	
+ntmpipeNeptunium237	
+ntmpipeNp237	
+ntmpipeNeptunium	
+barrelLightNeptunium237	
+barrelLightNp237	
+barrelLightNeptunium	
+barrelHeavyNeptunium237	
+barrelHeavyNp237	
+barrelHeavyNeptunium	
+receiverLightNeptunium237	
+receiverLightNp237	
+receiverLightNeptunium	
+receiverHeavyNeptunium237	
+receiverHeavyNp237	
+receiverHeavyNeptunium	
+gunMechanismNeptunium237	
+gunMechanismNp237	
+gunMechanismNeptunium	
+stockNeptunium237	
+stockNp237	
+stockNeptunium	
+gripNeptunium237	
+gripNp237	
+gripNeptunium	
+demoshapeNeptunium237	
+demoshapeNp237	
+demoshapeNeptunium	
+platePolonium210	
+platePo210	
+platePolonium	
+wireFinePolonium210	
+wireFinePo210	
+wireFinePolonium	
+plateTriplePolonium210	
+plateTriplePo210	
+plateTriplePolonium	
+wireDensePolonium210	
+wireDensePo210	
+wireDensePolonium	
+shellPolonium210	
+shellPo210	
+shellPolonium	
+ntmpipePolonium210	
+ntmpipePo210	
+ntmpipePolonium	
+barrelLightPolonium210	
+barrelLightPo210	
+barrelLightPolonium	
+barrelHeavyPolonium210	
+barrelHeavyPo210	
+barrelHeavyPolonium	
+receiverLightPolonium210	
+receiverLightPo210	
+receiverLightPolonium	
+receiverHeavyPolonium210	
+receiverHeavyPo210	
+receiverHeavyPolonium	
+gunMechanismPolonium210	
+gunMechanismPo210	
+gunMechanismPolonium	
+stockPolonium210	
+stockPo210	
+stockPolonium	
+gripPolonium210	
+gripPo210	
+gripPolonium	
+demoshapePolonium210	
+demoshapePo210	
+demoshapePolonium	
+plateTechnetium99	
+plateTc99	
+wireFineTechnetium99	
+wireFineTc99	
+plateTripleTechnetium99	
+plateTripleTc99	
+wireDenseTechnetium99	
+wireDenseTc99	
+shellTechnetium99	
+shellTc99	
+ntmpipeTechnetium99	
+ntmpipeTc99	
+blockTechnetium99	
+blockTc99	
+barrelLightTechnetium99	
+barrelLightTc99	
+barrelHeavyTechnetium99	
+barrelHeavyTc99	
+receiverLightTechnetium99	
+receiverLightTc99	
+receiverHeavyTechnetium99	
+receiverHeavyTc99	
+gunMechanismTechnetium99	
+gunMechanismTc99	
+stockTechnetium99	
+stockTc99	
+gripTechnetium99	
+gripTc99	
+demoshapeTechnetium99	
+demoshapeTc99	
+plateRadium226	
+plateRa226	
+wireFineRadium226	
+wireFineRa226	
+plateTripleRadium226	
+plateTripleRa226	
+wireDenseRadium226	
+wireDenseRa226	
+shellRadium226	
+shellRa226	
+ntmpipeRadium226	
+ntmpipeRa226	
+barrelLightRadium226	
+barrelLightRa226	
+barrelHeavyRadium226	
+barrelHeavyRa226	
+receiverLightRadium226	
+receiverLightRa226	
+receiverHeavyRadium226	
+receiverHeavyRa226	
+gunMechanismRadium226	
+gunMechanismRa226	
+stockRadium226	
+stockRa226	
+gripRadium226	
+gripRa226	
+demoshapeRadium226	
+demoshapeRa226	
+plateActinium227	
+plateAc227	
+wireFineActinium227	
+wireFineAc227	
+plateTripleActinium227	
+plateTripleAc227	
+wireDenseActinium227	
+wireDenseAc227	
+shellActinium227	
+shellAc227	
+ntmpipeActinium227	
+ntmpipeAc227	
+barrelLightActinium227	
+barrelLightAc227	
+barrelHeavyActinium227	
+barrelHeavyAc227	
+receiverLightActinium227	
+receiverLightAc227	
+receiverHeavyActinium227	
+receiverHeavyAc227	
+gunMechanismActinium227	
+gunMechanismAc227	
+stockActinium227	
+stockAc227	
+gripActinium227	
+gripAc227	
+demoshapeActinium227	
+demoshapeAc227	
+plateCobalt60	
+plateCo60	
+wireFineCobalt60	
+wireFineCo60	
+plateTripleCobalt60	
+plateTripleCo60	
+wireDenseCobalt60	
+wireDenseCo60	
+shellCobalt60	
+shellCo60	
+ntmpipeCobalt60	
+ntmpipeCo60	
+blockCobalt60	
+blockCo60	
+barrelLightCobalt60	
+barrelLightCo60	
+barrelHeavyCobalt60	
+barrelHeavyCo60	
+receiverLightCobalt60	
+receiverLightCo60	
+receiverHeavyCobalt60	
+receiverHeavyCo60	
+gunMechanismCobalt60	
+gunMechanismCo60	
+stockCobalt60	
+stockCo60	
+gripCobalt60	
+gripCo60	
+demoshapeCobalt60	
+demoshapeCo60	
+plateGold198	
+plateAu198	
+wireFineGold198	
+wireFineAu198	
+plateTripleGold198	
+plateTripleAu198	
+wireDenseGold198	
+wireDenseAu198	
+shellGold198	
+shellAu198	
+ntmpipeGold198	
+ntmpipeAu198	
+blockGold198	
+blockAu198	
+barrelLightGold198	
+barrelLightAu198	
+barrelHeavyGold198	
+barrelHeavyAu198	
+receiverLightGold198	
+receiverLightAu198	
+receiverHeavyGold198	
+receiverHeavyAu198	
+gunMechanismGold198	
+gunMechanismAu198	
+stockGold198	
+stockAu198	
+gripGold198	
+gripAu198	
+demoshapeGold198	
+demoshapeAu198	
+plateLead209	
+platePb209	
+wireFineLead209	
+wireFinePb209	
+plateTripleLead209	
+plateTriplePb209	
+wireDenseLead209	
+wireDensePb209	
+shellLead209	
+shellPb209	
+ntmpipeLead209	
+ntmpipePb209	
+blockLead209	
+blockPb209	
+barrelLightLead209	
+barrelLightPb209	
+barrelHeavyLead209	
+barrelHeavyPb209	
+receiverLightLead209	
+receiverLightPb209	
+receiverHeavyLead209	
+receiverHeavyPb209	
+gunMechanismLead209	
+gunMechanismPb209	
+stockLead209	
+stockPb209	
+gripLead209	
+gripPb209	
+demoshapeLead209	
+demoshapePb209	
+shellSchrabidium	
+ntmpipeSchrabidium	
+barrelLightSchrabidium	
+barrelHeavySchrabidium	
+receiverLightSchrabidium	
+receiverHeavySchrabidium	
+gunMechanismSchrabidium	
+stockSchrabidium	
+gripSchrabidium	
+demoshapeSchrabidium	
+plateSolinium	
+wireFineSolinium	
+plateTripleSolinium	
+wireDenseSolinium	
+shellSolinium	
+ntmpipeSolinium	
+barrelLightSolinium	
+barrelHeavySolinium	
+receiverLightSolinium	
+receiverHeavySolinium	
+gunMechanismSolinium	
+stockSolinium	
+gripSolinium	
+demoshapeSolinium	
+nuggetSchrabidate	
+billetSchrabidate	
+plateSchrabidate	
+wireFineSchrabidate	
+shellSchrabidate	
+ntmpipeSchrabidate	
+barrelLightSchrabidate	
+barrelHeavySchrabidate	
+receiverLightSchrabidate	
+receiverHeavySchrabidate	
+gunMechanismSchrabidate	
+stockSchrabidate	
+gripSchrabidate	
+demoshapeSchrabidate	
+nuggetSchraranium	
+billetSchraranium	
+plateSchraranium	
+wireFineSchraranium	
+plateTripleSchraranium	
+wireDenseSchraranium	
+shellSchraranium	
+ntmpipeSchraranium	
+barrelLightSchraranium	
+barrelHeavySchraranium	
+receiverLightSchraranium	
+receiverHeavySchraranium	
+gunMechanismSchraranium	
+stockSchraranium	
+gripSchraranium	
+demoshapeSchraranium	
+plateGhiorsium336	
+plateGh336	
+wireFineGhiorsium336	
+wireFineGh336	
+plateTripleGhiorsium336	
+plateTripleGh336	
+wireDenseGhiorsium336	
+wireDenseGh336	
+shellGhiorsium336	
+shellGh336	
+ntmpipeGhiorsium336	
+ntmpipeGh336	
+blockGhiorsium336	
+blockGh336	
+barrelLightGhiorsium336	
+barrelLightGh336	
+barrelHeavyGhiorsium336	
+barrelHeavyGh336	
+receiverLightGhiorsium336	
+receiverLightGh336	
+receiverHeavyGhiorsium336	
+receiverHeavyGh336	
+gunMechanismGhiorsium336	
+gunMechanismGh336	
+stockGhiorsium336	
+stockGh336	
+gripGhiorsium336	
+gripGh336	
+demoshapeGhiorsium336	
+demoshapeGh336	
+billetTitanium	
+wireFineTitanium	
+ntmpipeTitanium	
+barrelLightTitanium	
+barrelHeavyTitanium	
+receiverLightTitanium	
+receiverHeavyTitanium	
+gunMechanismTitanium	
+stockTitanium	
+gripTitanium	
+demoshapeTitanium	
+billetCopper	
+barrelLightCopper	
+barrelHeavyCopper	
+receiverLightCopper	
+receiverHeavyCopper	
+gunMechanismCopper	
+stockCopper	
+gripCopper	
+demoshapeCopper	
+billetTungsten	
+plateTungsten	
+shellTungsten	
+ntmpipeTungsten	
+barrelLightTungsten	
+barrelHeavyTungsten	
+receiverLightTungsten	
+receiverHeavyTungsten	
+gunMechanismTungsten	
+stockTungsten	
+gripTungsten	
+demoshapeTungsten	
+billetAluminum	
+wireDenseAluminum	
+barrelLightAluminum	
+barrelHeavyAluminum	
+receiverLightAluminum	
+receiverHeavyAluminum	
+gunMechanismAluminum	
+stockAluminum	
+gripAluminum	
+demoshapeAluminum	
+billetLead	
+wireDenseLead	
+shellLead	
+barrelLightLead	
+barrelHeavyLead	
+receiverLightLead	
+receiverHeavyLead	
+gunMechanismLead	
+stockLead	
+gripLead	
+demoshapeLead	
+plateBismuth	
+wireFineBismuth	
+plateTripleBismuth	
+wireDenseBismuth	
+shellBismuth	
+ntmpipeBismuth	
+barrelLightBismuth	
+barrelHeavyBismuth	
+receiverLightBismuth	
+receiverHeavyBismuth	
+gunMechanismBismuth	
+stockBismuth	
+gripBismuth	
+demoshapeBismuth	
+billetArsenic	
+plateArsenic	
+wireFineArsenic	
+plateTripleArsenic	
+wireDenseArsenic	
+shellArsenic	
+ntmpipeArsenic	
+blockArsenic	
+barrelLightArsenic	
+barrelHeavyArsenic	
+receiverLightArsenic	
+receiverHeavyArsenic	
+gunMechanismArsenic	
+stockArsenic	
+gripArsenic	
+demoshapeArsenic	
+billetTantalum	
+plateTantalum	
+wireFineTantalum	
+plateTripleTantalum	
+wireDenseTantalum	
+shellTantalum	
+ntmpipeTantalum	
+barrelLightTantalum	
+barrelHeavyTantalum	
+receiverLightTantalum	
+receiverHeavyTantalum	
+gunMechanismTantalum	
+stockTantalum	
+gripTantalum	
+demoshapeTantalum	
+billetNeodymium	
+plateNeodymium	
+wireFineNeodymium	
+plateTripleNeodymium	
+shellNeodymium	
+ntmpipeNeodymium	
+blockNeodymium	
+barrelLightNeodymium	
+barrelHeavyNeodymium	
+receiverLightNeodymium	
+receiverHeavyNeodymium	
+gunMechanismNeodymium	
+stockNeodymium	
+gripNeodymium	
+demoshapeNeodymium	
+billetNiobium	
+plateNiobium	
+wireFineNiobium	
+plateTripleNiobium	
+shellNiobium	
+ntmpipeNiobium	
+barrelLightNiobium	
+barrelHeavyNiobium	
+receiverLightNiobium	
+receiverHeavyNiobium	
+gunMechanismNiobium	
+stockNiobium	
+gripNiobium	
+demoshapeNiobium	
+plateBeryllium	
+wireFineBeryllium	
+plateTripleBeryllium	
+wireDenseBeryllium	
+shellBeryllium	
+ntmpipeBeryllium	
+barrelLightBeryllium	
+barrelHeavyBeryllium	
+receiverLightBeryllium	
+receiverHeavyBeryllium	
+gunMechanismBeryllium	
+stockBeryllium	
+gripBeryllium	
+demoshapeBeryllium	
+plateCobalt	
+wireFineCobalt	
+plateTripleCobalt	
+wireDenseCobalt	
+shellCobalt	
+ntmpipeCobalt	
+barrelLightCobalt	
+barrelHeavyCobalt	
+receiverLightCobalt	
+receiverHeavyCobalt	
+gunMechanismCobalt	
+stockCobalt	
+gripCobalt	
+demoshapeCobalt	
+billetBoron	
+plateBoron	
+wireFineBoron	
+plateTripleBoron	
+wireDenseBoron	
+shellBoron	
+ntmpipeBoron	
+barrelLightBoron	
+barrelHeavyBoron	
+receiverLightBoron	
+receiverHeavyBoron	
+gunMechanismBoron	
+stockBoron	
+gripBoron	
+demoshapeBoron	
+nuggetBorax	
+billetBorax	
+plateBorax	
+wireFineBorax	
+plateTripleBorax	
+wireDenseBorax	
+shellBorax	
+ntmpipeBorax	
+blockBorax	
+barrelLightBorax	
+barrelHeavyBorax	
+receiverLightBorax	
+receiverHeavyBorax	
+gunMechanismBorax	
+stockBorax	
+gripBorax	
+demoshapeBorax	
+billetLanthanum	
+plateLanthanum	
+wireFineLanthanum	
+plateTripleLanthanum	
+wireDenseLanthanum	
+shellLanthanum	
+ntmpipeLanthanum	
+barrelLightLanthanum	
+barrelHeavyLanthanum	
+receiverLightLanthanum	
+receiverHeavyLanthanum	
+gunMechanismLanthanum	
+stockLanthanum	
+gripLanthanum	
+demoshapeLanthanum	
+plateZirconium	
+wireDenseZirconium	
+shellZirconium	
+ntmpipeZirconium	
+barrelLightZirconium	
+barrelHeavyZirconium	
+receiverLightZirconium	
+receiverHeavyZirconium	
+gunMechanismZirconium	
+stockZirconium	
+gripZirconium	
+demoshapeZirconium	
+billetSodium	
+plateSodium	
+wireFineSodium	
+plateTripleSodium	
+wireDenseSodium	
+shellSodium	
+ntmpipeSodium	
+blockSodium	
+barrelLightSodium	
+barrelHeavySodium	
+receiverLightSodium	
+receiverHeavySodium	
+gunMechanismSodium	
+stockSodium	
+gripSodium	
+demoshapeSodium	
+billetStrontium	
+plateStrontium	
+wireFineStrontium	
+plateTripleStrontium	
+wireDenseStrontium	
+shellStrontium	
+ntmpipeStrontium	
+blockStrontium	
+barrelLightStrontium	
+barrelHeavyStrontium	
+receiverLightStrontium	
+receiverHeavyStrontium	
+gunMechanismStrontium	
+stockStrontium	
+gripStrontium	
+demoshapeStrontium	
+nuggetCalcium	
+billetCalcium	
+plateCalcium	
+wireFineCalcium	
+plateTripleCalcium	
+wireDenseCalcium	
+shellCalcium	
+ntmpipeCalcium	
+blockCalcium	
+barrelLightCalcium	
+barrelHeavyCalcium	
+receiverLightCalcium	
+receiverHeavyCalcium	
+gunMechanismCalcium	
+stockCalcium	
+gripCalcium	
+demoshapeCalcium	
+billetLithium	
+plateLithium	
+wireFineLithium	
+plateTripleLithium	
+wireDenseLithium	
+shellLithium	
+ntmpipeLithium	
+barrelLightLithium	
+barrelHeavyLithium	
+receiverLightLithium	
+receiverHeavyLithium	
+gunMechanismLithium	
+stockLithium	
+gripLithium	
+demoshapeLithium	
+nuggetCadmium	
+billetCadmium	
+plateCadmium	
+wireFineCadmium	
+plateTripleCadmium	
+wireDenseCadmium	
+shellCadmium	
+ntmpipeCadmium	
+barrelLightCadmium	
+barrelHeavyCadmium	
+receiverLightCadmium	
+receiverHeavyCadmium	
+gunMechanismCadmium	
+stockCadmium	
+gripCadmium	
+demoshapeCadmium	
+plateSilicon	
+wireFineSilicon	
+plateTripleSilicon	
+wireDenseSilicon	
+shellSilicon	
+ntmpipeSilicon	
+blockSilicon	
+barrelLightSilicon	
+barrelHeavySilicon	
+receiverLightSilicon	
+receiverHeavySilicon	
+gunMechanismSilicon	
+stockSilicon	
+gripSilicon	
+demoshapeSilicon	
+nuggetAsbestos	
+billetAsbestos	
+plateAsbestos	
+wireFineAsbestos	
+plateTripleAsbestos	
+wireDenseAsbestos	
+shellAsbestos	
+ntmpipeAsbestos	
+barrelLightAsbestos	
+barrelHeavyAsbestos	
+receiverLightAsbestos	
+receiverHeavyAsbestos	
+gunMechanismAsbestos	
+stockAsbestos	
+gripAsbestos	
+demoshapeAsbestos	
+billetOsmiridium	
+plateOsmiridium	
+wireFineOsmiridium	
+wireDenseOsmiridium	
+shellOsmiridium	
+ntmpipeOsmiridium	
+blockOsmiridium	
+barrelLightOsmiridium	
+barrelHeavyOsmiridium	
+receiverLightOsmiridium	
+receiverHeavyOsmiridium	
+gunMechanismOsmiridium	
+stockOsmiridium	
+gripOsmiridium	
+demoshapeOsmiridium	
+billetSteel	
+wireDenseSteel	
+receiverHeavySteel	
+gunMechanismSteel	
+stockSteel	
+nuggetMingrade	
+billetMingrade	
+plateMingrade	
+plateTripleMingrade	
+shellMingrade	
+ntmpipeMingrade	
+barrelLightMingrade	
+barrelHeavyMingrade	
+receiverLightMingrade	
+receiverHeavyMingrade	
+gunMechanismMingrade	
+stockMingrade	
+gripMingrade	
+demoshapeMingrade	
+nuggetDuraSteel	
+billetDuraSteel	
+wireFineDuraSteel	
+wireDenseDuraSteel	
+shellDuraSteel	
+gunMechanismDuraSteel	
+stockDuraSteel	
+demoshapeDuraSteel	
+billetWorkersAlloy	
+plateWorkersAlloy	
+wireFineWorkersAlloy	
+wireDenseWorkersAlloy	
+shellWorkersAlloy	
+ntmpipeWorkersAlloy	
+receiverHeavyWorkersAlloy	
+gunMechanismWorkersAlloy	
+demoshapeWorkersAlloy	
+nuggetStarmetal	
+billetStarmetal	
+plateStarmetal	
+wireFineStarmetal	
+shellStarmetal	
+ntmpipeStarmetal	
+barrelLightStarmetal	
+barrelHeavyStarmetal	
+receiverLightStarmetal	
+receiverHeavyStarmetal	
+gunMechanismStarmetal	
+stockStarmetal	
+gripStarmetal	
+demoshapeStarmetal	
+nuggetFerrouranium	
+billetFerrouranium	
+plateFerrouranium	
+wireFineFerrouranium	
+wireDenseFerrouranium	
+shellFerrouranium	
+ntmpipeFerrouranium	
+blockFerrouranium	
+barrelLightFerrouranium	
+receiverLightFerrouranium	
+gunMechanismFerrouranium	
+stockFerrouranium	
+gripFerrouranium	
+demoshapeFerrouranium	
+nuggetTcAlloy	
+billetTcAlloy	
+plateTcAlloy	
+wireFineTcAlloy	
+wireDenseTcAlloy	
+shellTcAlloy	
+ntmpipeTcAlloy	
+gunMechanismTcAlloy	
+stockTcAlloy	
+gripTcAlloy	
+demoshapeTcAlloy	
+nuggetCdAlloy	
+billetCdAlloy	
+plateCdAlloy	
+wireFineCdAlloy	
+wireDenseCdAlloy	
+shellCdAlloy	
+ntmpipeCdAlloy	
+gunMechanismCdAlloy	
+stockCdAlloy	
+gripCdAlloy	
+demoshapeCdAlloy	
+nuggetBismuthBronze	
+billetBismuthBronze	
+plateBismuthBronze	
+wireFineBismuthBronze	
+wireDenseBismuthBronze	
+shellBismuthBronze	
+ntmpipeBismuthBronze	
+blockBismuthBronze	
+barrelHeavyBismuthBronze	
+gunMechanismBismuthBronze	
+stockBismuthBronze	
+gripBismuthBronze	
+demoshapeBismuthBronze	
+nuggetArsenicBronze	
+billetArsenicBronze	
+plateArsenicBronze	
+wireFineArsenicBronze	
+wireDenseArsenicBronze	
+shellArsenicBronze	
+ntmpipeArsenicBronze	
+blockArsenicBronze	
+barrelHeavyArsenicBronze	
+gunMechanismArsenicBronze	
+stockArsenicBronze	
+gripArsenicBronze	
+demoshapeArsenicBronze	
+nuggetBSCCO	
+billetBSCCO	
+plateBSCCO	
+wireFineBSCCO	
+plateTripleBSCCO	
+shellBSCCO	
+ntmpipeBSCCO	
+blockBSCCO	
+barrelLightBSCCO	
+barrelHeavyBSCCO	
+receiverLightBSCCO	
+receiverHeavyBSCCO	
+gunMechanismBSCCO	
+stockBSCCO	
+gripBSCCO	
+demoshapeBSCCO	
+nuggetMagnetizedTungsten	
+billetMagnetizedTungsten	
+plateMagnetizedTungsten	
+plateTripleMagnetizedTungsten	
+shellMagnetizedTungsten	
+ntmpipeMagnetizedTungsten	
+barrelLightMagnetizedTungsten	
+barrelHeavyMagnetizedTungsten	
+receiverLightMagnetizedTungsten	
+receiverHeavyMagnetizedTungsten	
+gunMechanismMagnetizedTungsten	
+stockMagnetizedTungsten	
+gripMagnetizedTungsten	
+demoshapeMagnetizedTungsten	
+nuggetCMBSteel	
+billetCMBSteel	
+wireFineCMBSteel	
+wireDenseCMBSteel	
+shellCMBSteel	
+ntmpipeCMBSteel	
+barrelLightCMBSteel	
+barrelHeavyCMBSteel	
+receiverLightCMBSteel	
+receiverHeavyCMBSteel	
+gunMechanismCMBSteel	
+stockCMBSteel	
+gripCMBSteel	
+demoshapeCMBSteel	
+billetDineutronium	
+plateDineutronium	
+wireFineDineutronium	
+plateTripleDineutronium	
+shellDineutronium	
+ntmpipeDineutronium	
+barrelLightDineutronium	
+barrelHeavyDineutronium	
+receiverLightDineutronium	
+receiverHeavyDineutronium	
+gunMechanismDineutronium	
+stockDineutronium	
+gripDineutronium	
+demoshapeDineutronium	
+nuggetSlag	
+billetSlag	
+plateSlag	
+wireFineSlag	
+plateTripleSlag	
+wireDenseSlag	
+shellSlag	
+ntmpipeSlag	
+barrelLightSlag	
+barrelHeavySlag	
+receiverLightSlag	
+receiverHeavySlag	
+gunMechanismSlag	
+stockSlag	
+gripSlag	
+demoshapeSlag	
+nuggetWatzMud	
+billetWatzMud	
+plateWatzMud	
+wireFineWatzMud	
+plateTripleWatzMud	
+wireDenseWatzMud	
+shellWatzMud	
+ntmpipeWatzMud	
+blockWatzMud	
+barrelLightWatzMud	
+barrelHeavyWatzMud	
+receiverLightWatzMud	
+receiverHeavyWatzMud	
+gunMechanismWatzMud	
+stockWatzMud	
+gripWatzMud	
+demoshapeWatzMud	
+nuggetGunMetal	
+billetGunMetal	
+wireFineGunMetal	
+plateTripleGunMetal	
+wireDenseGunMetal	
+shellGunMetal	
+ntmpipeGunMetal	
+blockGunMetal	
+demoshapeGunMetal	
+nuggetWeaponSteel	
+billetWeaponSteel	
+wireFineWeaponSteel	
+wireDenseWeaponSteel	
+ntmpipeWeaponSteel	
+blockWeaponSteel	
+demoshapeWeaponSteel	
+nuggetSaturnite	
+billetSaturnite	
+wireFineSaturnite	
+wireDenseSaturnite	
+ntmpipeSaturnite	
+blockSaturnite	
+demoshapeSaturnite	
+nuggetDemoMat	
+billetDemoMat	
+ingotDemoMat	
+plateDemoMat	
+wireFineDemoMat	
+blockDemoMat	
+barrelLightDemoMat	
+barrelHeavyDemoMat	
+receiverLightDemoMat	
+receiverHeavyDemoMat	
+gunMechanismDemoMat	
+stockDemoMat	
+gripDemoMat	
+nuggetNaquadria	
+unknownStone	
+bedrockorefragmentStone	
+dustTinyStone	
+boltStone	
+gemStone	
+crystalStone	
+dustStone	
+plateSextupleStone	
+blockStone	
+unknownIron	
+dustTinyIron	
+boltIron	
+gemIron	
+crystalIron	
+unknownGold	
+dustTinyGold	
+boltGold	
+gemGold	
+crystalGold	
+plateSextupleGold	
+unknownRedstone	
+dustTinyRedstone	
+boltRedstone	
+gemRedstone	
+crystalRedstone	
+plateSextupleRedstone	
+unknownObsidian	
+bedrockorefragmentObsidian	
+dustTinyObsidian	
+boltObsidian	
+gemObsidian	
+crystalObsidian	
+plateSextupleObsidian	
+blockObsidian	
+unknownWroughtIron	
+bedrockorefragmentWroughtIron	
+dustTinyWroughtIron	
+boltWroughtIron	
+gemWroughtIron	
+crystalWroughtIron	
+dustWroughtIron	
+plateSextupleWroughtIron	
+unknownPigIron	
+bedrockorefragmentPigIron	
+dustTinyPigIron	
+boltPigIron	
+gemPigIron	
+crystalPigIron	
+dustPigIron	
+plateSextuplePigIron	
+unknownMeteoricIron	
+bedrockorefragmentMeteoricIron	
+dustTinyMeteoricIron	
+boltMeteoricIron	
+gemMeteoricIron	
+crystalMeteoricIron	
+dustMeteoricIron	
+plateSextupleMeteoricIron	
+unknownUranium	
+dustTinyUranium	
+boltUranium	
+gemUranium	
+crystalUranium	
+plateSextupleUranium	
+unknownUranium233	
+bedrockorefragmentUranium233	
+dustTinyUranium233	
+boltUranium233	
+gemUranium233	
+crystalUranium233	
+plateSextupleUranium233	
+unknownUranium235	
+bedrockorefragmentUranium235	
+dustTinyUranium235	
+boltUranium235	
+gemUranium235	
+crystalUranium235	
+plateSextupleUranium235	
+unknownUranium238	
+dustTinyUranium238	
+boltUranium238	
+plateSextupleUranium238	
+unknownThorium232	
+dustTinyThorium232	
+boltThorium232	
+gemThorium232	
+crystalThorium232	
+plateSextupleThorium232	
+unknownPlutonium	
+bedrockorefragmentPlutonium	
+dustTinyPlutonium	
+boltPlutonium	
+gemPlutonium	
+crystalPlutonium	
+plateSextuplePlutonium	
+unknownPlutoniumRG	
+bedrockorefragmentPlutoniumRG	
+dustTinyPlutoniumRG	
+boltPlutoniumRG	
+gemPlutoniumRG	
+crystalPlutoniumRG	
+plateSextuplePlutoniumRG	
+unknownPlutonium238	
+bedrockorefragmentPlutonium238	
+dustTinyPlutonium238	
+boltPlutonium238	
+gemPlutonium238	
+crystalPlutonium238	
+plateSextuplePlutonium238	
+unknownPlutonium239	
+bedrockorefragmentPlutonium239	
+dustTinyPlutonium239	
+boltPlutonium239	
+gemPlutonium239	
+crystalPlutonium239	
+plateSextuplePlutonium239	
+unknownPlutonium240	
+bedrockorefragmentPlutonium240	
+dustTinyPlutonium240	
+boltPlutonium240	
+gemPlutonium240	
+crystalPlutonium240	
+plateSextuplePlutonium240	
+unknownPlutonium241	
+bedrockorefragmentPlutonium241	
+dustTinyPlutonium241	
+boltPlutonium241	
+gemPlutonium241	
+crystalPlutonium241	
+plateSextuplePlutonium241	
+unknownAmericiumRG	
+bedrockorefragmentAmericiumRG	
+dustTinyAmericiumRG	
+boltAmericiumRG	
+gemAmericiumRG	
+crystalAmericiumRG	
+plateSextupleAmericiumRG	
+unknownAmericium241	
+bedrockorefragmentAmericium241	
+dustTinyAmericium241	
+boltAmericium241	
+gemAmericium241	
+crystalAmericium241	
+plateSextupleAmericium241	
+unknownAmericium242	
+bedrockorefragmentAmericium242	
+dustTinyAmericium242	
+boltAmericium242	
+gemAmericium242	
+crystalAmericium242	
+plateSextupleAmericium242	
+unknownNeptunium237	
+bedrockorefragmentNeptunium237	
+dustTinyNeptunium237	
+boltNeptunium237	
+gemNeptunium237	
+crystalNeptunium237	
+plateSextupleNeptunium237	
+unknownPolonium210	
+dustTinyPolonium210	
+boltPolonium210	
+gemPolonium210	
+crystalPolonium210	
+plateSextuplePolonium210	
+unknownTechnetium99	
+dustTinyTechnetium99	
+boltTechnetium99	
+plateSextupleTechnetium99	
+unknownRadium226	
+dustTinyRadium226	
+boltRadium226	
+gemRadium226	
+crystalRadium226	
+plateSextupleRadium226	
+unknownActinium227	
+bedrockorefragmentActinium227	
+boltActinium227	
+gemActinium227	
+crystalActinium227	
+plateSextupleActinium227	
+unknownCobalt60	
+bedrockorefragmentCobalt60	
+dustTinyCobalt60	
+boltCobalt60	
+gemCobalt60	
+crystalCobalt60	
+plateSextupleCobalt60	
+unknownGold198	
+bedrockorefragmentGold198	
+dustTinyGold198	
+boltGold198	
+gemGold198	
+crystalGold198	
+plateSextupleGold198	
+unknownLead209	
+bedrockorefragmentLead209	
+dustTinyLead209	
+boltLead209	
+gemLead209	
+crystalLead209	
+plateSextupleLead209	
+unknownSchrabidium	
+bedrockorefragmentSchrabidium	
+dustTinySchrabidium	
+boltSchrabidium	
+gemSchrabidium	
+crystalSchrabidium	
+plateSextupleSchrabidium	
+unknownSolinium	
+bedrockorefragmentSolinium	
+dustTinySolinium	
+boltSolinium	
+gemSolinium	
+crystalSolinium	
+plateSextupleSolinium	
+unknownSchrabidate	
+bedrockorefragmentSchrabidate	
+dustTinySchrabidate	
+boltSchrabidate	
+gemSchrabidate	
+crystalSchrabidate	
+plateSextupleSchrabidate	
+unknownSchraranium	
+bedrockorefragmentSchraranium	
+dustTinySchraranium	
+boltSchraranium	
+gemSchraranium	
+crystalSchraranium	
+plateSextupleSchraranium	
+unknownGhiorsium336	
+bedrockorefragmentGhiorsium336	
+dustTinyGhiorsium336	
+boltGhiorsium336	
+gemGhiorsium336	
+crystalGhiorsium336	
+plateSextupleGhiorsium336	
+unknownTitanium	
+dustTinyTitanium	
+boltTitanium	
+gemTitanium	
+crystalTitanium	
+unknownCopper	
+dustTinyCopper	
+boltCopper	
+gemCopper	
+crystalCopper	
+unknownTungsten	
+dustTinyTungsten	
+gemTungsten	
+crystalTungsten	
+unknownAluminum	
+dustTinyAluminum	
+boltAluminum	
+gemAluminum	
+crystalAluminum	
+unknownLead	
+dustTinyLead	
+gemLead	
+crystalLead	
+plateSextupleLead	
+unknownBismuth	
+dustTinyBismuth	
+boltBismuth	
+gemBismuth	
+crystalBismuth	
+plateSextupleBismuth	
+unknownArsenic	
+bedrockorefragmentArsenic	
+dustTinyArsenic	
+boltArsenic	
+gemArsenic	
+crystalArsenic	
+plateSextupleArsenic	
+unknownTantalum	
+dustTinyTantalum	
+boltTantalum	
+crystalTantalum	
+plateSextupleTantalum	
+unknownNeodymium	
+boltNeodymium	
+gemNeodymium	
+crystalNeodymium	
+plateSextupleNeodymium	
+unknownNiobium	
+boltNiobium	
+gemNiobium	
+crystalNiobium	
+plateSextupleNiobium	
+unknownBeryllium	
+dustTinyBeryllium	
+boltBeryllium	
+gemBeryllium	
+crystalBeryllium	
+plateSextupleBeryllium	
+unknownEmerald	
+nuggetEmerald	
+dustTinyEmerald	
+wireFineEmerald	
+boltEmerald	
+billetEmerald	
+crystalEmerald	
+wireDenseEmerald	
+plateEmerald	
+plateTripleEmerald	
+plateSextupleEmerald	
+shellEmerald	
+ntmpipeEmerald	
+barrelLightEmerald	
+barrelHeavyEmerald	
+receiverLightEmerald	
+receiverHeavyEmerald	
+gunMechanismEmerald	
+stockEmerald	
+gripEmerald	
+demoshapeEmerald	
+unknownCobalt	
+boltCobalt	
+gemCobalt	
+crystalCobalt	
+plateSextupleCobalt	
+unknownBoron	
+boltBoron	
+gemBoron	
+crystalBoron	
+plateSextupleBoron	
+unknownBorax	
+dustTinyBorax	
+boltBorax	
+gemBorax	
+crystalBorax	
+plateSextupleBorax	
+unknownLanthanum	
+boltLanthanum	
+gemLanthanum	
+crystalLanthanum	
+plateSextupleLanthanum	
+unknownZirconium	
+dustTinyZirconium	
+boltZirconium	
+gemZirconium	
+crystalZirconium	
+unknownSodium	
+dustTinySodium	
+boltSodium	
+gemSodium	
+crystalSodium	
+plateSextupleSodium	
+unknownStrontium	
+dustTinyStrontium	
+boltStrontium	
+gemStrontium	
+crystalStrontium	
+plateSextupleStrontium	
+unknownCalcium	
+bedrockorefragmentCalcium	
+dustTinyCalcium	
+boltCalcium	
+gemCalcium	
+crystalCalcium	
+plateSextupleCalcium	
+unknownLithium	
+boltLithium	
+gemLithium	
+crystalLithium	
+plateSextupleLithium	
+unknownCadmium	
+bedrockorefragmentCadmium	
+dustTinyCadmium	
+boltCadmium	
+gemCadmium	
+crystalCadmium	
+plateSextupleCadmium	
+unknownSilicon	
+dustTinySilicon	
+boltSilicon	
+plateSextupleSilicon	
+unknownAsbestos	
+dustTinyAsbestos	
+boltAsbestos	
+gemAsbestos	
+crystalAsbestos	
+plateSextupleAsbestos	
+unknownOsmiridium	
+bedrockorefragmentOsmiridium	
+dustTinyOsmiridium	
+boltOsmiridium	
+gemOsmiridium	
+crystalOsmiridium	
+unknownSteel	
+bedrockorefragmentSteel	
+gemSteel	
+crystalSteel	
+unknownMingrade	
+bedrockorefragmentMingrade	
+dustTinyMingrade	
+boltMingrade	
+gemMingrade	
+crystalMingrade	
+plateSextupleMingrade	
+unknownDuraSteel	
+bedrockorefragmentDuraSteel	
+dustTinyDuraSteel	
+gemDuraSteel	
+crystalDuraSteel	
+plateSextupleDuraSteel	
+unknownWorkersAlloy	
+bedrockorefragmentWorkersAlloy	
+dustTinyWorkersAlloy	
+boltWorkersAlloy	
+gemWorkersAlloy	
+crystalWorkersAlloy	
+plateSextupleWorkersAlloy	
+unknownStarmetal	
+bedrockorefragmentStarmetal	
+dustTinyStarmetal	
+boltStarmetal	
+gemStarmetal	
+crystalStarmetal	
+plateSextupleStarmetal	
+unknownFerrouranium	
+bedrockorefragmentFerrouranium	
+dustTinyFerrouranium	
+boltFerrouranium	
+gemFerrouranium	
+crystalFerrouranium	
+plateSextupleFerrouranium	
+unknownTcAlloy	
+bedrockorefragmentTcAlloy	
+dustTinyTcAlloy	
+boltTcAlloy	
+gemTcAlloy	
+crystalTcAlloy	
+unknownCdAlloy	
+bedrockorefragmentCdAlloy	
+dustTinyCdAlloy	
+boltCdAlloy	
+gemCdAlloy	
+crystalCdAlloy	
+unknownBismuthBronze	
+bedrockorefragmentBismuthBronze	
+dustTinyBismuthBronze	
+boltBismuthBronze	
+gemBismuthBronze	
+crystalBismuthBronze	
+plateSextupleBismuthBronze	
+unknownArsenicBronze	
+bedrockorefragmentArsenicBronze	
+dustTinyArsenicBronze	
+boltArsenicBronze	
+gemArsenicBronze	
+crystalArsenicBronze	
+plateSextupleArsenicBronze	
+unknownBSCCO	
+bedrockorefragmentBSCCO	
+dustTinyBSCCO	
+boltBSCCO	
+gemBSCCO	
+crystalBSCCO	
+plateSextupleBSCCO	
+unknownMagnetizedTungsten	
+bedrockorefragmentMagnetizedTungsten	
+dustTinyMagnetizedTungsten	
+boltMagnetizedTungsten	
+gemMagnetizedTungsten	
+crystalMagnetizedTungsten	
+plateSextupleMagnetizedTungsten	
+unknownCMBSteel	
+bedrockorefragmentCMBSteel	
+dustTinyCMBSteel	
+boltCMBSteel	
+gemCMBSteel	
+crystalCMBSteel	
+unknownDineutronium	
+bedrockorefragmentDineutronium	
+dustTinyDineutronium	
+boltDineutronium	
+gemDineutronium	
+crystalDineutronium	
+plateSextupleDineutronium	
+unknownSlag	
+bedrockorefragmentSlag	
+dustTinySlag	
+boltSlag	
+gemSlag	
+crystalSlag	
+plateSextupleSlag	
+unknownWatzMud	
+bedrockorefragmentWatzMud	
+dustTinyWatzMud	
+boltWatzMud	
+gemWatzMud	
+crystalWatzMud	
+plateSextupleWatzMud	
+unknownGunMetal	
+bedrockorefragmentGunMetal	
+dustTinyGunMetal	
+boltGunMetal	
+gemGunMetal	
+crystalGunMetal	
+plateSextupleGunMetal	
+unknownWeaponSteel	
+bedrockorefragmentWeaponSteel	
+dustTinyWeaponSteel	
+boltWeaponSteel	
+gemWeaponSteel	
+crystalWeaponSteel	
+plateSextupleWeaponSteel	
+unknownSaturnite	
+bedrockorefragmentSaturnite	
+dustTinySaturnite	
+boltSaturnite	
+gemSaturnite	
+crystalSaturnite	
+plateSextupleSaturnite	
+unknownDemoMat	
+bedrockorefragmentDemoMat	
+dustTinyDemoMat	
+boltDemoMat	
+gemDemoMat	
+crystalDemoMat	
+dustDemoMat	
+woodRubber	
+crystalChargedCertusQuartz	appliedenergistics2:item.ItemMultiMaterial:1,
