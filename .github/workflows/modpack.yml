@@ -21,6 +21,7 @@ on:
       - "pack/**"
       - "tools/**"
       - "server/**"
+      - "fixes/**"
       - ".github/workflows/modpack.yml"
   schedule:
     - cron: "0 4 * * 1"
