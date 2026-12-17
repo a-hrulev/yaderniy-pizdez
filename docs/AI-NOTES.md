@@ -79,4 +79,7 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Index refresh: `python3 -c "import sys; sys.path.insert(0,'tools'); import pack; s,_=pack.load_entries(); pack.refresh_index(s)"`.
 - Recipe-list reflection: match the output item before calling `getItemDamage()` — some recipes have null-item
   outputs and it throws. Push paths that trigger CI: mods.toml, pack/, tools/, server/, fixes/, the workflow.
+- FML 1.7.10 "missing blocks/items" prompt only matches exactly `/fml confirm`; MineStrator's console drops the `/`.
+  The launcher rewrites `fml confirm/cancel` and forwards `-D` flags given to server.jar (JVM flags or after `-jar`).
+  Launcher changes reach the server only after a merge to main (release.yml) and re-uploading `server.jar`.
 - Temporary probes: add a TEMP step that commits CI output, read it, then remove the step and the files.
