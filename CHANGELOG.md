@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — `/warmup`: day count and warm-up length (server)
+
+- New server command `/warmup` (in `yp-fixes.jar`): shows the world day, when hardcore mobs start and the current mode.
+  Ops / console: `/warmup add|remove|set <days>` changes this world's warm-up (stored in `world/yp-warmup.properties`,
+  `extraDays=`; also editable by hand). The launcher adds it to `hardcoreDay` on the next start. CI tests both.
+  / Новая команда `/warmup`: день мира, начало хардкора; операторы добавляют/убирают дни разминки.
+
 ## 2026-12-17 — server "missing blocks/items" prompt
 
 - **Fixed** (`server.jar`): FML only accepts `/fml confirm` with the slash, and the panel console drops it, so the

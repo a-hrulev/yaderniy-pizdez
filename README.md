@@ -52,6 +52,11 @@ Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md
     counts) — after day 31 simply restart the server once; its console says `Mobs: HARDCORE`. Force a mode:
     `mobMode=easy` / `mobMode=hard` in `launcher.properties`, change the day with `hardcoreDay=31`. **Singleplayer** always
     uses the warm-up settings.
+  - **Day count / longer or shorter warm-up (server):** `/warmup` shows the world day, when hardcore starts and the mode
+    now (anyone can use it). Ops / the console: `/warmup add 15`, `/warmup remove 5`, `/warmup set 0` (extra warm-up days
+    for this world; negative = shorter). Stored in `world/yp-warmup.properties` (`extraDays=15`, editable while the server
+    is stopped); a new world starts from 31 again. Applies on the next server restart. Don't use `/time set` — it resets
+    the day counter (`/time add` is fine, it moves it forward).
 - **Skeletons shoot again:** Epic Siege Mod left naturally spawned skeletons with a melee AI next to the bow, so they
   mostly walked up and punched. The pack's own small mod (`mods/yp-fixes.jar`, source in [`fixes/`](fixes)) removes it.
 - **Steel tools / armor are HBM's:** Railcraft's (same recipes, they won for the sword, shovel, axe and hoe) are off

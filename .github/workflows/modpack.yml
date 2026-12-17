@@ -229,6 +229,13 @@ jobs:
             echo 'say YP chat ok' > console; sleep 5
             tail -n +$((m+1)) server.log | grep -c 'Hidden host ad' | grep -qx 2 && tail -n +$((m+1)) server.log | grep -q '\[Server\] YP chat ok' \
               && ! tail -n +$((m+1)) server.log | grep -q '\[Server\] YP ad test' || { echo "::error::host ad filter"; tail -n +$((m+1)) server.log; exit 1; }
+            # /warmup (yp-fixes): shows the world day; console/ops change this world's extra warm-up days (world/yp-warmup.properties)
+            m=$(wc -l < server.log)
+            echo 'warmup add 15' > console; sleep 2; echo 'warmup remove 5' > console; sleep 2; echo 'warmup' > console; sleep 4
+            tail -n +$((m+1)) server.log | grep -q 'World day 1\. Warm-up: 46 days (31 + 15), hardcore mobs from day 47 (in 46 days)\. Mobs now: warm-up\.' \
+              && tail -n +$((m+1)) server.log | grep -q 'World day 1\. Warm-up: 41 days (31 + 10), hardcore mobs from day 42 (in 41 days)\.' \
+              && grep -qx 'extraDays=10' world/yp-warmup.properties \
+              || { echo "::error::/warmup command (fixes/WarmupCommand.java)"; tail -n +$((m+1)) server.log | tail -n 20; cat world/yp-warmup.properties; exit 1; }
             # skeletons (natural-spawn order, Epic Siege Mod AI): exactly one attack AI, the bow (fixes/ -> yp-fixes.jar)
             grep -q 'YPTEST recipes dumped' server.log || { echo "::error::CI test mod did not run"; grep -A15 'YPTEST failed' server.log; exit 1; }
             [ "$(grep -c 'YPTEST skeleton .*: melee=0 bow=1 ' server.log)" = 5 ] || { echo "::error::skeletons still have a melee AI next to the bow"; grep 'YPTEST skeleton' server.log; exit 1; }
@@ -252,6 +259,12 @@ jobs:
               ! grep -qF "$w" logs/fml-server-latest.log || { echo "::error::log still shows: $w"; grep -F "$w" logs/fml-server-latest.log | head -3; exit 1; }
             done
             grep -q 'ae2fc' logs/fml-server-latest.log || { echo "::error::AE2FluidCraft-Rework did not load"; exit 1; }
+            # the launcher adds the world's /warmup extra days to hardcoreDay (hardcoreDay=0 + 10 -> still warm-up on day 1)
+            printf 'hardcoreDay=0\n' >> launcher.properties
+            "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare0.log
+            grep -q 'Mobs: easy warm-up, world day 1 of 10 (0 + 10 days, /warmup); hardcore from day 11' prepare0.log \
+              || { echo "::error::launcher ignored world/yp-warmup.properties"; cat prepare0.log; exit 1; }
+            rm world/yp-warmup.properties
             # mobs: from day 32 the launcher copies hardcore/ over config/ (simulated with hardcoreDay=0 on this day-1 world)
             printf 'hardcoreDay=0\n' >> launcher.properties
             "$JAVA_HOME_25_X64/bin/java" -jar server.jar --prepare | tee prepare.log

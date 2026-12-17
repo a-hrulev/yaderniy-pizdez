@@ -22,6 +22,7 @@ import java.util.zip.ZipInputStream;
  *      Chunk Pregenerator reports "All Tasks Completed", later starts type "pregen continue".
  * Optional overrides in launcher.properties next to it:  packUrl=  memory=5G  jvmArgs=-Dfml.queryResult=confirm
  *   mobMode=auto|easy|hard  hardcoreDay=31  autoPregen=<commands separated by ;>  (autoPregen= empty: off)
+ *   (per world: <world>/yp-warmup.properties extraDays=N adds N warm-up days; in game: /warmup [add|remove|set N])
  *   hostAdFilter=<words separated by ,>  (chat commands from the panel console mentioning them are dropped; empty: off)
  * Source of truth: server/launcher/Launcher.java (built by the release workflow, Java 8 bytecode).
  */
@@ -139,7 +140,10 @@ public final class Launcher {
      */
     private static void mobMode() throws IOException {
         String mode = props.getProperty("mobMode", "auto").trim().toLowerCase(Locale.ROOT);
-        int hardDay = Integer.parseInt(props.getProperty("hardcoreDay", "31").trim());
+        int baseDay = Integer.parseInt(props.getProperty("hardcoreDay", "31").trim());
+        int extra = warmupExtraDays(new File(levelName()));
+        int hardDay = Math.max(0, baseDay + extra);
+        String extraNote = extra == 0 ? "" : " (" + baseDay + (extra > 0 ? " + " : " - ") + Math.abs(extra) + " days, /warmup)";
         long day = worldDay(new File(levelName(), "level.dat"));
         boolean hard = mode.equals("hard") || (!mode.equals("easy") && day >= hardDay);
         File src = new File("hardcore");
@@ -168,12 +172,30 @@ public final class Launcher {
                             + " / не удалось вернуть конфиги разминки, пока хардкор");
                 }
             }
-            say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + "; hardcore from day "
+            say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + extraNote + "; hardcore from day "
                     + (hardDay + 1) + " (applied on a server start)"
                     + " / Мобы: лёгкая разминка, день " + (day < 0 ? 1 : day + 1) + " из " + hardDay
                     + "; хардкор с " + (hardDay + 1) + "-го дня (включается при запуске сервера)");
         }
     }
+
+    /**
+     * Extra warm-up days of one world: extraDays= in <world>/yp-warmup.properties (written by the pack's /warmup command,
+     * can be edited by hand; negative = shorter). Lives in the world folder, so a new world starts at hardcoreDay again.
+     */
+    public static int warmupExtraDays(File worldDir) {
+        File f = new File(worldDir, WARMUP_FILE);
+        if (!f.isFile()) return 0;
+        try {
+            String v = load(new FileInputStream(f)).getProperty("extraDays", "0").trim();
+            return v.isEmpty() ? 0 : Integer.parseInt(v);
+        } catch (Exception e) {
+            say("WARNING: " + f + " unreadable (" + e + "), no extra warm-up days / файл не читается");
+            return 0;
+        }
+    }
+
+    static final String WARMUP_FILE = "yp-warmup.properties";
 
     /** Day counter of a world (level.dat "DayTime" / 24000, sleeping included), -1 without a world. */
     static long worldDay(File levelDat) {

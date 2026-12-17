@@ -1,8 +1,11 @@
 package yp.fixes;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -35,6 +38,8 @@ import java.util.Map;
  *   - Railcraft golden ticket: paper + gold nugget = HBM's Tem flakes (the flakes won). Now paper + 2 gold nuggets.
  *   - Railcraft copper/lead/steel stairs and slabs needed Railcraft's own metal blocks, which can't be crafted (HBM's
  *     block of copper/lead/steel wins "9 ingots"). They now take any blockCopper/blockLead/blockSteel (HBM's too).
+ *
+ * /warmup (dedicated server): shows the world day and when hardcore mobs start; ops add/remove warm-up days.
  */
 @Mod(modid = "ypfixes", name = "Yaderniy Pizdez fixes", version = "1.0", acceptableRemoteVersions = "*")
 public class YPFixes {
@@ -63,6 +68,17 @@ public class YPFixes {
             MinecraftForge.EVENT_BUS.register(this);
         } catch (Exception ex) {
             System.out.println("[ypfixes] skeleton fix disabled: " + ex);
+        }
+    }
+
+    /** /warmup (see WarmupCommand): dedicated server only, the warm-up/hardcore switch is the server launcher's. */
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent e) {
+        if (FMLCommonHandler.instance().getSide() != Side.SERVER) return;
+        try {
+            WarmupCommand.register(e);
+        } catch (Exception ex) {
+            System.out.println("[ypfixes] /warmup not registered: " + ex);
         }
     }
 
