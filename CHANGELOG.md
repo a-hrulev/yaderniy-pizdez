@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — server "missing blocks/items" prompt
+
+- **Fixed** (`server.jar`): FML only accepts `/fml confirm` with the slash, and the panel console drops it, so the
+  server waited forever. The launcher now turns `fml confirm` / `fml cancel` into the right command, and passes
+  `-Dfml.queryResult=...` from the panel's JVM flags on to Forge. Re-upload `server.jar` from the release.
+  / Запрос «missing blocks/items» на сервере: теперь работает `fml confirm` из консоли панели; загрузите новый `server.jar`.
+
 ## 2026-12-17 — update (pack 1.1.4)
 
 - GTNHLib: `gtnhlib-0.12.18.jar` → `gtnhlib-0.12.19.jar`

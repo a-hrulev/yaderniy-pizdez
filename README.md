@@ -102,7 +102,7 @@ it from your game's `config/hbm.cfg` into the same category of this file. Client
 | Chunks update late after explosions | *Video Settings → Performance → Always Defer Chunk Updates → off* (costs FPS). |
 | Messed up a setting | Close the game, delete that file in the instance's `.minecraft/config/` (or `options.txt`). It comes back with defaults; pack configs come back from the pack on the next launch. |
 | Mod settings I changed got reset | That file is a pack rule (table above) and the pack updated it. Change it in the repo. |
-| "Missing blocks/items" prompt on world load | The pack removed a mod or items (e.g. Railcraft's steel tools). Back up the world, then confirm. Server: start once with `JAVA_ARGS=-Dfml.queryResult=confirm`. |
+| "Missing blocks/items" prompt on world load | The pack removed a mod or items (e.g. Railcraft's steel tools). Back up the world, then confirm. Server (`server.jar`): type `fml confirm` in the console (with or without `/`), or put `jvmArgs=-Dfml.queryResult=confirm` in `launcher.properties` for one start (the panel's JVM flags work too). `start.sh`: `JAVA_ARGS=-Dfml.queryResult=confirm`. |
 | Crash | Send `crash-reports/…txt` and `logs/fml-client-latest.log` via [mclo.gs](https://mclo.gs). |
 
 ## Server on a hosting panel (Acore Hosting and other Pterodactyl-style panels) — once
