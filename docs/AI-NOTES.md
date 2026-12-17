@@ -44,7 +44,7 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Server: `allow-flight=true`, `difficulty=hard`, `max-players=2`, `online-mode=false`, `view-distance=24`,
   motd "Ядерный Пиздец, или история о том как мы обдолбались Ураном-235", whitelist the two players, seed
   `4826673760895057785` for new worlds (a custom seed must survive). Never auto-accept the EULA.
-  Backups (ServerUtilities): every 2 h, keep 6, max 3 GB; its `/pregen` off (Chunk Pregenerator's wins).
+  Backups (ServerUtilities): every 15 min, keep 3, no size limit (owner's choice 2026-12); its `/pregen` off (Chunk Pregenerator's wins).
 - Mobs (hard): no x-ray beyond 16, no charged creepers, napalm kept, spotting ranges unchanged, no extra spawns,
   villager targeting kept, ESM pathing cap unlimited, concrete holds, bare-handed zombies dig below cobblestone.
   Rejected: x-ray 64, charged creepers, higher ZA ranges, extra hard-phase spawns, ignoring villagers.

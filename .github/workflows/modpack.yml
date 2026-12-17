@@ -292,7 +292,7 @@ jobs:
             grep -q 'B:raiseMaxRenderDistance=true' config/archaicfix.cfg || { echo "::error::archaicfix raiseMaxRenderDistance not set"; exit 1; }
             # ServerUtilities' /pregen must stay off, else it hides Chunk Pregenerator's /pregen
             grep -q 'B:pregen=false' serverutilities/serverutilities.cfg || { echo "::error::serverutilities.cfg: pregen not false"; cat serverutilities/serverutilities.cfg; exit 1; }
-            grep -q 'S:backup_timer=2h' serverutilities/serverutilities.cfg && grep -q 'I:backups_to_keep=6' serverutilities/serverutilities.cfg && grep -q 'I:max_folder_size=3' serverutilities/serverutilities.cfg \
+            grep -q 'S:backup_timer=15m' serverutilities/serverutilities.cfg && grep -q 'I:backups_to_keep=3' serverutilities/serverutilities.cfg && grep -q 'I:max_folder_size=0' serverutilities/serverutilities.cfg \
               || { echo "::error::serverutilities.cfg: backup settings not applied"; grep -A30 '^backups' serverutilities/serverutilities.cfg; exit 1; }
           else
             kill $PID 2>/dev/null || true

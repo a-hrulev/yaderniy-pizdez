@@ -145,7 +145,7 @@ pack, then starts the real server (lwjgl3ify, `@java9args.txt`). The panel conso
   `hostAdFilter=word1,word2`.
 - **Already started once?** The settings above (not the whitelist) are only applied to a new world: Stop, delete the `world` folder, start. Singleplayer *Create New World* also starts on RTG.
 - **Updates:** a restart is enough — the server syncs with the pack on every start.
-- **Backups:** ServerUtilities makes one every **2 h** while someone plays (`backups/`, 6 kept, never more than 3 GB;
+- **Backups:** ServerUtilities makes one every **15 min** while someone plays (`backups/`, newest 3 kept, no size limit;
   `/backup start` = now). Before big changes also use the panel's *Backups* tab (that copy is off the server's disk).
 - **Problems:** `needs Java 21 or 25` → step 3. Console shows Paper/Vanilla instead of Forge → the panel replaced
   `server.jar` on start: rename ours to `yp.jar`, put `yp.jar` into *Server Jar File*, or ask the host for a plain "Forge"

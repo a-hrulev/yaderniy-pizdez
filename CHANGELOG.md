@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 — server backups every 15 minutes
+
+- ServerUtilities: a backup every **15 min** while someone plays, the newest **3** kept, no folder size limit (was every
+  2 h, 6 kept, max 3 GB). / Бэкапы каждые 15 минут, хранятся 3 последних, без лимита размера.
+
 ## 2026-12-17 — `/warmup`: day count and warm-up length (server)
 
 - New server command `/warmup` (in `yp-fixes.jar`): shows the world day, when hardcore mobs start and the current mode.
