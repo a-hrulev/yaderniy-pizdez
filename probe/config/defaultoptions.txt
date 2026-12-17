@@ -1,1 +1,0 @@
-resourcePacks:["Modernity-f1-3.10.2.zip"]

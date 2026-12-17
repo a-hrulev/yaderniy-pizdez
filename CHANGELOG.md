@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-16 — `update-now`, config review
+
+- **Workflow:** new *Run workflow → `update-now`*: updates the mods and commits straight to main (version bump +
+  changelog as usual), skipping the boot test and the test → promote step. Downloads are still verified.
+  / Новая команда `update-now`: обновить моды сразу в main, без теста и promote.
+- **Config review** of every mod config (your Prism instance's `config` folder vs. what the server generates; recipe,
+  ore-dictionary, potion/enchantment/biome/dimension ID and log checks): no ID clashes, no broken settings. One more
+  Railcraft-vs-HBM recipe problem found and fixed: Railcraft's copper/lead/steel stairs and slabs needed Railcraft's
+  metal blocks, which can't be crafted ("9 ingots" makes HBM's block). `yp-fixes.jar` now lets them use any copper /
+  lead / steel block; CI checks it. / Ступени и плиты Railcraft из меди/свинца/стали снова крафтятся.
+- New `docs/config-questionnaire.md` (EN/RU): options you might want to change. / Опросник по настройкам.
+
 ## 2026-12-16 — update (pack 1.1.3)
 
 - Angelica: `angelica-2.2.54.jar` → `angelica-2.2.55.jar`
