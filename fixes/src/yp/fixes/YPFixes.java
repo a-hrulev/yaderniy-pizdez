@@ -71,7 +71,7 @@ public class YPFixes {
         try {
             metalStairsAndSlabs();
         } catch (Exception ex) {
-            System.out.println("[ypfixes] Railcraft metal stairs/slabs left alone: " + ex);
+            System.out.println("[ypfixes] Railcraft metal stairs/slabs left alone: " + (ex.getCause() != null ? ex.getCause() : ex));
         }
         try {
             Class<?> gr = Class.forName("cpw.mods.fml.common.registry.GameRegistry");
@@ -139,8 +139,9 @@ public class YPFixes {
             Object out = output.invoke(r);
             if (out == null) continue;
             Object item = getItem.invoke(out);
+            if (item != stair && item != slab) continue;     // first: getItemDamage() throws on null-item outputs
             String ore = METAL_BLOCKS.get(meta.invoke(out));
-            if ((item != stair && item != slab) || ore == null) continue;
+            if (ore == null) continue;
             it.remove();
             add.add(item == stair ? new Object[]{copy.invoke(out), "X  ", "XX ", "XXX", 'X', ore}
                                   : new Object[]{copy.invoke(out), "XXX", 'X', ore});
