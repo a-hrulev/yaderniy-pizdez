@@ -53,6 +53,35 @@ final class WarmupCommand implements InvocationHandler {
         if (n.equals("equals")) return self == a[0];
         if (n.equals("hashCode")) return System.identityHashCode(self);
         if (n.equals("toString")) return "YP /warmup";
+        // ServerUtilities' permission check (mixin default method on ICommand): anyone may run /warmup; changing it is
+        // checked in run() (op level 2)
+        if (n.equals("serverutilities$hasPermission")) return true;
+        // other default methods other mods add to ICommand via mixins (ServerUtilities: permission node, mod name, ...):
+        // run their real implementation (InvocationHandler.invokeDefault, Java 16+; this pack runs Java 21/25)
+        if (m.isDefault()) {
+            try {
+                return InvocationHandler.class.getMethod("invokeDefault", Object.class, Method.class, Object[].class)
+                        .invoke(null, self, m, a);
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                Throwable c = e.getCause();
+                if (!(c instanceof IllegalAccessException) && !(c instanceof IllegalArgumentException)) throw c;
+            } catch (ReflectiveOperationException e) {
+                // older Java (no invokeDefault): fall through to a neutral answer
+            }
+        }
+        return neutral(m.getReturnType());
+    }
+
+    /** "Nothing" of the given return type (a Proxy method returning null for a primitive throws an NPE). */
+    private static Object neutral(Class<?> t) {
+        if (t == boolean.class) return false;
+        if (t == int.class) return 0;
+        if (t == long.class) return 0L;
+        if (t == short.class) return (short) 0;
+        if (t == byte.class) return (byte) 0;
+        if (t == char.class) return (char) 0;
+        if (t == float.class) return 0f;
+        if (t == double.class) return 0d;
         return null;
     }
 
@@ -70,7 +99,7 @@ final class WarmupCommand implements InvocationHandler {
                 return;
             }
             if (!(Boolean) sender.getClass().getMethod("func_70003_b", int.class, String.class).invoke(sender, 2, NAME)) {
-                tell(sender, "Only ops can change the warm-up. / Менять разминку могут только операторы.");
+                tell(sender, "Only ops can change the warm-up.");
                 return;
             }
             int v;
@@ -82,6 +111,7 @@ final class WarmupCommand implements InvocationHandler {
             extra = next;
         }
 
+        System.out.println("[ypfixes] /warmup by " + sender.getClass().getMethod("func_70005_c_").invoke(sender));
         long day = dayIndex();
         int hardDay = Math.max(0, base + extra);  // hardcore once day index >= hardDay, i.e. from day hardDay + 1
         boolean hardNow = "hard".equals(firstLine(new File("yp-mobmode.txt")));
@@ -92,15 +122,10 @@ final class WarmupCommand implements InvocationHandler {
         tell(sender, "World day " + (day + 1) + ". Warm-up: " + hardDay + " days" + extraTxt + ", hardcore mobs from day "
                 + (hardDay + 1) + (hardNext ? "" : " (in " + (hardDay - day) + " days)") + ". Mobs now: "
                 + (hardNow ? "HARDCORE" : "warm-up") + ".");
-        tell(sender, "День мира " + (day + 1) + ". Разминка: " + hardDay + " дн." + extraTxt + ", хардкор с "
-                + (hardDay + 1) + "-го дня" + (hardNext ? "" : " (через " + (hardDay - day) + " дн.)") + ". Сейчас: "
-                + (hardNow ? "ХАРДКОР" : "разминка") + ".");
         if (!forced.equals("auto") && !forced.isEmpty()) {
-            tell(sender, "launcher.properties has mobMode=" + forced + " - that wins over the day count. / mobMode=" + forced
-                    + " в launcher.properties важнее счётчика дней.");
+            tell(sender, "launcher.properties has mobMode=" + forced + " - that wins over the day count.");
         } else if (hardNow != hardNext) {
-            tell(sender, "Switches to " + (hardNext ? "HARDCORE" : "warm-up") + " on the next server restart."
-                    + " / Переключится на " + (hardNext ? "хардкор" : "разминку") + " при следующем перезапуске сервера.");
+            tell(sender, "Switches to " + (hardNext ? "HARDCORE" : "warm-up") + " on the next server restart.");
         }
     }
 
@@ -127,7 +152,6 @@ final class WarmupCommand implements InvocationHandler {
             w.write("# Yaderniy Pizdez: extra warm-up days for THIS world (negative = shorter). Hardcore mobs start once the\n"
                     + "# world day passes hardcoreDay (launcher.properties, default 31) + extraDays. Applied on a server start.\n"
                     + "# Change in game with /warmup add|remove|set <days>, or edit this line while the server is stopped.\n"
-                    + "# Дополнительные дни разминки для ЭТОГО мира (минус = короче). /warmup add|remove|set <дни>.\n"
                     + "extraDays=" + extraDays + "\n");
         } finally { w.close(); }
     }

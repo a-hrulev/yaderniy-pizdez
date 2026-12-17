@@ -193,7 +193,7 @@ echo eula=true > eula.txt
 - **Пауза:** `frozen = true` в `[settings]` файла `mods.toml`. **Что-то сломалось:** закрепите версию мода
   (`version = "…"`) в `mods.toml`.
 - **Сначала проверить самому:** *Actions → Modpack → Run workflow → `update`* (target = test) → поиграйте в **тестовой
-  сборке** (`YaderniyPizdez-Test-Prism.zip`, чек-лист [TESTING.md](TESTING.md#русский)) → *Run workflow → `promote`*.
+  сборке** (`YaderniyPizdez-Test-Prism.zip`, чек-лист [TESTING.md](TESTING.md), на английском) → *Run workflow → `promote`*.
 - **Обновить сразу, без проверки:** *Run workflow → `update-now`* — обновляет моды и сразу коммитит в main: без
   тестового запуска сервера, без ветки test и без `promote` (остаётся только ~1-минутная проверка, что все файлы
   скачиваются с верным хешем — иначе сборка не установится). Поле `mods` — только эти id. Несколько минут вместо ~15.

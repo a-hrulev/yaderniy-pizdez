@@ -236,6 +236,10 @@ jobs:
               && tail -n +$((m+1)) server.log | grep -q 'World day 1\. Warm-up: 41 days (31 + 10), hardcore mobs from day 42 (in 41 days)\.' \
               && grep -qx 'extraDays=10' world/yp-warmup.properties \
               || { echo "::error::/warmup command (fixes/WarmupCommand.java)"; tail -n +$((m+1)) server.log | tail -n 20; cat world/yp-warmup.properties; exit 1; }
+            # ... and run by a player (fake player, through ServerUtilities' command permission mixin): no exception
+            grep -q 'YPTEST warmup as player: rc=1 ' server.log && grep -q '\[ypfixes\] /warmup by \[Minecraft\]' server.log \
+              && ! grep -q "Couldn't process command: 'warmup'" server.log \
+              || { echo "::error::/warmup as a player"; grep -a -A12 "YPTEST warmup\|Couldn't process command" server.log | head -40; exit 1; }
             # skeletons (natural-spawn order, Epic Siege Mod AI): exactly one attack AI, the bow (fixes/ -> yp-fixes.jar)
             grep -q 'YPTEST recipes dumped' server.log || { echo "::error::CI test mod did not run"; grep -A15 'YPTEST failed' server.log; exit 1; }
             [ "$(grep -c 'YPTEST skeleton .*: melee=0 bow=1 ' server.log)" = 5 ] || { echo "::error::skeletons still have a melee AI next to the bow"; grep 'YPTEST skeleton' server.log; exit 1; }

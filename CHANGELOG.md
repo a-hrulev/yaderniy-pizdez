@@ -1,23 +1,29 @@
 # Changelog
 
+## 2026-12-18 — `/warmup` for players, English-only texts
+
+- **Fixed** (`yp-fixes.jar`): `/warmup` typed by a player failed with an internal error (worked from the console).
+  ServerUtilities adds a permission check to every command, and the command didn't answer it. Now it does (anyone may
+  view; changing still needs op). CI now also runs `/warmup` as a player.
+- Russian text removed from everything except the README: console/startup messages (`server.jar`, start scripts),
+  `/warmup` output, config comments, the Prism instance note, release notes, TESTING.md and docs.
+
 ## 2026-12-17 — server backups every 15 minutes
 
 - ServerUtilities: a backup every **15 min** while someone plays, the newest **3** kept, no folder size limit (was every
-  2 h, 6 kept, max 3 GB). / Бэкапы каждые 15 минут, хранятся 3 последних, без лимита размера.
+  2 h, 6 kept, max 3 GB).
 
 ## 2026-12-17 — `/warmup`: day count and warm-up length (server)
 
 - New server command `/warmup` (in `yp-fixes.jar`): shows the world day, when hardcore mobs start and the current mode.
   Ops / console: `/warmup add|remove|set <days>` changes this world's warm-up (stored in `world/yp-warmup.properties`,
   `extraDays=`; also editable by hand). The launcher adds it to `hardcoreDay` on the next start. CI tests both.
-  / Новая команда `/warmup`: день мира, начало хардкора; операторы добавляют/убирают дни разминки.
 
 ## 2026-12-17 — server "missing blocks/items" prompt
 
 - **Fixed** (`server.jar`): FML only accepts `/fml confirm` with the slash, and the panel console drops it, so the
   server waited forever. The launcher now turns `fml confirm` / `fml cancel` into the right command, and passes
   `-Dfml.queryResult=...` from the panel's JVM flags on to Forge. Re-upload `server.jar` from the release.
-  / Запрос «missing blocks/items» на сервере: теперь работает `fml confirm` из консоли панели; загрузите новый `server.jar`.
 
 ## 2026-12-17 — update (pack 1.1.4)
 
@@ -31,13 +37,12 @@
 
 - **Workflow:** new *Run workflow → `update-now`*: updates the mods and commits straight to main (version bump +
   changelog as usual), skipping the boot test and the test → promote step. Downloads are still verified.
-  / Новая команда `update-now`: обновить моды сразу в main, без теста и promote.
 - **Config review** of every mod config (your Prism instance's `config` folder vs. what the server generates; recipe,
   ore-dictionary, potion/enchantment/biome/dimension ID and log checks): no ID clashes, no broken settings. One more
   Railcraft-vs-HBM recipe problem found and fixed: Railcraft's copper/lead/steel stairs and slabs needed Railcraft's
   metal blocks, which can't be crafted ("9 ingots" makes HBM's block). `yp-fixes.jar` now lets them use any copper /
-  lead / steel block; CI checks it. / Ступени и плиты Railcraft из меди/свинца/стали снова крафтятся.
-- New `docs/config-questionnaire.md` (EN/RU): options you might want to change. / Опросник по настройкам.
+  lead / steel block; CI checks it.
+- New `docs/config-questionnaire.md` (EN/RU): options you might want to change.
 
 ## 2026-12-16 — update (pack 1.1.3)
 
@@ -57,28 +62,26 @@
 
 - **Skeletons** use their bows again: Epic Siege Mod gave naturally spawned skeletons a melee AI next to the bow (it
   swaps the melee AI before the bow is handed out; "Animals Retaliate" adds another). New pack mod `yp-fixes.jar`
-  (source `fixes/`, built by CI) leaves only the AI that matches the held item. / Скелеты снова стреляют из лука.
+  (source `fixes/`, built by CI) leaves only the AI that matches the held item.
 - **Railcraft steel tools and armor removed** (`config/railcraft/items.cfg`): same recipes as HBM's, and Railcraft's
   sword/shovel/axe/hoe won, so HBM's couldn't be crafted. Machines that used the steel shovel take an iron one.
-  / Стальные инструменты и броня Railcraft удалены.
 - `yp-fixes.jar` also changes recipes: Railcraft turbine blade = 3 steel plates (3 steel ingots made HBM's steel beam), golden
-  ticket = paper + 2 gold nuggets (paper + 1 made HBM's Tem flakes). / Новые рецепты лопатки турбины и золотого билета.
+  ticket = paper + 2 gold nuggets (paper + 1 made HBM's Tem flakes).
 - CI: a test mod dumps every crafting recipe and fails if an HBM item is hidden by another recipe
   (`tools/recipe_conflicts.py`), and checks naturally spawned skeletons end up with only the bow AI.
 - Existing worlds: loading asks once about the removed Railcraft items (server: `jvmArgs=-Dfml.queryResult=confirm`
-  in `launcher.properties` for one start). / Существующий мир один раз спросит про удалённые предметы.
+  in `launcher.properties` for one start).
 
 ## 2026-12-12 — Server launcher: host ad filter, EULA hint
 
 - `server.jar` drops chat commands typed in by a free host's panel that mention `minestrator, mybox, flexcore, smartbackup`
   (MineStrator MyBoxFree chat ads; `hostAdFilter=` in `launcher.properties` changes/turns off). Clear EN/RU message when
-  `eula.txt` isn't `eula=true`. / `server.jar` скрывает рекламу бесплатного хостинга в чате; понятная подсказка про EULA.
+  `eula.txt` isn't `eula=true`.
 
 ## 2026-12-11 — New worlds: pack seed
 
 - New server worlds use seed `4826673760895057785` (`server/server-defaults.properties`). A `level-seed` already set in
-  `server.properties` before the world exists is kept (packwiz never touches that file). / Новые миры сервера — сид
-  `4826673760895057785`; свой `level-seed`, вписанный до создания мира, сохраняется.
+  `server.properties` before the world exists is kept (packwiz never touches that file).
 
 ## 2026-12-11 — update (pack 1.1.1)
 
@@ -102,45 +105,38 @@
 - **Mobs in two phases.** Days 1–31: easy warm-up, almost vanilla (vanilla spawns, mobs must see you, no TNT zombies or
   fire, no light hunting/hordes; occasional digging/breaching). From day 32: the previous hardcore setup (now in
   `pack/hardcore/config/`). The server launcher switches on a server start by the world's day counter (`mobMode`,
-  `hardcoreDay` in `launcher.properties`). / Мобы: дни 1–31 — лёгкая разминка, почти ванилла; с 32-го — прежний
-  хардкор. Переключает лаунчер сервера при запуске.
+  `hardcoreDay` in `launcher.properties`).
 - **Auto-pregen:** on a new world `server.jar` types the pregen commands itself (overworld 125 chunks, nether 32) once
-  the server is up; it pauses while anyone plays and resumes after restarts. / Новый мир предгенерируется сам.
+  the server is up; it pauses while anyone plays and resumes after restarts.
 - **Updates go straight to main** every Monday if the downloads and the server boot test pass (test branch follows);
-  each update raises the pack version (`pack.toml`). / Обновления каждый понедельник сразу в main, если тест прошёл.
-- **ExtraCells 2 (archived) → AE2 Fluid Crafting Rework** (GTNH, maintained). / ExtraCells 2 заменён на AE2FluidCraft-Rework.
+  each update raises the pack version (`pack.toml`).
+- **ExtraCells 2 (archived) → AE2 Fluid Crafting Rework** (GTNH, maintained).
 - **Backups (ServerUtilities):** every 2 h instead of 30 min, 6 kept, `backups/` capped at 3 GB (free plan: 10 GB disk).
-  / Бэкапы: каждые 2 ч, 6 штук, не больше 3 ГБ.
 - **Quieter logs:** FalsePatternLib, OpenComputers (Internet Card banner, impossible IC2 recipe, ME upgrade warnings)
   fixed via shipped configs; AE2 skipped-recipe and RTG crater-biome lines filtered on the server.
-  / Чище логи: безвредные предупреждения убраны конфигами или фильтром на сервере.
-- **README split:** `README.md` (English) and `README.ru.md` (Русский). HBM bug report template:
-  `docs/hbm-logic-block-issue.md`. / README разделён на два файла; шаблон отчёта для HBM.
+- **README split:** `README.md` (English) and `README.ru.md` (Russian). HBM bug report template:
+  `docs/hbm-logic-block-issue.md`.
 
 ## 2026-12-07 — Server: HBM "isn't a logic block" log flood hidden
 
 - An HBM bug leaves a stale placeholder tile entity in its trap rooms, which logs `Somehow the block at … isn't a logic
   block … cancelling!` every tick. The server now starts with `log4j2-server.xml` (Forge's log config + a filter for that
-  line, via `java9args.txt`); CI pregenerates an affected spot and checks. / Баг HBM спамил в лог каждый тик — строка
-  теперь отфильтрована на сервере (`log4j2-server.xml`); CI проверяет.
+  line, via `java9args.txt`); CI pregenerates an affected spot and checks.
 - HBM's invisible trap block had no name (`tile.logic_block_invis.name`): `scripts/yp-lang.zs` (CraftTweaker) names it
-  *Dungeon Action Block (invisible)* / *Блок действия подземелья (невидимый)*.
+  *Dungeon Action Block (invisible)*
 
 ## 2026-12-06 — Fix: pregen command in README
 
 - Chunk Pregenerator 4.x on 1.7.10 uses the new syntax: `pregen start gen radius world SQUARE 0 0 125` (chunks); the
   old `pregen gen startradius …` answers "doesn't exist". README fixed, CI now checks that `/pregen` is Chunk
-  Pregenerator's. / В README исправлена команда предгенерации (новый синтаксис 4.x, радиус в чанках); CI проверяет `/pregen`.
+  Pregenerator's.
 - Chunk Pregenerator config shipped (`config/pregen/base.cfg`): `time-per-tick` 40 → 250 (fastest), `player-limit`
   -1 → 1 (pauses while anyone is online). README: why it uses one core, HBM "TE set incorrectly" warnings are harmless.
-  / Конфиг прегенератора: максимум скорости, пауза пока кто-то онлайн; README: почему одно ядро, предупреждения HBM безвредны.
 
 ## 2026-12-06 — Fix: `/pregen gen …` said "Invalid subcommand 'gen'"
 
 - ServerUtilities' own simple `/pregen` (start/stop/progress) took over Chunk Pregenerator's command. Turned off in the
   new shipped `serverutilities/serverutilities.cfg` (`pregen=false`); README command now centres on `0 0`.
-  / Упрощённый `/pregen` из ServerUtilities перехватывал команду Chunk Pregenerator — выключен
-  (`serverutilities/serverutilities.cfg`, `pregen=false`); команда в README теперь от `0 0`.
 
 ## 2026-12-06 — update
 
@@ -172,27 +168,24 @@
 - Controlling: `controlling-2.1.10.jar` → `controlling-2.2.2.jar`
 - Armored Arms: `ArmoredArms-v1.3.9-1.7.10-release.jar` → `ArmoredArms-v1.3.10-1.7.10-release.jar`
 
-## 2026-12-06 — Updates: newest versions for all mods / Обновления: новейшие версии всех модов
+## 2026-12-06 — Updates: newest versions for all mods
 - GTNH-org mods no longer wait for the stable GT:NH release (2.9.2): `gtnh_channel = "latest"`, like every other mod
   (~30 of them, e.g. Angelica, Hodgepodge, NEI, AE2, Et Futurum, OpenComputers, Railcraft, had newer releases).
   lwjgl3ify stays pinned at 3.1.0.
 - Update log: packwiz's "A supported update system … cannot be found" lines (GitHub mods, checked by our tool) are
   summarised in one line; "all N up to date" when no GitHub mod changed.
-- / Моды GTNH теперь тоже обновляются до новейших версий; лог обновления понятнее.
 
-## 2026-12-04 — Mob cap, quick checklist / Лимит мобов, быстрый чек-лист
+## 2026-12-04 — Mob cap, quick checklist
 - ESM `Pathing Cap` 16 → unlimited (-1): every mob that senses you may hunt you, not just 16.
 - README: why a night can still be easy (warm-up week, villages, mobs approach from one side).
 - TESTING: new "Quick check" list (start, rendering/lighting, mods, mobs with spawn eggs).
-- / Без ограничения числа мобов, охотящихся на игрока; README объясняет, почему ночь может быть лёгкой; новый быстрый чек-лист.
 
-## 2026-12-03 — Lighting: Phosphor instead of Lumi / Освещение: Phosphor вместо Lumi
+## 2026-12-03 — Lighting: Phosphor instead of Lumi
 - **removed** Lumi (`lumi-mc1.7.10-1.2.2.jar`) and its dependency ChunkAPI (`chunkapi-mc1.7.10-0.8.4.jar`): with Angelica
   whole chunks got no sky light (black patches, e.g. on oceans).
 - ArchaicFix's Phosphor lighting engine **on** (`enablePhosphor=true`, the mod's and GT:NH's default).
-- / Lumi удалён (чёрные чанки вместе с Angelica), включён Phosphor из ArchaicFix.
 
-## 2026-12-03 — Harder mobs / Мобы сложнее
+## 2026-12-03 — Harder mobs
 - **ESM:** `Xray Mobs` on, but only within 16 blocks — before, mobs only targeted you in sight, so creepers never
   breached walls and zombies rarely dug. Every zombie digs soft blocks (no-tool blocks: any wood, wool, leaves, glass,
   dirt...), pickaxe zombies also stone/cobblestone; HBM concrete/reinforced blocks stay undiggable. Creeper explosions
@@ -200,26 +193,23 @@
   Warm-up week and "no hard days" unchanged.
 - **SpecialAI:** idle zombies/creepers go for light sources, doors, glass, beds; creepers explode at them.
 - **Zombie Awareness:** creepers now react to sound/smell too. Ranges and spawning unchanged.
-- / Криперы взрывают стены (взрывы поджигают), все зомби копают мягкие блоки, зомби с киркой — камень; сквозь стены
-  мобы чувствуют только в 16 блоках. Бетон и укреплённый камень HBM держат.
 
-## 2026-12-03 — Server settings / Настройки сервера
+## 2026-12-03 — Server settings
 - New `server/server-defaults.properties`, applied to a **new world** (launcher; start scripts on first start):
   RTG, `difficulty=3`, `allow-flight=true`, `max-players=2`, motd «Ядерный Пиздец, или история о том как мы обдолбались
   Ураном-235», `online-mode=false`, `white-list=true`, `view-distance=24`. Above 20 needs ArchaicFix `raiseMaxRenderDistance` — turned on
-  on the server only. CI checks all values. / Новые настройки сервера для нового мира (проверяются в CI).
+  on the server only. CI checks all values.
 - Whitelist `server/whitelist.txt` (a_hrulev, catpersikxvz) → `whitelist.json` with offline-mode UUIDs on every start.
-  `start.sh`/`start.bat` now use `server.jar --prepare` for all of this. / Белый список с offline-UUID.
-- README: how to pre-generate the world with Chunk Pregenerator (EN/RU). / README: предгенерация мира.
+  `start.sh`/`start.bat` now use `server.jar --prepare` for all of this.
+- README: how to pre-generate the world with Chunk Pregenerator (EN/RU).
 
 ## 2026-12-03 — Hosting panel launcher (`server.jar`), RTG worlds
 - New release asset `server.jar` for Pterodactyl-style panels (Acore Hosting etc.): first start downloads the server
   files, every start syncs the pack, then starts Forge via lwjgl3ify; refuses Java < 21 with a clear message.
   Optional `launcher.properties` (`packUrl`, `memory`, `jvmArgs`). CI boot test now starts the server through it.
-- README: hosting panel steps (EN/RU). / README: инструкция для панели хостинга (EN/RU).
+- README: hosting panel steps (EN/RU).
 - **New worlds use RTG.** Server: launcher / start scripts set `level-type=RTG` for a new world (CI checks the
   generated world). Singleplayer: **added** Default World Generator (client, `DefaultWorldGenerator-1.7.10-0.1-b13-universal.jar`) → *Create New World* starts on RTG.
-  / Новые миры генерируются RTG (сервер и одиночная игра).
 
 ## 2026-12-03 — HBM config, mushroom clouds, InventoryBogoSorter, EN/RU
 

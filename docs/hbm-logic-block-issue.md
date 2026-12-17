@@ -1,14 +1,9 @@
-# HBM bug report template · Шаблон отчёта об ошибке HBM
+# HBM bug report template
 
-**EN:** Only if you want to report it yourself (the pack works around it either way). Open
+Only if you want to report it yourself (the pack works around it either way). Open
 <https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/issues/new>, paste the title and everything under the line below, and
 fill in the `<…>` parts: coordinates from your server log, plus the HBM version if it has changed. You can also attach
 `logs/fml-server-latest.log` via [mclo.gs](https://mclo.gs).
-
-**RU:** Только если хотите сообщить сами (пак обходит проблему в любом случае). Откройте
-<https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT/issues/new>, вставьте заголовок и всё, что ниже линии, и заполните
-`<…>`: координаты из лога сервера и версию HBM, если она сменилась. Можно приложить `logs/fml-server-latest.log` через
-[mclo.gs](https://mclo.gs). Отчёт пишется на английском, так что текст ниже переводить не нужно.
 
 **Title:** `Trap rooms: stale TileEntityWandLogic logs "isn't a logic block … cancelling!" every tick, forever`
 

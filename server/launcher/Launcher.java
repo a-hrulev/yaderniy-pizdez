@@ -51,9 +51,7 @@ public final class Launcher {
         int feature = javaFeature();
         if (feature < 17) {
             die("This pack needs Java 21 or 25, but the server runs Java " + System.getProperty("java.version")
-                    + ". In the panel: Startup -> Docker image -> Java 25 (or 21), then start again.\n"
-                    + "Сборке нужна Java 21 или 25, а сервер запущен на Java " + System.getProperty("java.version")
-                    + ". В панели: Startup -> Docker image -> Java 25 (или 21), затем запустите снова.");
+                    + ". In the panel: Startup -> Docker image -> Java 25 (or 21), then start again.");
         }
 
         if (Arrays.asList(args).contains("--prepare")) {  // used by start.sh / start.bat after their own pack sync
@@ -62,20 +60,18 @@ public final class Launcher {
         }
         if (!forgeInstalled()) {
             String zip = p.getProperty("serverZip");
-            say("First start: downloading server files / Первый запуск: скачиваю файлы сервера\n  " + zip);
+            say("First start: downloading server files\n  " + zip);
             extract(zip);
-            if (!forgeInstalled()) die("Server files are incomplete / Файлы сервера неполные (forge-*-universal.jar missing)");
+            if (!forgeInstalled()) die("Server files are incomplete (forge-*-universal.jar missing)");
         }
         if (Arrays.asList(args).contains("--setup-only")) return;
 
         String packUrl = System.getenv("PACK_URL") != null ? System.getenv("PACK_URL") : p.getProperty("packUrl");
-        say("Syncing the pack / Синхронизация сборки: " + packUrl);
+        say("Syncing the pack: " + packUrl);
         int rc = run(Arrays.asList(java, "-jar", BOOTSTRAP, "-g", "-s", "server", packUrl), false);
-        if (rc != 0) say("WARNING: pack sync failed - starting with the files already present"
-                + " / ВНИМАНИЕ: синхронизация не удалась - запуск с имеющимися файлами");
+        if (rc != 0) say("WARNING: pack sync failed - starting with the files already present");
         if (!new File(FORGE_PATCHES).isFile() || !new File("java9args.txt").isFile())
-            die(FORGE_PATCHES + " / java9args.txt missing - the first pack sync must succeed (check the internet / pack URL)."
-                    + "\nНет " + FORGE_PATCHES + " / java9args.txt - первая синхронизация должна пройти (проверьте интернет / адрес сборки).");
+            die(FORGE_PATCHES + " / java9args.txt missing - the first pack sync must succeed (check the internet / pack URL).");
 
         String mem = p.getProperty("memory", "").trim();
         if (mem.isEmpty()) {  // the panel gave THIS JVM the plan's memory; leave room for the server's non-heap memory
@@ -89,7 +85,7 @@ public final class Launcher {
         for (String a : args) if (a.startsWith("-D") && !extra.contains(a)) extra.add(a);  // panels that append flags after the jar
         String query = System.getProperty("fml.queryResult");
         if (query != null && !extra.toString().contains("-Dfml.queryResult=")) extra.add("-Dfml.queryResult=" + query);
-        if (!extra.isEmpty()) say("Extra JVM arguments / Доп. аргументы JVM: " + extra);
+        if (!extra.isEmpty()) say("Extra JVM arguments: " + extra);
         cmd.addAll(extra);
         cmd.addAll(Arrays.asList("-jar", FORGE_PATCHES, "nogui"));
         boolean newWorld = !new File(levelName(), "level.dat").isFile();
@@ -100,21 +96,18 @@ public final class Launcher {
         if (PREGEN_TODO.isFile()) {
             if (newWorld) for (String c : readLines(new FileInputStream(PREGEN_TODO))) if (!c.trim().isEmpty()) console.add(c.trim());
             else console.add("pregen continue");
-            say("Auto-pregen: once the server is up, sends / Автопредгенерация: после запуска отправлю: " + console
-                    + "\n  It pauses while anyone is online. Stop for good: pregen clear (and delete " + PREGEN_TODO
-                    + ") / Пауза, пока кто-то в игре. Отменить: pregen clear (и удалить " + PREGEN_TODO + ")");
+            say("Auto-pregen: once the server is up, sends " + console
+                    + "\n  It pauses while anyone is online. Stop for good: pregen clear (and delete " + PREGEN_TODO + ")");
         }
         if (!eulaAccepted())
             say("EULA not accepted yet: Minecraft will stop right after loading. Accept it in the panel if it asks; otherwise"
-                    + " Files -> eula.txt -> eula=true (https://aka.ms/MinecraftEULA), save, start again."
-                    + "\n  EULA не принята: Minecraft остановится сразу после загрузки. Примите её в панели, если она спросит;"
-                    + " иначе Files -> eula.txt -> eula=true, сохраните и запустите снова.");
-        say("Starting / Запуск: Java " + System.getProperty("java.version") + ", memory " + mem);
+                    + " Files -> eula.txt -> eula=true (https://aka.ms/MinecraftEULA), save, start again.");
+        say("Starting: Java " + System.getProperty("java.version") + ", memory " + mem);
         String ads = p.getProperty("hostAdFilter", HOST_AD_WORDS).trim().toLowerCase(Locale.ROOT);
         for (String w : ads.split("\\s*,\\s*")) if (!w.isEmpty()) adWords.add(w);
         if (!adWords.isEmpty())
             say("Host ad filter: chat messages sent from the panel console that mention " + adWords + " are dropped"
-                    + " (hostAdFilter= in launcher.properties: off) / Фильтр рекламы хостинга включён");
+                    + " (hostAdFilter= in launcher.properties: off)");
         System.exit(runWithConsole(cmd, console));
     }
 
@@ -151,10 +144,9 @@ public final class Launcher {
         if (hard && src.isDirectory()) {
             int n = copyTree(src, new File("."));
             writeLines(marker, Collections.singletonList("hard"));
-            say("Mobs: HARDCORE (world day " + (day + 1) + ", " + n + " config files from hardcore/)"
-                    + " / Мобы: ХАРДКОР (день мира " + (day + 1) + ")");
+            say("Mobs: HARDCORE (world day " + (day + 1) + ", " + n + " config files from hardcore/)");
         } else if (hard) {
-            say("WARNING: hardcore/ folder missing - mobs stay in warm-up mode / нет папки hardcore/");
+            say("WARNING: hardcore/ folder missing - mobs stay in warm-up mode");
         } else {
             if (marker.isFile() && src.isDirectory()) {
                 // back to the warm-up (e.g. a new world after a hardcore one): the pack sync only replaces files whose
@@ -168,14 +160,11 @@ public final class Launcher {
                     marker.delete();
                     say("Mobs: warm-up configs restored from the pack (" + rel.size() + " files)");
                 } catch (IOException e) {
-                    say("WARNING: could not restore the warm-up mob configs (" + e + "), mobs stay hardcore this time"
-                            + " / не удалось вернуть конфиги разминки, пока хардкор");
+                    say("WARNING: could not restore the warm-up mob configs (" + e + "), mobs stay hardcore this time");
                 }
             }
             say("Mobs: easy warm-up, world day " + (day < 0 ? 1 : day + 1) + " of " + hardDay + extraNote + "; hardcore from day "
-                    + (hardDay + 1) + " (applied on a server start)"
-                    + " / Мобы: лёгкая разминка, день " + (day < 0 ? 1 : day + 1) + " из " + hardDay
-                    + "; хардкор с " + (hardDay + 1) + "-го дня (включается при запуске сервера)");
+                    + (hardDay + 1) + " (applied on a server start)");
         }
     }
 
@@ -190,7 +179,7 @@ public final class Launcher {
             String v = load(new FileInputStream(f)).getProperty("extraDays", "0").trim();
             return v.isEmpty() ? 0 : Integer.parseInt(v);
         } catch (Exception e) {
-            say("WARNING: " + f + " unreadable (" + e + "), no extra warm-up days / файл не читается");
+            say("WARNING: " + f + " unreadable (" + e + "), no extra warm-up days");
             return 0;
         }
     }
@@ -273,14 +262,13 @@ public final class Launcher {
             for (int i = 0; i < lines.size(); i++) if (lines.get(i).startsWith(key)) at = i;
             // the seed is only a default: a level-seed you already put into server.properties wins
             if (key.equals("level-seed=") && at >= 0 && lines.get(at).trim().length() > key.length()) {
-                say("New world: using your seed / Новый мир: ваш сид: " + lines.get(at).trim().substring(key.length()));
+                say("New world: using your seed: " + lines.get(at).trim().substring(key.length()));
                 continue;
             }
             if (at < 0) lines.add(d); else lines.set(at, d);
         }
         writeLines(props, lines);
-        say("New world: pack server settings applied (RTG, server-defaults.properties)"
-                + " / Новый мир: применены настройки сервера сборки");
+        say("New world: pack server settings applied (RTG, server-defaults.properties)");
     }
 
     private static void prepare() throws IOException {
@@ -395,7 +383,7 @@ public final class Launcher {
                                 line.write(fml.getBytes(StandardCharsets.UTF_8));
                             }
                             if (isHostAd(l)) {
-                                say("Hidden host ad / Скрыта реклама хостинга: " + (l.trim().length() > 120 ? l.trim().substring(0, 120) + "..." : l.trim()));
+                                say("Hidden host ad: " + (l.trim().length() > 120 ? l.trim().substring(0, 120) + "..." : l.trim()));
                             } else synchronized (toServer) { line.writeTo(toServer); toServer.flush(); }
                             line.reset();
                         }
@@ -431,7 +419,7 @@ public final class Launcher {
                         synchronized (toServer) { toServer.write((c + "\n").getBytes(StandardCharsets.UTF_8)); toServer.flush(); }
                     }
                 } else if (sent && l.contains("All Tasks Completed") && PREGEN_TODO.delete()) {
-                    say("Auto-pregen finished / Автопредгенерация завершена");
+                    say("Auto-pregen finished");
                 }
             }
         }
@@ -468,7 +456,7 @@ public final class Launcher {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestProperty("User-Agent", "yaderniy-pizdez-launcher");
         c.setInstanceFollowRedirects(true);
-        if (c.getResponseCode() != 200) die("Download failed / Ошибка загрузки: HTTP " + c.getResponseCode() + " " + url);
+        if (c.getResponseCode() != 200) die("Download failed: HTTP " + c.getResponseCode() + " " + url);
         ZipInputStream zin = new ZipInputStream(new BufferedInputStream(c.getInputStream()));
         try {
             ZipEntry e;
