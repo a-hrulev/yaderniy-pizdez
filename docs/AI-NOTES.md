@@ -18,6 +18,10 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
   defaults, whitelist, seed only while no `world/level.dat`, ad filter for MineStrator `tellraw`, mob phase switch,
   ArchaicFix `raiseMaxRenderDistance=true` server-only). Settings in `launcher.properties`: `mobMode`
   (auto/easy/hard), `hardcoreDay=31`, `autoPregen`, `hostAdFilter`, `packUrl`, `memory`, `jvmArgs`.
+- `/warmup` (yp-fixes `WarmupCommand`, dedicated server only, ICommand via java.lang.reflect.Proxy): shows world day
+  (DayTime/24000, `/time set` resets it) + hardcore start; ops `add|remove|set N` write `<world>/yp-warmup.properties`
+  `extraDays=N`, which the launcher adds to `hardcoreDay` on the next start (per world). Owner asked for +15 days on the
+  current world (they run `/warmup add 15` themselves after uploading the new server.jar + pack update).
 - Mob phases: `pack/config` = easy (days 0–31, near vanilla, occasional block breaking), `pack/hardcore/config` =
   hard (ESM, SpecialAI, ZombieAwareness), applied by the launcher after `hardcoreDay`.
 - `fixes/` → `pack/mods/yp-fixes.jar` (built by CI): skeleton melee-AI fix; Railcraft recipes HBM hid (turbine blade =
