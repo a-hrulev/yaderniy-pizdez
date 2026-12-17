@@ -1,7 +1,7 @@
 # AI notes (maintained by the assistant)
 
 Persistent working memory for the assistant that maintains this repo. Read this first; update it at the end of every
-task. Not user documentation (that is README.md / README.ru.md, both languages, always kept in sync).
+task. Not user documentation (that is README.md / README.ru.md, kept in sync).
 
 _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire)._
 
@@ -22,6 +22,9 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
   (DayTime/24000, `/time set` resets it) + hardcore start; ops `add|remove|set N` write `<world>/yp-warmup.properties`
   `extraDays=N`, which the launcher adds to `hardcoreDay` on the next start (per world). Owner asked for +15 days on the
   current world (they run `/warmup add 15` themselves after uploading the new server.jar + pack update).
+  Proxy pitfall: mods add default methods to ICommand via mixins (ServerUtilities `serverutilities$hasPermission`, used
+  for every PLAYER command; the console skips it). The handler must answer them (invokeDefault / non-null primitives),
+  else players get an NPE. CI runs it as a FakePlayer (`YPTEST warmup as player`).
 - Mob phases: `pack/config` = easy (days 0–31, near vanilla, occasional block breaking), `pack/hardcore/config` =
   hard (ESM, SpecialAI, ZombieAwareness), applied by the launcher after `hardcoreDay`.
 - `fixes/` → `pack/mods/yp-fixes.jar` (built by CI): skeleton melee-AI fix; Railcraft recipes HBM hid (turbine blade =
@@ -35,7 +38,9 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 
 ## Standing decisions (owner's explicit wishes — don't re-propose the rejected ones)
 
-- Everything user-facing bilingual EN/RU; final replies short and to the point; verify facts, data current to 2026-12.
+- Language: English everywhere (commands, console/startup output, config comments, scripts, docs, CHANGELOG,
+  release notes). Russian ONLY in the README (`README.ru.md` + the link in `README.md`) - user rule 2026-12; the user's
+  Russian motd value and the `ru_RU` game translation in `pack/scripts/yp-lang.zs` are data, not text. Final replies short and to the point; verify facts, data current to 2026-12.
 - Owner merges PRs (never merge). Work only on the session's branch.
 - No: SETTINGS.md, LOD/Distant Horizons, minimap (Antique Atlas only), shaders/resource packs, extra QoL mods,
   Tsar Bomba changes/docs, touching/reporting the Angelica culling bug, lwjgl3ify 3.1.1, Lumi, CP `auto-resume=true`.

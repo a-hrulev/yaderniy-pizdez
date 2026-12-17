@@ -151,6 +151,22 @@ public class YPTest {
         System.out.println("YPTEST ids dumped");
     }
 
+    /** /warmup (yp-fixes) run by a player: goes through ServerUtilities' permission mixin like a real player's command. */
+    static void warmupAsPlayer() throws Exception {
+        Object server = Class.forName("net.minecraft.server.MinecraftServer").getMethod("func_71276_C").invoke(null);
+        Object world = ((Object[]) field(server, "field_71305_c"))[0];
+        Object player = null;
+        for (Method m : Class.forName("net.minecraftforge.common.util.FakePlayerFactory").getMethods())
+            if (m.getName().equals("getMinecraft")) player = m.invoke(null, world);
+        Object manager = call(server, "func_71187_D");
+        Object cmd = ((Map<?, ?>) call(manager, "func_71555_a")).get("warmup");
+        String node;
+        try { node = String.valueOf(cmd.getClass().getMethod("serverutilities$getPermissionNode").invoke(cmd)); }
+        catch (NoSuchMethodException ex) { node = "n/a"; }
+        Object rc = callN(manager, "func_71556_a", player, "warmup");
+        System.out.println("YPTEST warmup as player: rc=" + rc + " node=" + node);
+    }
+
     @Mod.EventHandler
     public void started(FMLServerStartedEvent e) {
         try {
@@ -201,6 +217,7 @@ public class YPTest {
             System.out.println("YPTEST recipes dumped: " + recipes.size());
             try { dumpIds(); } catch (Throwable t) { System.out.println("YPTEST id dump failed: " + t); }
             skeletonTest();
+            try { warmupAsPlayer(); } catch (Throwable t) { System.out.println("YPTEST warmup as player failed: " + t); t.printStackTrace(System.out); }
         } catch (Throwable t) {
             System.out.println("YPTEST failed: " + t);
             t.printStackTrace(System.out);
