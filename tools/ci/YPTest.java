@@ -11,7 +11,7 @@ import java.util.*;
 /**
  * CI-only test mod (never shipped): built and dropped into the boot-test server by .github/workflows/modpack.yml.
  * Once the server has started it writes every crafting-table recipe (yp-recipes.tsv) and the ore dictionary
- * (yp-ores.tsv) for tools/recipe_conflicts.py, and spawns skeletons the way natural spawning does (join the world,
+ * (yp-ores.tsv) for tools/recipe_conflicts.py, potion/enchantment/biome ids and smelting (yp-ids.tsv), and spawns skeletons the way natural spawning does (join the world,
  * then get the bow) to check that they end up with exactly one attack AI - the bow (fixes/ in this repo).
  * Reflection with Minecraft's runtime (SRG) names only, so it compiles against the Forge jar alone.
  */
@@ -120,6 +120,37 @@ public class YPTest {
         }
     }
 
+    /** yp-ids.tsv: potion, enchantment and biome ids (a silent id clash shows up as a missing mod entry) and every
+     *  furnace recipe (which mod's ingot an ore smelts into). For the config review in docs/, not checked by CI. */
+    static void dumpIds() throws Exception {
+        PrintWriter w = new PrintWriter(new OutputStreamWriter(new FileOutputStream("yp-ids.tsv"), "UTF-8"));
+        Object[][] tables = {
+            {"potion", Class.forName("net.minecraft.potion.Potion"), new String[]{"field_76425_a"}, new String[]{"field_76416_I"}},
+            {"enchantment", Class.forName("net.minecraft.enchantment.Enchantment"), new String[]{"field_77331_b"}, new String[]{"field_77350_z"}},
+            {"biome", Class.forName("net.minecraft.world.biome.BiomeGenBase"), new String[]{"field_76773_a"}, new String[]{"field_76791_y"}},
+        };
+        for (Object[] t : tables) {
+            Field f = null;
+            for (String n : (String[]) t[2]) try { f = ((Class<?>) t[1]).getDeclaredField(n); } catch (NoSuchFieldException ignored) { }
+            f.setAccessible(true);
+            Object[] arr = (Object[]) f.get(null);
+            for (int i = 0; i < arr.length; i++) if (arr[i] != null) {
+                String name;
+                try { name = String.valueOf(field(arr[i], (String[]) t[3])); } catch (Throwable x) { name = "?"; }
+                w.println(t[0] + "\t" + i + "\t" + arr[i].getClass().getName() + "\t" + name);
+            }
+        }
+        Class<?> fr = Class.forName("net.minecraft.item.crafting.FurnaceRecipes");
+        Object inst = fr.getMethod("func_77602_a").invoke(null);
+        for (Map.Entry<?, ?> en : ((Map<?, ?>) callN(inst, "func_77599_b")).entrySet())
+            w.println("smelt\t" + stack(en.getKey()) + "\t" + stack(en.getValue()));
+        Class<?> dm = Class.forName("net.minecraftforge.common.DimensionManager");
+        for (Integer d : (Integer[]) dm.getMethod("getStaticDimensionIDs").invoke(null))
+            w.println("dimension\t" + d + "\t" + dm.getMethod("getProviderType", int.class).invoke(null, d));
+        w.close();
+        System.out.println("YPTEST ids dumped");
+    }
+
     @Mod.EventHandler
     public void started(FMLServerStartedEvent e) {
         try {
@@ -168,6 +199,7 @@ public class YPTest {
             }
             w.close();
             System.out.println("YPTEST recipes dumped: " + recipes.size());
+            try { dumpIds(); } catch (Throwable t) { System.out.println("YPTEST id dump failed: " + t); }
             skeletonTest();
         } catch (Throwable t) {
             System.out.println("YPTEST failed: " + t);

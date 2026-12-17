@@ -273,6 +273,14 @@ jobs:
             exit 1
           fi
 
+      - name: TEMP config-review probe (removed again)
+        if: always() && env.ACTION == 'sync'
+        run: |
+          mkdir -p probe && cd /tmp/srv && cp -r config yp-recipes.tsv yp-ores.tsv yp-ids.tsv conflicts.txt "$GITHUB_WORKSPACE/probe/" || true
+          cp logs/fml-server-latest.log "$GITHUB_WORKSPACE/probe/" || true
+          cd "$GITHUB_WORKSPACE" && git config user.name probe && git config user.email probe@users.noreply.github.com
+          git add -f probe && git commit -qm "TEMP probe" && git push origin "HEAD:$GITHUB_REF_NAME"
+
       - name: Report as annotation   # readable via API / the run page
         if: failure() || env.ACTION == 'check' || env.ACTION == 'lookup'
         run: |
