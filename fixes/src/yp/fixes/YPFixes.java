@@ -10,8 +10,11 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Small fixes for the Yaderniy Pizdez pack (source: fixes/ in the pack repo, built by its CI). Reflection only, so it
@@ -30,6 +33,8 @@ import java.util.List;
  * 3.5.0's <item>/<ore:> brackets don't resolve on this pack's server.
  *   - Railcraft turbine blade: 3 steel ingots in a column = HBM's steel beam (the beam won). Now 3 steel plates.
  *   - Railcraft golden ticket: paper + gold nugget = HBM's Tem flakes (the flakes won). Now paper + 2 gold nuggets.
+ *   - Railcraft copper/lead/steel stairs and slabs needed Railcraft's own metal blocks, which can't be crafted (HBM's
+ *     block of copper/lead/steel wins "9 ingots"). They now take any blockCopper/blockLead/blockSteel (HBM's too).
  */
 @Mod(modid = "ypfixes", name = "Yaderniy Pizdez fixes", version = "1.0", acceptableRemoteVersions = "*")
 public class YPFixes {
@@ -63,6 +68,11 @@ public class YPFixes {
 
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent e) {
+        try {
+            metalStairsAndSlabs();
+        } catch (Exception ex) {
+            System.out.println("[ypfixes] Railcraft metal stairs/slabs left alone: " + (ex.getCause() != null ? ex.getCause() : ex));
+        }
         try {
             Class<?> gr = Class.forName("cpw.mods.fml.common.registry.GameRegistry");
             Class<?> itemCls = Class.forName("net.minecraft.item.Item");
@@ -100,6 +110,47 @@ public class YPFixes {
         } catch (Exception ex) {
             System.out.println("[ypfixes] Railcraft recipes left alone: " + ex);
         }
+    }
+
+    /** Railcraft stair/slab meta -> the ore name of the metal block it is made of (Railcraft cube:9/11/2). */
+    private static final Map<Integer, String> METAL_BLOCKS = new HashMap<Integer, String>();
+    static {
+        METAL_BLOCKS.put(40, "blockCopper");
+        METAL_BLOCKS.put(42, "blockLead");
+        METAL_BLOCKS.put(43, "blockSteel");
+    }
+
+    private void metalStairsAndSlabs() throws Exception {
+        Class<?> gr = Class.forName("cpw.mods.fml.common.registry.GameRegistry");
+        Class<?> stackCls = Class.forName("net.minecraft.item.ItemStack");
+        Class<?> recipeCls = Class.forName("net.minecraft.item.crafting.IRecipe");
+        Class<?> vanillaShaped = Class.forName("net.minecraft.item.crafting.ShapedRecipes");
+        Method findItem = gr.getMethod("findItem", String.class, String.class);
+        Object stair = findItem.invoke(null, "Railcraft", "stair"), slab = findItem.invoke(null, "Railcraft", "slab");
+        if (stair == null || slab == null) { System.out.println("[ypfixes] Railcraft metal stairs/slabs not found"); return; }
+        Class<?> cm = Class.forName("net.minecraft.item.crafting.CraftingManager");
+        List<?> recipes = (List<?>) cm.getMethod("func_77592_b").invoke(cm.getMethod("func_77594_a").invoke(null));
+        Method output = recipeCls.getMethod("func_77571_b"), getItem = stackCls.getMethod("func_77973_b");
+        Method meta = stackCls.getMethod("func_77960_j"), copy = stackCls.getMethod("func_77946_l");
+        List<Object[]> add = new ArrayList<Object[]>();
+        for (Iterator<?> it = recipes.iterator(); it.hasNext(); ) {
+            Object r = it.next();
+            if (!vanillaShaped.isInstance(r)) continue;          // only Railcraft's own (vanilla-type) recipes
+            Object out = output.invoke(r);
+            if (out == null) continue;
+            Object item = getItem.invoke(out);
+            if (item != stair && item != slab) continue;     // first: getItemDamage() throws on null-item outputs
+            String ore = METAL_BLOCKS.get(meta.invoke(out));
+            if (ore == null) continue;
+            it.remove();
+            add.add(item == stair ? new Object[]{copy.invoke(out), "X  ", "XX ", "XXX", 'X', ore}
+                                  : new Object[]{copy.invoke(out), "XXX", 'X', ore});
+        }
+        java.lang.reflect.Constructor<?> ctor = Class.forName("net.minecraftforge.oredict.ShapedOreRecipe")
+                .getConstructor(stackCls, Object[].class);
+        Method addRecipe = gr.getMethod("addRecipe", recipeCls);
+        for (Object[] a : add) addRecipe.invoke(null, ctor.newInstance(a[0], Arrays.copyOfRange(a, 1, a.length)));
+        System.out.println("[ypfixes] Railcraft metal stairs/slabs now take ore blocks (" + add.size() + " recipes)");
     }
 
     @SubscribeEvent

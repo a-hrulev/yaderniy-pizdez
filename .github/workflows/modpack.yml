@@ -3,6 +3,8 @@ name: Modpack
 # Push a change to mods.toml (or pack/config etc.)  -> "sync"    (add/remove mods, no version bumps)
 # Actions -> Modpack -> Run workflow -> update        -> bump mods; result goes to the `test` branch
 #                                                        (target = main: straight to players instead)
+# Actions -> Modpack -> Run workflow -> update-now    -> bump mods and publish to main RIGHT AWAY: no server boot test,
+#                                                        no test branch, no promote (only the file download/hash check)
 # Actions -> Modpack -> Run workflow -> promote       -> copy the tested `test` branch to main
 # Actions -> Modpack -> Run workflow -> check         -> only list available updates
 # Every Monday 04:00 UTC "update" runs by itself and goes STRAIGHT TO MAIN (auto-promote) if every file
@@ -19,18 +21,19 @@ on:
       - "pack/**"
       - "tools/**"
       - "server/**"
+      - "fixes/**"
       - ".github/workflows/modpack.yml"
   schedule:
     - cron: "0 4 * * 1"
   workflow_dispatch:
     inputs:
       action:
-        description: "update = bump mods, promote = test -> main, sync = only apply mods.toml, check = dry run, lookup = validate CurseForge slugs"
+        description: "update = bump mods, update-now = bump mods straight to main (no boot test/test/promote), promote = test -> main, sync = only apply mods.toml, check = dry run, lookup = validate CurseForge slugs"
         type: choice
-        options: [update, promote, sync, check, lookup]
+        options: [update, update-now, promote, sync, check, lookup]
         default: update
       target:
-        description: "update only: where the result goes (test = test instance only, main = everyone)"
+        description: "update only: where the result goes (test = test instance only, main = everyone). update-now is always main"
         type: choice
         options: [test, main]
         default: test
@@ -39,7 +42,7 @@ on:
         required: false
         default: ""
       boot_test:
-        description: "Boot a real server with the pack before committing"
+        description: "Boot a real server with the pack before committing (ignored by update-now: never boots)"
         type: boolean
         default: true
 
@@ -51,8 +54,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTION: ${{ inputs.action || (github.event_name == 'schedule' && 'update') || 'sync' }}
-  TARGET: ${{ inputs.target || (github.event_name == 'schedule' && 'main') || 'test' }}
+  # update-now = update + target main + no boot test, committed to the default branch whichever branch it was started from
+  NOW: ${{ inputs.action == 'update-now' }}
+  ACTION: ${{ (inputs.action == 'update-now' && 'update') || inputs.action || (github.event_name == 'schedule' && 'update') || 'sync' }}
+  TARGET: ${{ (inputs.action == 'update-now' && 'main') || inputs.target || (github.event_name == 'schedule' && 'main') || 'test' }}
+  BOOT_TEST: ${{ inputs.action != 'update-now' && (github.event_name != 'workflow_dispatch' || inputs.boot_test) }}
   PACKWIZ_COMMIT: 170b22d785959dda5876b54b7f16e1b807a57fb6 # packwiz main, 2026-10-14
   FORGE: 1.7.10-10.13.4.1614-1.7.10
 
@@ -63,8 +69,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # updates for the test channel are always rebuilt on top of the current main
-          ref: ${{ (env.ACTION == 'update' && env.TARGET == 'test') && github.event.repository.default_branch || '' }}
+          # updates for the test channel (and update-now) are always built on top of the current main
+          ref: ${{ (env.ACTION == 'update' && (env.TARGET == 'test' || env.NOW == 'true')) && github.event.repository.default_branch || '' }}
           fetch-depth: 0
 
       - name: Promote test -> main
@@ -152,7 +158,7 @@ jobs:
           ( ls mods; ls resourcepacks; ls *.jar ) | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Boot test (Forge server + lwjgl3ify, Java 25)
-        if: (env.ACTION == 'sync' || env.ACTION == 'update') && (github.event_name != 'workflow_dispatch' || inputs.boot_test)
+        if: (env.ACTION == 'sync' || env.ACTION == 'update') && env.BOOT_TEST == 'true'
         run: |
           set -e
           mkdir -p /tmp/srv && cd /tmp/srv
@@ -222,13 +228,17 @@ jobs:
             [ "$(grep -c 'YPTEST skeleton .*: melee=0 bow=1 ' server.log)" = 5 ] || { echo "::error::skeletons still have a melee AI next to the bow"; grep 'YPTEST skeleton' server.log; exit 1; }
             # crafting: no HBM item hidden by another recipe; Railcraft's steel tools/armor are gone, its blade/ticket recipes moved
             rc=0; python3 "$GITHUB_WORKSPACE/tools/recipe_conflicts.py" yp-recipes.tsv yp-ores.tsv \
-              --protect '^hbm:|^Railcraft:(part\.turbine\.blade|routing\.ticket\.gold):' > conflicts.txt || rc=$?
+              --protect '^hbm:|^Railcraft:(part\.turbine\.blade:|routing\.ticket\.gold:|stair:4[023]$|slab:4[023]$)' > conflicts.txt || rc=$?
             { echo "### Crafting conflicts"; echo '```'; head -n 1 conflicts.txt; grep -E 'hbm:|Railcraft:' conflicts.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             [ $rc = 0 ] || { echo "::error::$(tail -n 1 conflicts.txt)"; exit 1; }
             ! grep -qE 'Railcraft:(tool|armor)\.steel' yp-recipes.tsv || { echo "::error::Railcraft steel tools/armor still craftable (config/railcraft/items.cfg)"; exit 1; }
             grep -qP '\tRailcraft:part\.turbine\.blade:0\tshaped\t1\t3\t1\tore:plateSteel\tore:plateSteel\tore:plateSteel$' yp-recipes.tsv \
               && grep -qP '\tRailcraft:routing\.ticket\.gold:0\tshapeless\t\t\t\tminecraft:paper:0\tore:nuggetGold\tore:nuggetGold$' yp-recipes.tsv \
               || { echo "::error::fixes/ (yp-fixes.jar): new Railcraft blade/ticket recipes missing"; grep -E 'turbine\.blade|ticket\.gold' yp-recipes.tsv; exit 1; }
+            # Railcraft copper/lead/steel stairs+slabs take any metal block (Railcraft's own blocks lose "9 ingots" to HBM's)
+            [ "$(grep -cP '\tRailcraft:(stair|slab):(40|42|43)\tshaped\t.*\tore:block(Copper|Lead|Steel)(\t|$)' yp-recipes.tsv)" = 6 ] \
+              && ! grep -qP '\tRailcraft:(stair|slab):(40|42|43)\tshaped\t.*\tRailcraft:cube:' yp-recipes.tsv \
+              || { echo "::error::fixes/ (yp-fixes.jar): Railcraft metal stairs/slabs still need Railcraft's uncraftable blocks"; grep -a '\[ypfixes\]' server.log | cut -c1-300; grep -P 'Railcraft:(stair|slab):(40|42|43)\t' yp-recipes.tsv; exit 1; }
             echo stop > console; sleep 20; kill $PID 2>/dev/null || true
             # known harmless log lines are filtered (log4j2-server.xml) or fixed by shipped configs (FalsePatternLib, OpenComputers)
             for w in "isn't a logic block" 'RTG could not find a realistic' 'Unable to find item: appliedenergistics2:ItemMaterial' \
@@ -311,10 +321,12 @@ jobs:
             echo "Pushed to the test branch. Play-test with the Test instance, then run 'promote'." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          BRANCH="$GITHUB_REF_NAME"; MSG="pack: ${ACTION}"
+          if [ "$NOW" = true ]; then BRANCH="${{ github.event.repository.default_branch }}"; MSG="pack: update (now, untested)"; fi
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
-          git commit -m "pack: ${ACTION}" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-          if [ "$ACTION" = update ] && [ "$GITHUB_REF_NAME" = "${{ github.event.repository.default_branch }}" ]; then
+          git commit -m "$MSG" -m "$(grep -E '^\s+[+~-] ' tool.log || true)"
+          git push origin "HEAD:${BRANCH}"
+          if [ "$ACTION" = update ] && [ "$BRANCH" = "${{ github.event.repository.default_branch }}" ]; then
             # auto-promote / update straight to main: the test instance follows main again
             git push -f origin HEAD:refs/heads/test
             echo "Updated main (pack $(sed -n 's/^version = \"\(.*\)\"/\1/p' pack/pack.toml)); test branch reset to it." >> "$GITHUB_STEP_SUMMARY"

@@ -56,7 +56,8 @@ Something looks wrong? Go through the quick checklist in [TESTING.md](TESTING.md
   mostly walked up and punched. The pack's own small mod (`mods/yp-fixes.jar`, source in [`fixes/`](fixes)) removes it.
 - **Steel tools / armor are HBM's:** Railcraft's (same recipes, they won for the sword, shovel, axe and hoe) are off
   (`railcraft/items.cfg`). Railcraft recipes that HBM's hid: turbine blade = **3 steel plates** in a column, golden
-  ticket = paper + **2** gold nuggets (also `yp-fixes.jar`). CI fails if an HBM item can't be crafted.
+  ticket = paper + **2** gold nuggets; Railcraft copper/lead/steel stairs and slabs take HBM's metal blocks (Railcraft's
+  own can't be crafted). All in `yp-fixes.jar`. CI fails if an HBM item can't be crafted.
 - **Death** (GraveStone): your items go into a grave at the death spot (plus a death note with the coordinates). XP is
   not kept — this 1.7.10 grave mod has no option for it; vanilla XP orbs still drop.
 - **Et Futurum** (`etfuturum/`): no copper, deepslate/tuff, granite/diorite/andesite, netherite, crying obsidian, roses,
@@ -187,6 +188,9 @@ The `test` branch is reset to the same state.
   (`version = "…"`) in `mods.toml`.
 - **Try updates first instead:** *Actions → Modpack → Run workflow → `update`* (target = test) → play the **Test
   instance** (`YaderniyPizdez-Test-Prism.zip`, checklist [TESTING.md](TESTING.md)) → *Run workflow → `promote`*.
+- **Update right now, untested:** *Run workflow → `update-now`* — bumps the mods and commits to main at once: no server
+  boot test, no test branch, no `promote` (only the ~1-min check that every file downloads with a valid hash stays, so
+  the pack can always install). Optional `mods` = only those ids. Takes a few minutes instead of ~15.
 - Client-only mods (Angelica, NEI GUI…) can't be boot-tested in CI — the Monday update may still break something only a
   client sees; then pin that mod.
 
@@ -196,7 +200,7 @@ Everything is driven by **[`mods.toml`](mods.toml)** (format explained at its to
 | I want to… | Do this |
 |---|---|
 | add / remove a mod | edit `mods.toml` (GitHub web editor is fine) → commit |
-| update mods now | *Actions → Modpack → Run workflow → `update`*, target = main (or test → play → `promote`) |
+| update mods now | *Actions → Modpack → Run workflow → `update-now`* (no boot test, straight to main); tested: `update`, target = main (or test → play → `promote`) |
 | see what would update | same, `check` |
 | pin a version | `version = "<tag / CF file-id>"` in its block |
 | ship a config | put the file in `pack/config/`; if players should keep their edits, also list it under `preserve` |
