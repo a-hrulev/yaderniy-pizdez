@@ -59,11 +59,12 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
 - Shared ore names (copper/lead/steel/sulfur/saltpeter) between Railcraft and HBM: crafting 9 ingots gives HBM's
   block; Railcraft's own blocks are uncraftable (stairs/slabs fixed).
 - HBM render-distance clamp is skipped with Angelica loaded — not an issue.
-- Questionnaire: `docs/config-questionnaire.md` (27 questions). Awaiting answers.
+- Questionnaire: `docs/config-questionnaire.md` (27 questions), answered in chat: **keep everything as is** (all
+  (a)). Q1: owner would only drop Railcraft ores if existing ones turned into HBM ores — they don't (disabled ore
+  blocks become air in generated chunks), so Railcraft ores stay. Don't re-ask these.
 
 ## Open items
 
-- Owner's answers to the config questionnaire.
 - Transport mods (request 24, report only): recommended Flan's Mod Ultimate Stuff Edition + one car pack + one plane
   pack; owner hasn't chosen.
 - HBM logic-block bug: only a report template (`docs/hbm-logic-block-issue.md`); don't file upstream.

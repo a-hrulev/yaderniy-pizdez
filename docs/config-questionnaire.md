@@ -6,6 +6,8 @@ number and letter (e.g. `3B, 7A, 12C`); anything you skip stays as it is. **(a)*
 Вещи, которые вы **можете** захотеть поменять. Ничего из этого не сломано — всё работает как есть. Ответьте номером
 и буквой (например `3B, 7A, 12C`); что пропустите — останется как есть. **(a)** — текущая настройка.
 
+**Answered (2026-12): keep everything as is. / Ответ: всё оставить как есть.**
+
 Sources: your Prism instance's `config` folder plus the configs the server generates (checked 2026-12).
 Источник: папка `config` вашего Prism и конфиги, которые создаёт сервер (проверено 2026-12).
 
