@@ -2,27 +2,27 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ESM.cfg"
-hash = "569fd73794c6fc7955189ac594505bba15b1628bb39df06a6810a4a00333a56a"
+hash = "58dbe352516981566a0b7b4767f4f9b44e0df541cdaf8ceb55db892265c450c8"
 
 [[files]]
 file = "config/OpenComputers.cfg"
-hash = "77e773769198630e2d13e484b896ba790cec5bdaf41e18539fa533e3ef03f727"
+hash = "e90bed0db93952a9c7bfc4966927184f46d98472478d5854fefa4cd84e47eb36"
 
 [[files]]
 file = "config/SpecialAI.cfg"
-hash = "c3f81247bb0cac260690363ebb58cf1673a21c8ae98df5555ab29e3787be71d6"
+hash = "5302f066954e44b63f3ffcc1dea848246be482cb466e0d94021c08a4b4a3d82f"
 
 [[files]]
 file = "config/ZombieAwareness/Features.cfg"
-hash = "d3d5d51df1a4a8bd9fe09c3808fd5fa342405a00086cfa18414a959d23d3c44d"
+hash = "3b588130d6be27f4b7cdd466f41379c1002c0ebf5a21d24a638cb7fe33685a8b"
 
 [[files]]
 file = "config/ZombieAwareness/General.cfg"
-hash = "47d267decaec95002362658570da36e64fca4c982da52621bbaed6606961de7b"
+hash = "9f749e4e3d3851c6648f76596886d37292f51813225c1362d7d640955f8796e5"
 
 [[files]]
 file = "config/ZombieAwareness/PlayerRulesAndLists.cfg"
-hash = "bc4453269650c802d8c08189dd80051ead289cdc56dd34eb8ef2b34a10a84c22"
+hash = "8fff5bc6e63c39352e192f3c5d93a1c042c13d55be1ede88a52383bb23865e39"
 
 [[files]]
 file = "config/angelica-options.json"
@@ -47,7 +47,7 @@ hash = "26aaab5aa868d1371bcfbf39ab4c2136ca7e84abfba2b843433106870e096be8"
 
 [[files]]
 file = "config/defaultworldgenerator.cfg"
-hash = "0411777b335490925c356a5206de3b5ab7c512236d0a8e1a31d6fe98c08eb65e"
+hash = "61bbd9f2ef6ab40538b5395384591013d34020cb6fdff4f8b55023415d42a590"
 
 [[files]]
 file = "config/etfuturum/blocksitems.cfg"
@@ -83,7 +83,7 @@ hash = "e36fe425d30953c0c3b15db31598f5c28a0528a0c70351e5b6ca741181661e07"
 
 [[files]]
 file = "config/hbm.cfg"
-hash = "e8469148eaa63aeb79d0d55894ff5ebd4458886c7129e849cef8ee84d4266c21"
+hash = "b442325e9c4b016e5369dd8ee4d33ad83cc9dc52f681fdcf6c41132eaa480c9f"
 
 [[files]]
 file = "config/hodgepodge.cfg"
@@ -103,15 +103,15 @@ hash = "54255f3d4d2d2a0d764819e3d2bc721ebbbe29fd1073a0e442b96f19f802a62a"
 
 [[files]]
 file = "config/railcraft/items.cfg"
-hash = "2b9d8739b45ef06384643a19f2d7ad6d717d2a27e4b0cf7373bfeaa443b46bd3"
+hash = "5900389d29b41a17b087de6370b362c28655420534d4c579c2b56b1fcd91665d"
 
 [[files]]
 file = "hardcore/config/ESM.cfg"
-hash = "2e130fc940bd1e4d563f8af4fbcb1679b9e68e202302cf745b8747a41709b6b9"
+hash = "723228da691f79e0d103678570e1d01ff51c1432f9993d89820e131385c86e33"
 
 [[files]]
 file = "hardcore/config/SpecialAI.cfg"
-hash = "73d03361efc00161092e53b803d018a5d7b9683514a7f35e51951128b13587c4"
+hash = "a03a0fcff0200b7c113b514a6eac4694d364fa6486813a7dec4af4ebe845634b"
 
 [[files]]
 file = "hardcore/config/ZombieAwareness/Features.cfg"
@@ -119,7 +119,7 @@ hash = "7708b239932a36401d1bfece6eed740fd29a836fa65514c343aeef73348283d4"
 
 [[files]]
 file = "hardcore/config/ZombieAwareness/General.cfg"
-hash = "a2be4a18da9d83d933dd01adf78c87a86e230ac5802658aa0300a6896fdbddc0"
+hash = "243ead06ae04ec471654c1cc9688a84e6744f6be245812574a3e102867799a62"
 
 [[files]]
 file = "java9args.txt"
@@ -456,7 +456,7 @@ metafile = true
 
 [[files]]
 file = "mods/yp-fixes.jar"
-hash = "78a0c73594487e892da30150a2c89807ab922f8c22eaaab30c85b3a907eecc19"
+hash = "1579cf0d4a55b1ece78ab8a95a0d7392d154c7c9d05edbac40177b6281bad9db"
 
 [[files]]
 file = "mods/zombie-awareness.pw.toml"
@@ -474,4 +474,4 @@ hash = "4fe948a068fe9762ec9f9ba2ddb695727478775f886b1d8004fbad5e96f718f1"
 
 [[files]]
 file = "serverutilities/serverutilities.cfg"
-hash = "3ffbc054302f26ac8d88b1eec72d18b1a3af0c5c2551e6763def8067f8055c15"
+hash = "4d5cc465f48a9e422a122a9ba19bc67db88881acf64f0eb76f661a9e7a653651"
