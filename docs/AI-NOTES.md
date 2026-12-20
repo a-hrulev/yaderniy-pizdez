@@ -92,3 +92,5 @@ _Last updated: 2026-12 (request 25: `update-now`, config review, questionnaire).
   The launcher rewrites `fml confirm/cancel` and forwards `-D` flags given to server.jar (JVM flags or after `-jar`).
   Launcher changes reach the server only after a merge to main (release.yml) and re-uploading `server.jar`.
 - Temporary probes: add a TEMP step that commits CI output, read it, then remove the step and the files.
+- The owner may merge a PR at any moment: commits pushed after that are NOT in main (happened with PR #21 -> PR #22).
+  When a task continues on a merged PR, check the merge commit contains the last commit; if not, bring it to a new PR.
