@@ -136,12 +136,12 @@ metafile = true
 
 [[files]]
 file = "mods/ae2.pw.toml"
-hash = "eb62c96261d2e8d5b289c6ecc84e07e841b43a5821c336190a94a424b779d054"
+hash = "89abb041f016e7394d070447d3e4e56dd93248747e0c61363ed3d69860a11f2f"
 metafile = true
 
 [[files]]
 file = "mods/ae2fc.pw.toml"
-hash = "dd3271a30445487c0de73f849f142b3a585af4a688b90167ec2fca0f13c4af33"
+hash = "84354793bc88ab8ba39e778d2b2877b4e724d3c4e62b165086fcc28cb995def8"
 metafile = true
 
 [[files]]
@@ -151,7 +151,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "7db89f929c4f46adc0b798a75616923cfa168782e28cf4b609a1f9e9f39c01f1"
+hash = "a8b04095855a851b3293681828a64ca0bb46c966dcff6913e95e1a6912ddd67b"
 metafile = true
 
 [[files]]
@@ -216,7 +216,7 @@ metafile = true
 
 [[files]]
 file = "mods/codechickencore.pw.toml"
-hash = "294d47c22266ac7fdef9de71c810f78fca37fae091631e6b421a93bcf45aa12c"
+hash = "a56d968c4750c1e7957d7e3ebee5484fc88477c09bbf8f0b9d342a625e5be4b3"
 metafile = true
 
 [[files]]
@@ -286,7 +286,7 @@ metafile = true
 
 [[files]]
 file = "mods/gtnhlib.pw.toml"
-hash = "7dad74e411fe2bec86bda91fc97eaf3ed964f2a1fa04c8bcb7d4b5d0a8eed501"
+hash = "e24aa75c214b338de556145ad90f3138bd6f6f90f028efb4137f442938482578"
 metafile = true
 
 [[files]]
@@ -296,7 +296,7 @@ metafile = true
 
 [[files]]
 file = "mods/hodgepodge.pw.toml"
-hash = "dcf4a3b906057b2020b480c15ea8adf2beb46ad5a01b45ed0a32e7fc53f000bb"
+hash = "11dbe2cfbd26667966e273a5169f77e560f28075ea9d6c7445acf17548f6ad1c"
 metafile = true
 
 [[files]]
@@ -351,7 +351,7 @@ metafile = true
 
 [[files]]
 file = "mods/notenoughitems.pw.toml"
-hash = "57e10521dc9def3b58b9c1a4118c483de86dee7ebe4989a6bd1c7a164e7ff398"
+hash = "494dfb86af960e2dd660dca3d7da0360beae83779efce6818306eba26c5dfb5b"
 metafile = true
 
 [[files]]
@@ -361,7 +361,7 @@ metafile = true
 
 [[files]]
 file = "mods/opencomputers.pw.toml"
-hash = "fed03f1df7e6d04c4d9aff51d1b76d24d0f866a3ae1f45738e62a9a0c63dd460"
+hash = "753a7e8e80f7c7267df0d14dea3d0fbf4e881c7c32343844981a3cdd0ca81aed"
 metafile = true
 
 [[files]]

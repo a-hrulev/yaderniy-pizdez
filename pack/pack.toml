@@ -1,12 +1,12 @@
 name = "Yaderniy Pizdez"
 author = "a-hrulev"
-version = "1.1.4"
+version = "1.1.5"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b06d406e21da21c43bbe09732b2fcff68c1639ea4c130dcbb9054edfba2e25f3"
+hash = "92f750f4c69bbcc3b915b524a1fe18476d5abcaa2beba980c0b3f6e7a7a62f48"
 
 [versions]
 forge = "10.13.4.1614"

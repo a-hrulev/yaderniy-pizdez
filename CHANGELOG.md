@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 — update (pack 1.1.5)
+
+- GTNHLib: `gtnhlib-0.12.19.jar` → `gtnhlib-0.12.21.jar`
+- CodeChickenCore: `CodeChickenCore-1.5.2.jar` → `CodeChickenCore-1.5.3.jar`
+- Hodgepodge: `hodgepodge-2.8.26.jar` → `hodgepodge-2.8.28.jar`
+- Angelica: `angelica-2.2.55.jar` → `angelica-2.2.59.jar`
+- Applied Energistics 2 Unofficial: `appliedenergistics2-rv3-beta-1108-GTNH.jar` → `appliedenergistics2-rv3-beta-1109-GTNH.jar`
+- AE2 Fluid Crafting Rework: `ae2fc-1.6.3-gtnh.jar` → `ae2fc-1.6.4-gtnh.jar`
+- OpenComputers: `OpenComputers-1.13.5-GTNH.jar` → `OpenComputers-1.13.6-GTNH.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.32-GTNH.jar` → `NotEnoughItems-2.9.35-GTNH.jar`
+
 ## 2026-12-18 — `/warmup` for players, English-only texts
 
 - **Fixed** (`yp-fixes.jar`): `/warmup` typed by a player failed with an internal error (worked from the console).

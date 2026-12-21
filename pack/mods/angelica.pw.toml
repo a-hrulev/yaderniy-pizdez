@@ -1,8 +1,8 @@
 name = "Angelica"
-filename = "angelica-2.2.55.jar"
+filename = "angelica-2.2.59.jar"
 side = "client"
 
 [download]
-url = "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.55/angelica-2.2.55.jar"
+url = "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.59/angelica-2.2.59.jar"
 hash-format = "sha256"
-hash = "edd7ccd9d2e9e7c74161c6b8b90ce1e69ec3983d8caf65cddb5f44e2acd1796f"
+hash = "5007a19267d7843232e3d98ade6abdbbbe88d07367f98d6033b223c96277bd1f"
