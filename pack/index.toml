@@ -151,7 +151,7 @@ metafile = true
 
 [[files]]
 file = "mods/angelica.pw.toml"
-hash = "a8b04095855a851b3293681828a64ca0bb46c966dcff6913e95e1a6912ddd67b"
+hash = "4bab93c5d625e438e0c5b4baed99d44aad078669877c5a52e1306dd5d9d8818a"
 metafile = true
 
 [[files]]
@@ -181,7 +181,7 @@ metafile = true
 
 [[files]]
 file = "mods/bdlib.pw.toml"
-hash = "bbc0121e75d2a7571c73a1d5c9eebe81963981784d869b40121eaf5dedddb81d"
+hash = "48017699bca0e0975b9757abc139873906e00d056a317debb0442bd8ebe82976"
 metafile = true
 
 [[files]]
@@ -221,12 +221,12 @@ metafile = true
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "f5411b58da6ce422057e5fecb14e25f0d95f77788071a4d6e0c9eb4e58662034"
+hash = "7e8f31ffa7bf5181b2964d4a96c43dc97a7f85ea26866bac0b814cc72e3e5d34"
 metafile = true
 
 [[files]]
 file = "mods/coretweaks.pw.toml"
-hash = "888ddf0088f9c981bf9fc6582fb78dafc2eb8121d450462b6cf6b22127d4051f"
+hash = "66de29a3025b2615dba5a96754ef8b2789c2fc9ceeadd3a12d91d39eaa3c7387"
 metafile = true
 
 [[files]]
@@ -266,7 +266,7 @@ metafile = true
 
 [[files]]
 file = "mods/etfuturum.pw.toml"
-hash = "26fe6a71d52edcd5d82546aea355cc3c937da3124b7538ad3bc17452b4c8d097"
+hash = "e5dbc09aa33994e7111a15dce8b6c1e217be7bebc9d2eea5252b1889287c7f61"
 metafile = true
 
 [[files]]
@@ -286,7 +286,7 @@ metafile = true
 
 [[files]]
 file = "mods/gtnhlib.pw.toml"
-hash = "e24aa75c214b338de556145ad90f3138bd6f6f90f028efb4137f442938482578"
+hash = "dcc4bb1dfc8ff46413e4ce06b6d62c45c2f7293c36589de2e9d53738b559e76b"
 metafile = true
 
 [[files]]
@@ -296,7 +296,7 @@ metafile = true
 
 [[files]]
 file = "mods/hodgepodge.pw.toml"
-hash = "11dbe2cfbd26667966e273a5169f77e560f28075ea9d6c7445acf17548f6ad1c"
+hash = "e2ed985c4a5c9d3d61140d04ba49416b8ea24f85afb8ba9e42ce033e063c31e8"
 metafile = true
 
 [[files]]
@@ -306,7 +306,7 @@ metafile = true
 
 [[files]]
 file = "mods/inventorybogosorter.pw.toml"
-hash = "806ae41cf3a97fd727889e30dcb477d39bd3f55b36be24ef8074f072e6f3a3ac"
+hash = "77fe9241497a426ce652374b62a5dac56ad6522e633d9d42eb275bd1f8574e97"
 metafile = true
 
 [[files]]
@@ -326,7 +326,7 @@ metafile = true
 
 [[files]]
 file = "mods/modularui2.pw.toml"
-hash = "04d2e84d4c1d028329734eb66160550f417923dbf098a7d94f735eaa5926e430"
+hash = "0a43264b6b6e8de1b68c53fe40060acacbc0b32ab8cdd449c7e8c2856d0e2174"
 metafile = true
 
 [[files]]
@@ -351,7 +351,7 @@ metafile = true
 
 [[files]]
 file = "mods/notenoughitems.pw.toml"
-hash = "494dfb86af960e2dd660dca3d7da0360beae83779efce6818306eba26c5dfb5b"
+hash = "26ef5dd44185067072f7cb379a77113404975ed27d2dae45adfee7ba82de8915"
 metafile = true
 
 [[files]]
@@ -361,7 +361,7 @@ metafile = true
 
 [[files]]
 file = "mods/opencomputers.pw.toml"
-hash = "753a7e8e80f7c7267df0d14dea3d0fbf4e881c7c32343844981a3cdd0ca81aed"
+hash = "caa590973124107000912733a60e55da1ee25b25f47492531737b2ff4bb019f4"
 metafile = true
 
 [[files]]
@@ -391,7 +391,7 @@ metafile = true
 
 [[files]]
 file = "mods/railcraft.pw.toml"
-hash = "ed989b295885ed43aa4e75f8aa28f7cacd203a8972613d8731777bcc4ea9c6e4"
+hash = "ff5b6c05a9b46b21045ef16496fc3b6f9ba84a4bb8a48a519769c76267305131"
 metafile = true
 
 [[files]]
@@ -401,7 +401,7 @@ metafile = true
 
 [[files]]
 file = "mods/serverutilities.pw.toml"
-hash = "9ee2a07490725992d33d771ff263f6ef92ee28c4367c4b3f6e8b6d202b1230da"
+hash = "bed3949ff565bc64ff3ae9131dbaaec75785b278555a14d3a2ba141e42580083"
 metafile = true
 
 [[files]]

@@ -1,8 +1,8 @@
 name = "OpenComputers"
-filename = "OpenComputers-1.13.6-GTNH.jar"
+filename = "OpenComputers-1.13.9-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.6-GTNH/OpenComputers-1.13.6-GTNH.jar"
+url = "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.9-GTNH/OpenComputers-1.13.9-GTNH.jar"
 hash-format = "sha256"
-hash = "38031b942629a2c4e0348a8e66b55c64821156c7c1018a8782cfd9ffe1087ba7"
+hash = "97d58d8397969834d3a4c966a9af3524f2c4d341d94ddab6f63cad756cecffd5"

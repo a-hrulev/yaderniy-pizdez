@@ -1,8 +1,8 @@
 name = "ModularUI2"
-filename = "modularui2-2.4.7-1.7.10.jar"
+filename = "modularui2-2.4.9-1.7.10.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.7-1.7.10/modularui2-2.4.7-1.7.10.jar"
+url = "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.9-1.7.10/modularui2-2.4.9-1.7.10.jar"
 hash-format = "sha256"
-hash = "35bcd6d9d2b43d23ac7e9741a85d3e445c5f3d4c4a5de4df98a0d5c8fd0bd7ad"
+hash = "90c980749fc8de425f21648ebd60b2ab94b7272d7bd3c68b8685f9c47d4d361c"

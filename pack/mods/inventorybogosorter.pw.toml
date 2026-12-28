@@ -1,8 +1,8 @@
 name = "InventoryBogoSorter"
-filename = "bogosorter-1.4.2-GTNH.jar"
+filename = "bogosorter-1.4.3-GTNH.jar"
 side = "both"
 
 [download]
-url = "https://github.com/GTNewHorizons/InventoryBogoSorter/releases/download/1.4.2-GTNH/bogosorter-1.4.2-GTNH.jar"
+url = "https://github.com/GTNewHorizons/InventoryBogoSorter/releases/download/1.4.3-GTNH/bogosorter-1.4.3-GTNH.jar"
 hash-format = "sha256"
-hash = "f1315295cc34b3d1fd6d52ed3c30fd00ff40b5dfcad7198275a433133e2ac5b3"
+hash = "f01c9f52fcc9e3db5b03a76fc0022f1dcd403bc7280ee51793703efc20bfd8da"

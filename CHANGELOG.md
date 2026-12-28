@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-28 — update (pack 1.1.6)
+
+- GTNHLib: `gtnhlib-0.12.21.jar` → `gtnhlib-0.12.27.jar`
+- bdlib: `bdlib-1.12.0-GTNH.jar` → `bdlib-1.12.1-GTNH.jar`
+- Hodgepodge: `hodgepodge-2.8.28.jar` → `hodgepodge-2.8.38.jar`
+- CoreTweaks: `coretweaks-0.3.6.1-GTNH.jar` → `coretweaks-0.3.7-GTNH.jar`
+- Angelica: `angelica-2.2.59.jar` → `angelica-2.2.62.jar`
+- OpenComputers: `OpenComputers-1.13.6-GTNH.jar` → `OpenComputers-1.13.9-GTNH.jar`
+- Railcraft: `Railcraft-9.18.2.jar` → `Railcraft-9.18.4.jar`
+- Et Futurum Requiem: `etfuturum-2.7.10-GTNH.jar` → `etfuturum-2.7.14-GTNH.jar`
+- ServerUtilities: `ServerUtilities-2.5.12.jar` → `ServerUtilities-2.5.15.jar`
+- NotEnoughItems: `NotEnoughItems-2.9.35-GTNH.jar` → `NotEnoughItems-2.9.42-GTNH.jar`
+- InventoryBogoSorter: `bogosorter-1.4.2-GTNH.jar` → `bogosorter-1.4.3-GTNH.jar`
+- ModularUI2: `modularui2-2.4.7-1.7.10.jar` → `modularui2-2.4.9-1.7.10.jar`
+- Controlling: `controlling-2.2.4.jar` → `controlling-2.2.6.jar`
+
 ## 2026-12-21 — update (pack 1.1.5)
 
 - GTNHLib: `gtnhlib-0.12.19.jar` → `gtnhlib-0.12.21.jar`
